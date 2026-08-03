@@ -1,0 +1,5 @@
+config main 'main'
+    option enable '1'
+    option enable2 '1'
+    option enable3 '1'
+    option enable4 '0'

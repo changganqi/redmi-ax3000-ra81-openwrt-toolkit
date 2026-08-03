@@ -1,0 +1,3 @@
+https://github.com/openwrt-xiaomi/xmir-patcher
+Branch: main
+Downloaded via GitHub raw API.

@@ -1,0 +1,1416 @@
+<!doctype html>
+<html lang="zh-CN">
+  <head>
+    <meta charset="UTF-8" />
+    <meta http-equiv="X-UA-Compatible" content="IE=edge" />
+    <meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=2" />
+    <title>红米AX3000(RA81)免拆机开启SSH刷入OpenWrt教程 - 畅言的个人网站</title>
+    <link rel="preload" href="/upload/yansuo.jpg" as="image" />
+    <link rel="stylesheet" href="/themes/theme-earth/assets/dist/style.css?v=1.12.4" />
+    <script>
+      window.i18nResources = {
+        "jsModule.colorSchemeSwitcher.dark": `暗色`,
+        "jsModule.colorSchemeSwitcher.light": `亮色`,
+        "jsModule.colorSchemeSwitcher.auto": `跟随系统`,
+        "jsModule.share.qzone": `QQ 空间`,
+        "jsModule.share.weibo": `微博`,
+        "jsModule.share.douban": `豆瓣`,
+        "jsModule.share.wechat": `微信`,
+        "jsModule.share.native": `系统分享`,
+        "jsModule.share.windowTitle": `分享`,
+        "jsModule.upvote.networkError": `网络请求失败，请稍后再试`,
+      };
+    </script>
+    <script src="/themes/theme-earth/assets/dist/main.iife.js?v=1.12.4"></script>
+    
+      
+    <link
+      rel="stylesheet"
+      href="/themes/theme-earth/assets/styles/github-markdown.css?v=1.12.4"
+    />
+  
+    
+    <script>
+      main.initColorScheme("system",true)
+    </script>
+  <meta content="Halo 2.24.2" name="generator"/><meta name="description" content="碎碎念 万物皆可OpenWrt，之前修好的红米路由器，一直放着没怎么管过他，现在今天有时间给他拿出来倒腾一下。因为我的工位附近实在是没有RJ45网口了，所以只能是让路由器去连接无线校园网，将无线网作为wan口，也就是所谓的WISP (Wireless Internet Service Provide"/><!-- PluginSearchWidget start -->
+<script src="/plugins/PluginSearchWidget/assets/static/search-widget.iife.js?version=1.7.1" defer></script>
+<link rel="stylesheet" href="/plugins/PluginSearchWidget/assets/static/style.css?version=1.7.1" />
+<!-- PluginSearchWidget end -->
+<!-- plugin-comment-widget start -->
+<link rel="modulepreload" href="/plugins/PluginCommentWidget/assets/static/comment-widget.js?version=3.1.1">
+<link rel="stylesheet" href="/plugins/PluginCommentWidget/assets/static/index.css?version=3.1.1" />
+<!-- plugin-comment-widget end -->
+<!-- plugin-katex start -->
+<link rel="stylesheet" href="/plugins/plugin-katex/assets/static/katex.min.css?version=3.0.0" />
+<!-- plugin-katex end -->
+<script async defer src="/halo-tracker.js" data-group="content.halo.run" data-plural="posts" data-name="c0b2a1b3-085d-4f77-b9a3-be3eef9c4f9d"></script>
+<link rel="icon" href="/upload/yansuo.jpg" />
+</head>
+  <body class="bg-slate-50 dark:bg-slate-900">
+    <header
+  id="header-menu"
+  class="sticky top-0 z-10 flex h-16 bg-white py-3 shadow-sm transition-all dark:bg-gray-800"
+  x-data="{ open : false }"
+>
+  <div class="mx-auto flex h-full w-full max-w-7xl justify-between px-4 lg:px-6">
+    <div class="flex h-full items-center gap-6">
+      <div class="mr-2 h-full">
+        <a href="/" class="inline-flex h-full items-center">
+          <img
+            src="/upload/yansuo.jpg"
+            alt="Logo"
+            class="h-full w-auto" sizes="(max-width: 640px) 94vw, (max-width: 768px) 92vw, (max-width: 1024px) 88vw, min(800px, 85vw)" srcset="/upload/yansuo.jpg?width=800 800w, /upload/yansuo.jpg?width=1600 1600w, /upload/yansuo.jpg?width=400 400w, /upload/yansuo.jpg?width=1200 1200w"
+          />
+          
+        </a>
+      </div>
+      <ul class="hidden items-center gap-8 sm:flex">
+        <li
+          class="relative cursor-pointer text-sm font-medium transition-all"
+          x-data="dropdown"
+          @mouseenter="open()"
+          @mouseleave="close()"
+        >
+          <a
+            class="text-gray-600 hover:text-blue-600 dark:text-slate-50 dark:hover:text-gray-300"
+            href="/"
+          >首页</a>
+          
+        </li>
+        <li
+          class="relative cursor-pointer text-sm font-medium transition-all"
+          x-data="dropdown"
+          @mouseenter="open()"
+          @mouseleave="close()"
+        >
+          <a
+            class="text-gray-600 hover:text-blue-600 dark:text-slate-50 dark:hover:text-gray-300"
+            href="https://openlist.yccs.cc"
+            target="_blank"
+          >个人网盘</a>
+          
+        </li>
+        <li
+          class="relative cursor-pointer text-sm font-medium transition-all"
+          x-data="dropdown"
+          @mouseenter="open()"
+          @mouseleave="close()"
+        >
+          <a
+            class="text-gray-600 hover:text-blue-600 dark:text-slate-50 dark:hover:text-gray-300"
+            href="https://file.yccs.cc"
+            target="_blank"
+          >文件中转站</a>
+          
+        </li>
+        <li
+          class="relative cursor-pointer text-sm font-medium transition-all"
+          x-data="dropdown"
+          @mouseenter="open()"
+          @mouseleave="close()"
+        >
+          <a
+            class="text-gray-600 hover:text-blue-600 dark:text-slate-50 dark:hover:text-gray-300"
+            href="https://photo.yccs.cc"
+            target="_blank"
+          >照片墙</a>
+          
+        </li>
+        <li
+          class="relative cursor-pointer text-sm font-medium transition-all"
+          x-data="dropdown"
+          @mouseenter="open()"
+          @mouseleave="close()"
+        >
+          <a
+            class="text-gray-600 hover:text-blue-600 dark:text-slate-50 dark:hover:text-gray-300"
+            href="/"
+            target="_blank"
+          >邮局</a>
+          <ul
+            @mouseenter="open()"
+            @mouseleave="close()"
+            x-show="show"
+            x-transition:enter="transition ease-out duration-100"
+            x-transition:enter-start="transform opacity-0 scale-95"
+            x-transition:enter-end="transform opacity-100 scale-100"
+            x-transition:leave="transition ease-in duration-75"
+            x-transition:leave-start="transform opacity-100 scale-100"
+            x-transition:leave-end="transform opacity-0 scale-95"
+            class="menu-dropdown absolute left-0 z-10 mt-2 w-40 divide-y divide-gray-50 overflow-hidden rounded bg-white shadow dark:divide-slate-600 dark:bg-slate-700"
+          >
+            <li
+              class="flex w-full items-center text-left text-sm hover:bg-gray-50 dark:hover:bg-slate-600"
+            >
+              <a
+                class="size-full truncate px-4 py-2 text-gray-600 hover:text-blue-600 dark:text-slate-50 dark:hover:text-gray-300"
+                href="https://mcn5ys24gt5r.feishu.cn/mail"
+                target="_self"
+              >精装房邮局</a>
+            </li>
+            <li
+              class="flex w-full items-center text-left text-sm hover:bg-gray-50 dark:hover:bg-slate-600"
+            >
+              <a
+                class="size-full truncate px-4 py-2 text-gray-600 hover:text-blue-600 dark:text-slate-50 dark:hover:text-gray-300"
+                href="https://mail.yccs.cc"
+                target="_blank"
+              >自建房邮局</a>
+            </li>
+          </ul>
+        </li>
+        <li
+          class="relative cursor-pointer text-sm font-medium transition-all"
+          x-data="dropdown"
+          @mouseenter="open()"
+          @mouseleave="close()"
+        >
+          <a
+            class="text-gray-600 hover:text-blue-600 dark:text-slate-50 dark:hover:text-gray-300"
+            href="https://plane.yccs.cc/"
+            target="_blank"
+          >项目管理</a>
+          
+        </li>
+        <li
+          class="relative cursor-pointer text-sm font-medium transition-all"
+          x-data="dropdown"
+          @mouseenter="open()"
+          @mouseleave="close()"
+        >
+          <a
+            class="text-gray-600 hover:text-blue-600 dark:text-slate-50 dark:hover:text-gray-300"
+            href="https://music.yccs.cc"
+            target="_blank"
+          >音乐</a>
+          
+        </li>
+        <li
+          class="relative cursor-pointer text-sm font-medium transition-all"
+          x-data="dropdown"
+          @mouseenter="open()"
+          @mouseleave="close()"
+        >
+          <a
+            class="text-gray-600 hover:text-blue-600 dark:text-slate-50 dark:hover:text-gray-300"
+            href="https://notes.yccs.cc"
+            target="_blank"
+          >笔记</a>
+          
+        </li>
+        <li
+          class="relative cursor-pointer text-sm font-medium transition-all"
+          x-data="dropdown"
+          @mouseenter="open()"
+          @mouseleave="close()"
+        >
+          <a
+            class="text-gray-600 hover:text-blue-600 dark:text-slate-50 dark:hover:text-gray-300"
+            href="https://teleport.yccs.cc"
+            target="_blank"
+          >堡垒机</a>
+          
+        </li>
+        <li
+          class="relative cursor-pointer text-sm font-medium transition-all"
+          x-data="dropdown"
+          @mouseenter="open()"
+          @mouseleave="close()"
+        >
+          <a
+            class="text-gray-600 hover:text-blue-600 dark:text-slate-50 dark:hover:text-gray-300"
+            href="/"
+            target="_self"
+          >常用工具</a>
+          <ul
+            @mouseenter="open()"
+            @mouseleave="close()"
+            x-show="show"
+            x-transition:enter="transition ease-out duration-100"
+            x-transition:enter-start="transform opacity-0 scale-95"
+            x-transition:enter-end="transform opacity-100 scale-100"
+            x-transition:leave="transition ease-in duration-75"
+            x-transition:leave-start="transform opacity-100 scale-100"
+            x-transition:leave-end="transform opacity-0 scale-95"
+            class="menu-dropdown absolute left-0 z-10 mt-2 w-40 divide-y divide-gray-50 overflow-hidden rounded bg-white shadow dark:divide-slate-600 dark:bg-slate-700"
+          >
+            <li
+              class="flex w-full items-center text-left text-sm hover:bg-gray-50 dark:hover:bg-slate-600"
+            >
+              <a
+                class="size-full truncate px-4 py-2 text-gray-600 hover:text-blue-600 dark:text-slate-50 dark:hover:text-gray-300"
+                href="https://pdf.yccs.cc"
+                target="_blank"
+              >PDF工具</a>
+            </li>
+            <li
+              class="flex w-full items-center text-left text-sm hover:bg-gray-50 dark:hover:bg-slate-600"
+            >
+              <a
+                class="size-full truncate px-4 py-2 text-gray-600 hover:text-blue-600 dark:text-slate-50 dark:hover:text-gray-300"
+                href="https://excalidraw.yccs.cc"
+                target="_blank"
+              >流程图画布</a>
+            </li>
+            <li
+              class="flex w-full items-center text-left text-sm hover:bg-gray-50 dark:hover:bg-slate-600"
+            >
+              <a
+                class="size-full truncate px-4 py-2 text-gray-600 hover:text-blue-600 dark:text-slate-50 dark:hover:text-gray-300"
+                href="https://itools.yccs.cc"
+                target="_blank"
+              >IT Tools</a>
+            </li>
+            <li
+              class="flex w-full items-center text-left text-sm hover:bg-gray-50 dark:hover:bg-slate-600"
+            >
+              <a
+                class="size-full truncate px-4 py-2 text-gray-600 hover:text-blue-600 dark:text-slate-50 dark:hover:text-gray-300"
+                href="https://squoosh.yccs.cc"
+                target="_blank"
+              >图像压缩</a>
+            </li>
+            <li
+              class="flex w-full items-center text-left text-sm hover:bg-gray-50 dark:hover:bg-slate-600"
+            >
+              <a
+                class="size-full truncate px-4 py-2 text-gray-600 hover:text-blue-600 dark:text-slate-50 dark:hover:text-gray-300"
+                href="https://paint.yccs.cc"
+                target="_blank"
+              >图像编辑</a>
+            </li>
+            <li
+              class="flex w-full items-center text-left text-sm hover:bg-gray-50 dark:hover:bg-slate-600"
+            >
+              <a
+                class="size-full truncate px-4 py-2 text-gray-600 hover:text-blue-600 dark:text-slate-50 dark:hover:text-gray-300"
+                href="https://wellimage.yccs.cc"
+                target="_blank"
+              >地质工具</a>
+            </li>
+          </ul>
+        </li>
+        <li
+          class="relative cursor-pointer text-sm font-medium transition-all"
+          x-data="dropdown"
+          @mouseenter="open()"
+          @mouseleave="close()"
+        >
+          <a
+            class="text-gray-600 hover:text-blue-600 dark:text-slate-50 dark:hover:text-gray-300"
+            href="https://yanchang.cc:9001/"
+            target="_blank"
+          >VPN</a>
+          
+        </li>
+      </ul>
+    </div>
+    <div class="flex items-center">
+      <ul x-data="colorSchemeSwitcher" class="flex items-center gap-4">
+        <li class="sm:hidden" x-on:click="open = true">
+          <div class="i-tabler-menu-2 text-lg text-gray-600 hover:text-blue-600 dark:text-slate-100"></div>
+        </li>
+        <li
+          x-data="dropdown"
+          class="relative cursor-pointer transition-all"
+          @mouseenter="open()"
+          @mouseleave="close()"
+        >
+          <div
+            class="cursor-pointer text-lg text-gray-600 transition-all hover:text-blue-600 dark:text-slate-100"
+            :class="colorScheme.icon"
+          ></div>
+          <ul
+            @mouseenter="open()"
+            @mouseleave="close()"
+            x-show="show"
+            x-transition:enter="transition ease-out duration-100"
+            x-transition:enter-start="transform opacity-0 scale-95"
+            x-transition:enter-end="transform opacity-100 scale-100"
+            x-transition:leave="transition ease-in duration-75"
+            x-transition:leave-start="transform opacity-100 scale-100"
+            x-transition:leave-end="transform opacity-0 scale-95"
+            class="absolute right-0 z-10 mt-2 w-40 divide-y divide-gray-50 overflow-hidden rounded bg-white shadow dark:divide-slate-600 dark:bg-slate-700"
+          >
+            <template x-for="colorScheme in colorSchemes">
+              <li
+                class="flex w-full items-center gap-2 px-4 py-2 text-sm text-gray-600 hover:bg-gray-50 hover:text-blue-600 dark:text-slate-50 dark:hover:bg-slate-600 dark:hover:text-gray-300"
+                @click="[main.setColorScheme(colorScheme.value,true),currentValue = colorScheme.value]"
+              >
+                <span :class="colorScheme.icon"></span>
+                <span x-text="colorScheme.label"></span>
+              </li>
+            </template>
+          </ul>
+        </li>
+        <!-- https://github.com/halo-sigs/plugin-search-widget -->
+        <li>
+          <a
+            href="javascript:SearchWidget.open()"
+            title="搜索"
+            class="text-gray-600 hover:text-blue-600 dark:text-slate-100"
+          >
+            <div class="i-tabler-search text-lg"></div>
+          </a>
+        </li>
+        <li
+          x-data="dropdown"
+          class="relative cursor-pointer transition-all"
+          @mouseenter="open()"
+          @mouseleave="close()"
+        >
+          <div>
+            <div class="size-5 text-gray-600 hover:text-blue-600 dark:text-slate-100">
+              <img
+                class="size-5 rounded-full"
+                src="/themes/theme-earth/assets/images/default-avatar.svg?v=1.12.4"
+                alt="Anonymous User"
+              />
+            </div>
+            <ul
+              @mouseenter="open()"
+              @mouseleave="close()"
+              x-show="show"
+              x-transition:enter="transition ease-out duration-100"
+              x-transition:enter-start="transform opacity-0 scale-95"
+              x-transition:enter-end="transform opacity-100 scale-100"
+              x-transition:leave="transition ease-in duration-75"
+              x-transition:leave-start="transform opacity-100 scale-100"
+              x-transition:leave-end="transform opacity-0 scale-95"
+              class="absolute right-0 z-10 mt-2 w-40 divide-y divide-gray-50 overflow-hidden rounded bg-white shadow dark:divide-slate-600 dark:bg-slate-700"
+            >
+              
+              
+              <li
+                class="flex w-full items-center text-left text-sm hover:bg-gray-50 dark:hover:bg-slate-600"
+              >
+                <a
+                  class="size-full truncate px-4 py-2 text-gray-600 hover:text-blue-600 dark:text-slate-50 dark:hover:text-gray-300"
+                  href="/login"
+                  onclick="this.href = '/login?redirect_uri=' + encodeURIComponent(window.location.href)"
+                >登录</a>
+              </li>
+            </ul>
+          </div>
+        </li>
+      </ul>
+    </div>
+  </div>
+  <div>
+    <div
+      class="fixed inset-0 z-50 bg-gray-800/40 opacity-100 backdrop-blur-sm dark:bg-black/80"
+      aria-hidden="true"
+      x-show="open"
+      x-transition:enter="ease-in-out duration-300"
+      x-transition:enter-start="opacity-0"
+      x-transition:enter-end="opacity-100"
+      x-transition:leave="ease-in-out duration-300"
+      x-transition:leave-start="opacity-100"
+      x-transition:leave-end="opacity-0"
+    ></div>
+    <div
+      class="fixed inset-x-4 top-8 z-50 origin-top scale-100 rounded-lg bg-white p-4 dark:bg-slate-900"
+      tabindex="-1"
+      x-show="open"
+      x-transition:enter="ease-out duration-200"
+      x-transition:enter-start="opacity-0 translate-y-4 sm:translate-y-0 sm:scale-95"
+      x-transition:enter-end="opacity-100 translate-y-0 sm:scale-100"
+      x-transition:leave="ease-in duration-100"
+      x-transition:leave-start="opacity-100 translate-y-0 sm:scale-100"
+      x-transition:leave-end="opacity-0 translate-y-4 sm:translate-y-0 sm:scale-95"
+      @click.outside="open = false"
+    >
+      <div class="flex flex-row-reverse items-center justify-between">
+        <button
+          class="i-tabler-x p-1 text-xl text-gray-600 dark:text-slate-300"
+          type="button"
+          tabindex="0"
+          @click="open = false"
+        ></button>
+        <h2 class="text-sm font-medium text-gray-600 dark:text-slate-300">菜单</h2>
+      </div>
+      <nav class="mt-6">
+        <ul class="-my-2 divide-y divide-gray-100 text-sm text-gray-800 dark:divide-slate-800 dark:text-slate-100">
+          <li>
+            <a
+              class="flex items-center justify-between gap-1 py-2"
+              href="/"
+            >
+              <span>首页</span>
+            </a>
+            
+          </li>
+          <li>
+            <a
+              class="flex items-center justify-between gap-1 py-2"
+              href="https://openlist.yccs.cc"
+              target="_blank"
+            >
+              <span>个人网盘</span>
+            </a>
+            
+          </li>
+          <li>
+            <a
+              class="flex items-center justify-between gap-1 py-2"
+              href="https://file.yccs.cc"
+              target="_blank"
+            >
+              <span>文件中转站</span>
+            </a>
+            
+          </li>
+          <li>
+            <a
+              class="flex items-center justify-between gap-1 py-2"
+              href="https://photo.yccs.cc"
+              target="_blank"
+            >
+              <span>照片墙</span>
+            </a>
+            
+          </li>
+          <li>
+            <a
+              class="flex items-center justify-between gap-1 py-2"
+              href="/"
+              target="_blank"
+            >
+              <span>邮局</span>
+            </a>
+            <ul class="divide-y divide-gray-100 dark:divide-slate-800">
+              <li class="flex w-full items-center text-left text-sm">
+                <a
+                  class="size-full truncate px-4 py-2 text-gray-600 dark:text-slate-200"
+                  href="https://mcn5ys24gt5r.feishu.cn/mail"
+                  target="_self"
+                >精装房邮局</a>
+              </li>
+              <li class="flex w-full items-center text-left text-sm">
+                <a
+                  class="size-full truncate px-4 py-2 text-gray-600 dark:text-slate-200"
+                  href="https://mail.yccs.cc"
+                  target="_blank"
+                >自建房邮局</a>
+              </li>
+            </ul>
+          </li>
+          <li>
+            <a
+              class="flex items-center justify-between gap-1 py-2"
+              href="https://plane.yccs.cc/"
+              target="_blank"
+            >
+              <span>项目管理</span>
+            </a>
+            
+          </li>
+          <li>
+            <a
+              class="flex items-center justify-between gap-1 py-2"
+              href="https://music.yccs.cc"
+              target="_blank"
+            >
+              <span>音乐</span>
+            </a>
+            
+          </li>
+          <li>
+            <a
+              class="flex items-center justify-between gap-1 py-2"
+              href="https://notes.yccs.cc"
+              target="_blank"
+            >
+              <span>笔记</span>
+            </a>
+            
+          </li>
+          <li>
+            <a
+              class="flex items-center justify-between gap-1 py-2"
+              href="https://teleport.yccs.cc"
+              target="_blank"
+            >
+              <span>堡垒机</span>
+            </a>
+            
+          </li>
+          <li>
+            <a
+              class="flex items-center justify-between gap-1 py-2"
+              href="/"
+              target="_self"
+            >
+              <span>常用工具</span>
+            </a>
+            <ul class="divide-y divide-gray-100 dark:divide-slate-800">
+              <li class="flex w-full items-center text-left text-sm">
+                <a
+                  class="size-full truncate px-4 py-2 text-gray-600 dark:text-slate-200"
+                  href="https://pdf.yccs.cc"
+                  target="_blank"
+                >PDF工具</a>
+              </li>
+              <li class="flex w-full items-center text-left text-sm">
+                <a
+                  class="size-full truncate px-4 py-2 text-gray-600 dark:text-slate-200"
+                  href="https://excalidraw.yccs.cc"
+                  target="_blank"
+                >流程图画布</a>
+              </li>
+              <li class="flex w-full items-center text-left text-sm">
+                <a
+                  class="size-full truncate px-4 py-2 text-gray-600 dark:text-slate-200"
+                  href="https://itools.yccs.cc"
+                  target="_blank"
+                >IT Tools</a>
+              </li>
+              <li class="flex w-full items-center text-left text-sm">
+                <a
+                  class="size-full truncate px-4 py-2 text-gray-600 dark:text-slate-200"
+                  href="https://squoosh.yccs.cc"
+                  target="_blank"
+                >图像压缩</a>
+              </li>
+              <li class="flex w-full items-center text-left text-sm">
+                <a
+                  class="size-full truncate px-4 py-2 text-gray-600 dark:text-slate-200"
+                  href="https://paint.yccs.cc"
+                  target="_blank"
+                >图像编辑</a>
+              </li>
+              <li class="flex w-full items-center text-left text-sm">
+                <a
+                  class="size-full truncate px-4 py-2 text-gray-600 dark:text-slate-200"
+                  href="https://wellimage.yccs.cc"
+                  target="_blank"
+                >地质工具</a>
+              </li>
+            </ul>
+          </li>
+          <li>
+            <a
+              class="flex items-center justify-between gap-1 py-2"
+              href="https://yanchang.cc:9001/"
+              target="_blank"
+            >
+              <span>VPN</span>
+            </a>
+            
+          </li>
+        </ul>
+      </nav>
+    </div>
+  </div>
+</header>
+
+    
+      
+    <section>
+      <div class="relative flex items-center" style="height:24rem">
+        <div
+          class="before:z-1 relative size-full bg-cover bg-center bg-no-repeat before:absolute before:inset-0 before:bg-black/40"
+          style="background-image: url(&#39;/upload/image-csms.png&#39;)"
+        ></div>
+        
+      </div>
+    </section>
+  
+    
+    
+    <section
+      class="mx-auto mt-6 grid max-w-7xl grid-cols-1 gap-6 px-4 md:grid-cols-[1fr_18rem] lg:px-6 !-mt-20"
+    >
+      <div class="z-0 min-w-0">
+        
+    <div x-data="upvote('post','content.halo.run','posts')" class="rounded-xl bg-white p-4 dark:bg-slate-800">
+      <div
+        class="flex flex-col items-center justify-between gap-2 sm:flex-row" x-data="{name:&#39;c0b2a1b3-085d-4f77-b9a3-be3eef9c4f9d&#39;}"
+      >
+        <div class="flex w-full items-center justify-start gap-2">
+          <a
+            href="/authors/yanchang"
+            title="yanchang"
+          >
+            <img src="/upload/469bb74e-5e94-484f-9cdf-da43a098cdb8.png" class="size-10 rounded-full" alt="yanchang" sizes="(max-width: 640px) 94vw, (max-width: 768px) 92vw, (max-width: 1024px) 88vw, min(800px, 85vw)" srcset="/upload/469bb74e-5e94-484f-9cdf-da43a098cdb8.png?width=800 800w, /upload/469bb74e-5e94-484f-9cdf-da43a098cdb8.png?width=1600 1600w, /upload/469bb74e-5e94-484f-9cdf-da43a098cdb8.png?width=400 400w, /upload/469bb74e-5e94-484f-9cdf-da43a098cdb8.png?width=1200 1200w" />
+          </a>
+          <div class="flex flex-col gap-0.5">
+            <a
+              href="/authors/yanchang"
+              title="yanchang"
+              class="text-sm font-semibold text-gray-900 hover:text-gray-600 dark:text-slate-100 dark:hover:text-slate-200"
+            >yanchang</a>
+            <div class="flex items-center gap-2 text-xs font-light text-gray-600 dark:text-slate-100">
+              <span>发布于 2026-01-18</span>
+              <span class="text-gray-300 dark:text-slate-200">/</span>
+              <span>886 阅读</span>
+            </div>
+          </div>
+        </div>
+        <div class="flex flex-row items-center gap-1.5 self-end">
+          
+          <div
+            @click="handleUpvote(name)"
+            class="group inline-flex cursor-pointer items-center rounded-lg"
+          >
+            <div
+              class="inline-flex items-center justify-center rounded-full p-2 transition-all group-hover:bg-gray-100 dark:group-hover:bg-slate-700"
+            >
+              <div
+                class="i-tabler-heart text-lg text-gray-600 group-hover:text-red-600 dark:text-slate-500"
+                x-show="!upvoted(name)"
+              ></div>
+              <div class="i-tabler-heart-filled text-lg text-red-600" x-show="upvoted(name)"></div>
+            </div>
+            <span
+              class="text-sm text-gray-600 group-hover:text-red-600 dark:text-slate-500"
+              data-upvote-post-name="c0b2a1b3-085d-4f77-b9a3-be3eef9c4f9d"
+            >0</span>
+          </div>
+          <a
+            href="#comment"
+            class="group inline-flex cursor-pointer items-center gap-0.5 rounded-lg"
+          >
+            <div
+              class="inline-flex items-center justify-center rounded-full p-2 transition-all group-hover:bg-gray-100 dark:group-hover:bg-slate-700"
+            >
+              <div
+                class="i-tabler-message-circle text-lg text-gray-600 group-hover:text-indigo-500 dark:text-slate-500"
+              ></div>
+            </div>
+            <span
+              class="text-sm text-gray-600 group-hover:text-indigo-500 dark:text-slate-500"
+            >0</span>
+          </a>
+
+          <div
+            class="group inline-flex cursor-pointer items-center gap-0.5 rounded-lg"
+            @click="shareModal = true" x-data="share([{&quot;id&quot;:&quot;wechat&quot;},{&quot;id&quot;:&quot;x&quot;},{&quot;id&quot;:&quot;telegram&quot;},{&quot;id&quot;:&quot;facebook&quot;},{&quot;id&quot;:&quot;qq&quot;},{&quot;id&quot;:&quot;qzone&quot;},{&quot;id&quot;:&quot;weibo&quot;},{&quot;id&quot;:&quot;douban&quot;},{&quot;id&quot;:&quot;native&quot;}],[&quot;wechat&quot;,&quot;x&quot;,&quot;telegram&quot;,&quot;facebook&quot;,&quot;qq&quot;,&quot;qzone&quot;,&quot;weibo&quot;,&quot;douban&quot;,&quot;native&quot;])"
+          >
+            <div
+              class="inline-flex items-center justify-center rounded-full p-2 transition-all group-hover:bg-gray-100 dark:group-hover:bg-slate-700"
+            >
+              <div class="i-tabler-share text-lg text-gray-600 group-hover:text-green-500 dark:text-slate-500"></div>
+            </div>
+            <template x-teleport="body">
+  <div>
+    <div
+      class="fixed inset-0 z-50 bg-gray-800/40 opacity-100 backdrop-blur-sm dark:bg-black/80"
+      aria-hidden="true"
+      x-show="shareModal"
+      x-transition:enter="ease-in-out duration-300"
+      x-transition:enter-start="opacity-0"
+      x-transition:enter-end="opacity-100"
+      x-transition:leave="ease-in-out duration-300"
+      x-transition:leave-start="opacity-100"
+      x-transition:leave-end="opacity-0"
+    ></div>
+    <div
+      class="fixed inset-0 z-50 overflow-y-auto"
+      tabindex="-1"
+      x-show="shareModal"
+      x-transition:enter="ease-out duration-200"
+      x-transition:enter-start="opacity-0 translate-y-4 sm:translate-y-0 sm:scale-95"
+      x-transition:enter-end="opacity-100 translate-y-0 sm:scale-100"
+      x-transition:leave="ease-in duration-100"
+      x-transition:leave-start="opacity-100 translate-y-0 sm:scale-100"
+      x-transition:leave-end="opacity-0 translate-y-4 sm:translate-y-0 sm:scale-95"
+    >
+      <div class="flex min-h-full flex-col items-center justify-center p-4 text-center sm:p-0">
+        <div
+          @click.outside="shareModal = false"
+          class="relative my-4 transform overflow-hidden rounded-lg bg-white p-4 text-left shadow-xl transition-all dark:bg-slate-800 dark:text-slate-100 sm:w-full sm:max-w-xl"
+        >
+          <h1 class="text-lg font-semibold">分享</h1>
+          <div class="my-8">
+            <div class="grid grid-cols-5 gap-6 sm:grid-cols-6">
+              <template x-for="item in activeShareItems">
+                <div class="inline-flex flex-col items-center justify-center gap-1.5 rounded-full">
+                  <div
+                    class="inline-flex size-12 cursor-pointer items-center justify-center rounded-full bg-gray-100 transition-all hover:bg-gray-200 dark:bg-slate-600 dark:text-slate-50 dark:hover:bg-slate-700 dark:hover:text-slate-100 sm:size-16"
+                    @click="handleShare(item.id)"
+                  >
+                    <div class="text-xl text-gray-900 dark:text-slate-50" :class="item.icon"></div>
+                  </div>
+                  <div class="hidden text-xs text-gray-600 dark:text-slate-100 sm:block" x-text="item.name"></div>
+                </div>
+              </template>
+            </div>
+            <div class="mt-10">
+              <div
+                class="flex flex-wrap items-center justify-center gap-1 rounded-lg bg-gray-100 px-3 py-2 dark:bg-slate-700 sm:justify-between"
+              >
+                <div
+                  class="flex-1 select-all truncate text-xs font-light text-gray-600 dark:text-slate-100"
+                  x-text="permalink"
+                ></div>
+                <div
+                  class="flex-none cursor-pointer select-none text-sm text-gray-600 hover:text-gray-900 dark:text-slate-400 dark:hover:text-slate-500"
+                  @click="handleCopy" x-text="copied ? &#39;已复制&#39; : &#39;复制&#39;"
+                ></div>
+              </div>
+            </div>
+          </div>
+        </div>
+        <div>
+          <div
+            @click="shareModal = false"
+            class="group inline-flex items-center justify-center rounded-full bg-white p-1.5 dark:bg-slate-800"
+          >
+            <i
+              class="i-tabler-x block text-gray-600 hover:text-gray-900 dark:text-slate-100 dark:hover:text-slate-500"
+            ></i>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</template>
+
+          </div>
+        </div>
+      </div>
+      <h1
+        class="mt-3 text-3xl font-medium dark:text-slate-50"
+      >红米AX3000(RA81)免拆机开启SSH刷入OpenWrt教程</h1>
+      <div class="mt-3 flex gap-2">
+        <a
+          href="/tags/sui-sui-nian"
+          title="碎碎念"
+          class="cursor-pointer text-sm italic text-gray-600 hover:text-gray-900 dark:text-slate-400 dark:hover:text-slate-500"
+        >#碎碎念</a><a
+          href="/tags/debug"
+          title="DeBug"
+          class="cursor-pointer text-sm italic text-gray-600 hover:text-gray-900 dark:text-slate-400 dark:hover:text-slate-500"
+        >#DeBug</a><a
+          href="/tags/linux"
+          title="linux"
+          class="cursor-pointer text-sm italic text-gray-600 hover:text-gray-900 dark:text-slate-400 dark:hover:text-slate-500"
+        >#linux</a>
+      </div>
+      <article
+        id="content"
+        class="!max-w-none break-words markdown-body"
+      ><script defer src="/plugins/text-diagram/assets/static/mermaid.min.js"></script>
+<script>
+    document.addEventListener("DOMContentLoaded", function() {
+      const postBody = document.body
+      let darkModel = document.querySelector('html[class~=dark]')
+      mermaid.initialize({
+        startOnLoad: false,
+        theme: darkModel?'dark':'default'
+      });
+      mermaid.run({
+        querySelector: 'text-diagram[data-type=mermaid]',
+      });
+    });
+</script>
+
+<h2 style="" id="%E7%A2%8E%E7%A2%8E%E5%BF%B5">碎碎念</h2><p style="">万物皆可OpenWrt，之前修好的红米路由器，一直放着没怎么管过他，现在今天有时间给他拿出来倒腾一下。因为我的工位附近实在是没有RJ45网口了，所以只能是让路由器去连接无线校园网，将无线网作为wan口，也就是所谓的WISP (Wireless Internet Service Provider) 模式，或者叫 Client+Router 模式。</p><p style="">小米路由器的官方固件（MiWiFi）通常不支持这种模式。</p><p style="">官方固件里的“无线中继”功能，实际上是 Client+Bridge（桥接）模式。一旦开启，小米路由器的DHCP服务会关闭，NAT功能失效，它会变成一个纯粹的“无线交换机”，你的所有设备都会直接从上级WiFi获取IP，这违反了“保持局域网独立性”的要求。以及后续如果想添加其他的功能，例如说装一个代理，做内网穿透打隧道之类的，还是需要更高的支持性。所以只能刷openwrt了</p><p style=""></p><h2 style="text-align: left" id="%E7%AC%AC%E4%B8%80%E6%AD%A5%EF%BC%9A%E8%A7%A3%E9%94%81ssh"><span style="font-size: 20px"><strong>第一步：解锁SSH</strong></span></h2><p style="text-align: left; line-height: 1.6">软刷机，免拆的方式都要以SSH的方式登录路由器，SSH就是获取路由器的root权限，你能以登录服务器的方式一样进入系统，后面就任你操作了。</p><h3 style="text-align: left" id="%E4%B8%8B%E8%BD%BDxmir-patcher%E8%84%9A%E6%9C%AC%EF%BC%9A"><span style="font-size: 20px"><strong>下载XMiR-Patcher脚本：</strong></span></h3><blockquote><p style="line-height: 1.6"><a href="https://github.com/openwrt-xiaomi/xmir-patcher"><strong>https://github.com/openwrt-xiaomi/xmir-patcher</strong></a></p></blockquote><p style=""><img src="https://pic1.zhimg.com/v2-ad0baa60ed352ad9e1b839639d9b2446_r.jpg" alt="" width="100%" height="100%" style="display: inline-block"></p><p style="text-align: left; line-height: 1.6">▲ 进入GitHub后，点击<code>Code</code>然后点击<code>Download ZIP</code>下载压缩包，建议使用Windows系统；如果是<code>Linux / Mac OS</code>需要用到python 3.8, openssl，小白就不要折腾了。</p><p style="text-align: left; line-height: 1.6"></p><p style="text-align: left; line-height: 1.6"><strong>下载完成解压文件后，进入文件夹，双击</strong><code>Run</code><strong>即可开启脚本！</strong></p><p style=""><img src="https://pica.zhimg.com/v2-1ccfd1477583767d744c78fc6e61f672_r.jpg" alt="" width="100%" height="100%" style="display: inline-block"></p><p style="text-align: left; line-height: 1.6">▲ <strong>确定一下默认网关是你的路由器IP即可</strong>，如果不是选择1，手动修改一下。</p><p style=""><img src="https://pic1.zhimg.com/v2-de2427d97ca78d07fd4ff78926342738_r.jpg" alt="" width="100%" height="100%" style="display: inline-block"></p><p style="text-align: left; line-height: 1.6">▲ 然后脚本会自动运行，识别信息，输入<code>WEB管理密码</code>，回车，就可以等3分钟左右，自动开启SSH了。</p><p style=""><img src="https://pic1.zhimg.com/v2-7af4038e2f2b24dd405145be6ed7a3a0_r.jpg" alt="" width="100%" height="100%" style="display: inline-block"></p><p style="text-align: left; line-height: 1.6">▲ 出现这个提示代表SSH开启成功了，输入0退出即可。</p><p style=""></p><h2 style="text-align: left" id="%E5%88%B7%E5%85%A5%E5%A4%A7%E5%88%86%E5%8C%BAuboot%EF%BC%88%E9%98%B2%E6%AD%A2%E5%8F%98%E7%A0%96%EF%BC%8C%E6%95%91%E5%9B%9E%E6%9D%A5%EF%BC%89"><span style="font-size: 20px"><strong>刷入大分区Uboot（防止变砖，救回来）</strong></span></h2><p style="text-align: left"></p><p style="text-align: left; line-height: 1.6">恩山教程里是采用拆机然后TTL的方式打断Uboot启动过程，然后使用<code>tftpd64</code>的方式把固件上传到内存，进行刷机。这太麻烦了。</p><p style="text-align: left; line-height: 1.6">这里提供两种方式，一个是写入大分区不死界面Uboot，一个是直接刷入OpenWrt系统，区别在于软件剩余空间大小，刷入了大分区Uboot的有80M可用空间，默认小分区只有18MB可用空间，根据需要选择吧。</p><p style="text-align: left; line-height: 1.6">大分区uboot来自<code>qaqal</code>大佬，表示感谢！提示：刷机有风险，自行评估，变砖别找我。</p><p style="text-align: left; line-height: 1.6">我把Uboot文件上传到服务器了，可以在线下载写入，比较友好，需要路由器联网，这种分享精神求个赞不过分吧！</p><p style="text-align: left; line-height: 1.6"><strong>先下载Uboot以及大分区文件：</strong></p><pre><code>curl -L -o /tmp/MIBIB.bin "http://home.yanchang.pw:12345/share/select?code=N68KW"
+
+curl -L -o /tmp/APPSBL.bin "http://home.yanchang.pw:12345/share/select?code=Y6342"
+
+curl -L -o /tmp/APPSBL1.bin "http://home.yanchang.pw:12345/share/select?code=0A737"</code></pre><p style="">当然你也可以从自己电脑下载好上传到路由器</p><p style="text-align: left; line-height: 1.6"><strong>然后写入对应分区</strong></p><pre><code>mtd&nbsp;write&nbsp;/tmp/MIBIB.bin&nbsp;/dev/mtd1
+mtd&nbsp;write&nbsp;/tmp/APPSBL.bin&nbsp;/dev/mtd11
+mtd&nbsp;write&nbsp;/tmp/APPSBL1.bin&nbsp;/dev/mtd12</code></pre><p style="text-align: left; line-height: 1.6">这一步直接复制粘贴到SSH里面，回车等待结果即可。</p><p style=""><img src="https://pica.zhimg.com/v2-1b1c0042f58ec5fe31873c6d6b7b2720_r.jpg" alt="" width="100%" height="100%" style="display: inline-block"></p><p style="text-align: left; line-height: 1.6">▲ 完成后不要重启路由器，现在是进不去官方系统了，需要刷入OpenWrt才能启动路由器</p><p style="text-align: left; line-height: 1.6"></p><h2 style="text-align: left" id="%E7%AC%AC%E4%BA%8C%E6%AD%A5%EF%BC%9A%E5%9C%A8%E7%BA%BF%E5%88%B7%E5%85%A5openwrt%E7%B3%BB%E7%BB%9F"><span style="font-size: 20px"><strong>第二步：在线刷入OpenWrt系统</strong></span></h2><p style="text-align: left; line-height: 1.6"><strong>红米AX3000固件项目地址：</strong></p><blockquote><p style="line-height: 1.6"><a href="https://github.com/hzyitc/openwrt-redmi-ax3000"><strong>https://github.com/hzyitc/openwrt-redmi-ax3000</strong></a></p></blockquote><p style="text-align: left; line-height: 1.6">一次性复制粘贴下面的代码，等待跑码完成即可，这一步速度取决于你的网络环境，GitHub本身是可以直连的。</p><ul><li><p style="">红米 AX3000 在原厂系统刷完引导后，<strong>DNS 配置会被清空 / 失效</strong>，这是硬坑，所有刷这个机型的人都会遇到这个报错；</p></li><li><p style="">因此第一步下载固件的时候，路由器知道<code>github.com</code>是个网址，但不知道它对应的 IP 地址，所以连不上，和<code>curl/wget/https</code>都没关系。</p></li></ul><pre><code>cd /tmp 
+curl -L -O "https://github.com/hzyitc/openwrt-redmi-ax3000/releases/latest/download/openwrt-ipq50xx-arm-redmi_ax3000-squashfs-nand-factory.ubi"
+</code></pre><h4 style="" id="%E7%94%B5%E8%84%91%E4%B8%8B%E8%BD%BD%E5%9B%BA%E4%BB%B6-%E2%86%92-scp-%E4%BC%A0%E5%88%B0%E8%B7%AF%E7%94%B1%E5%99%A8-%2Ftmp-%E7%9B%AE%E5%BD%95%EF%BC%88%E6%8E%A8%E8%8D%90%E5%BA%A6-%E2%AD%90%E2%AD%90%E2%AD%90%E2%AD%90%E2%AD%90%EF%BC%8C%E6%97%A0%E4%BB%BB%E4%BD%95%E9%A3%8E%E9%99%A9%EF%BC%89">电脑下载固件 → SCP 传到路由器 /tmp 目录（推荐度 ⭐⭐⭐⭐⭐，无任何风险）</h4><p style="">这是<strong>所有路由器刷机老手的标配方法</strong>，也是<strong>成功率 100%</strong> 的方法，<strong>彻底避开路由器的网络问题</strong>，你之前的 wget、curl 所有报错，用这个方法都能完美绕开，<strong>强烈推荐你用这个，省心省力</strong>，步骤超级简单，分 2 步完成，全程 1 分钟：</p><h4 style="" id="%E2%9C%94%EF%B8%8F-%E7%AC%AC%E4%B8%80%E6%AD%A5%EF%BC%9A%E7%94%B5%E8%84%91%E6%B5%8F%E8%A7%88%E5%99%A8%E6%89%8B%E5%8A%A8%E4%B8%8B%E8%BD%BD%E5%9B%BA%E4%BB%B6">✔️ 第一步：电脑浏览器手动下载固件</h4><p style="">直接复制你的固件链接，在电脑的 Chrome/Edge/ 火狐 浏览器打开，<strong>手动下载固件文件</strong>到电脑桌面：</p><p style="">plaintext</p><pre><code>https://github.com/hzyitc/openwrt-redmi-ax3000/releases/latest/download/openwrt-ipq50xx-arm-redmi_ax3000-squashfs-nand-factory.ubi
+</code></pre><p style="">✅ 下载的文件名为：<code>openwrt-ipq50xx-arm-redmi_ax3000-squashfs-nand-factory.ubi</code>（大小约 <strong>16MB</strong> 左右）</p><h3 style="" id="%E2%9C%94%EF%B8%8F-%E7%AC%AC%E4%BA%8C%E6%AD%A5%EF%BC%9A%E6%8A%8A%E5%9B%BA%E4%BB%B6%E4%BB%8E%E7%94%B5%E8%84%91%E4%BC%A0%E5%88%B0%E8%B7%AF%E7%94%B1%E5%99%A8%E7%9A%84-%2Ftmp-%E7%9B%AE%E5%BD%95">✔️ 第二步：把固件从电脑传到路由器的 <code>/tmp</code> 目录</h3><p style="">路由器已经能 SSH 登录（账号 root + 密码），就可以用 <strong>SCP 文件传输</strong>，不用装任何复杂软件，分系统说明，<strong>都很简单</strong>：</p><h5 style="" id="%E5%A6%82%E6%9E%9C%E4%BD%A0%E6%98%AF-mac%2Flinux-%E7%94%B5%E8%84%91">如果你是 Mac/Linux 电脑</h5><p style="">不用装软件，直接在电脑的「终端」执行下面的命令，替换路径即可，执行后输入路由器密码就完成传输：</p><pre><code>scp ~/Desktop/openwrt-ipq50xx-arm-redmi_ax3000-squashfs-nand-factory.ubi root@192.30.255.112:/tmp/</code></pre><h5 style="" id="%E5%A6%82%E6%9E%9C%E4%BD%A0%E7%9A%84%E6%98%AFwindwos%E7%94%B5%E8%84%91">如果你的是windwos电脑</h5><blockquote><p style="">Windows 自带的<code>scp</code>默认用 SFTP，我们只需要加一个参数 <code>-O</code> （大写字母 O），强制让<code>scp</code>使用<strong>传统的 SSH 协议</strong>传输文件，完美避开缺失的<code>sftp-server</code>组件，路由器原生支持 SSH 协议，<strong>执行就必成功</strong>！</p></blockquote><p style="">✅ 直接复制下面的命令，在你的【PowerShell】里粘贴执行即可（不用改任何内容）</p><pre><code>scp -O .\openwrt-ipq50xx-arm-redmi_ax3000-squashfs-nand-factory.ubi root@192.168.31.1:/tmp/</code></pre><p style=""></p><h3 style="" id="%E5%BC%80%E5%A7%8B%E5%88%B7%E6%9C%BA">开始刷机</h3><pre><code>cat /proc/cmdline
+mtd="$(grep -oE 'ubi.mtd=[a-zA-Z0-9\-\_]*' /proc/cmdline | cut -d'=' -f2)"
+if [ "$mtd" = "rootfs" ]; then
+    # Flash it as system 2
+    ubiformat /dev/mtd19 -f /tmp/openwrt-ipq50xx-arm-redmi_ax3000-squashfs-nand-factory.ubi
+    nvram set flag_try_sys2_failed=0
+    nvram set flag_boot_rootfs=1
+    nvram set flag_last_success=1
+    nvram commit
+elif [ "$mtd" = "rootfs_1" ]; then
+    # Flash it as system 1
+    ubiformat /dev/mtd18 -f /tmp/openwrt-ipq50xx-arm-redmi_ax3000-squashfs-nand-factory.ubi
+    nvram set flag_try_sys1_failed=0
+    nvram set flag_boot_rootfs=0
+    nvram set flag_last_success=0
+    nvram commit
+fi
+
+#&nbsp;Reboot
+reboot
+
+
+</code></pre><p style="text-align: left; line-height: 1.6">等待代码跑完，路由器会自动重启，路由器重启完成后进入<code>192.168.1.1</code>用户名<code>root</code>密码为空</p><p style=""><img src="https://pic4.zhimg.com/v2-bdf7a837486e7b3ddeb4a60aa38aae5f_r.jpg" alt="" width="100%" height="100%" style="display: inline-block"></p><p style="">▲ 进入了熟悉的OpenWrt系统了，怎么是ARMV7？IPQ5018不是A53架构64位的吗？</p><p style=""><img src="https://pic2.zhimg.com/v2-b7115a315b83466d19f6a565e31bf917_r.jpg" alt="" width="100%" height="100%" style="display: inline-block"></p><p style="text-align: left; line-height: 1.6">▲ 这个是原生的系统，没有主题，默认是英文，需要手动安装中文语言包！来到软件包界面</p><p style=""><img src="https://pic1.zhimg.com/v2-536e5bd27ee0d81ad30f31aeaccd6086_r.jpg" alt="" width="100%" height="100%" style="display: inline-block"></p><p style="text-align: left; line-height: 1.6">▲ 需要联网，先更新一下软件列表，然后输入ZH，找到base开头的中文语言包，点击install完成后，刷新页面就会变成中文了。</p><p style="text-align: left; line-height: 1.6">是不是很简单，全程不需要下载任何东西，<strong>全网最简单的红米AX3000系列刷入OpenWrt的方法，后面OpenWrt如何折腾请随意了。</strong></p><p style="text-align: left; line-height: 1.6">如果有任何变砖，或者开机指示灯不亮等问题，因为前面刷了Uboot，那么现在可以断电顶住Rest按键通电10秒，输入<code>192.168.10.1</code>进入Uboot界面了，后续升级或者重新刷入系统可以在这里操作。</p><p style=""><img src="https://pic1.zhimg.com/v2-388066e8f2902961ebae8ed700505568_r.jpg" alt="" width="100%" height="100%" style="display: inline-block"></p><h2 style="text-align: left" id="%E8%AE%BE%E7%BD%AEopenwrt%E7%B3%BB%E7%BB%9F">设置openwrt系统</h2><p style="text-align: left">刚进系统是没有密码的，先设置一个密码</p><p style="text-align: left"><img src="/upload/image-SlKX.png" width="100%" height="100%" style="display: inline-block" sizes="(max-width: 640px) 94vw, (max-width: 768px) 92vw, (max-width: 1024px) 88vw, min(800px, 85vw)" srcset="/upload/image-SlKX.png?width=800 800w, /upload/image-SlKX.png?width=1600 1600w, /upload/image-SlKX.png?width=400 400w, /upload/image-SlKX.png?width=1200 1200w"></p><p style="">这是最简单的办法，直接在你截图所在的界面操作即可。</p><ol><li><p style=""><strong>进入管理页面</strong> 在顶部的菜单栏中，点击 <strong>System (系统)</strong>，然后在下拉菜单中选择 <strong>Administration (管理权)</strong>。</p></li><li><p style=""><strong>输入新密码</strong> 在打开的页面中，你会看到 <code>Router Password</code> (路由器密码) 这一栏。</p><ul><li><p style=""><strong>Password:</strong> 输入你想设置的密码。</p></li><li><p style=""><strong>Confirmation:</strong> 再次输入相同的密码。</p></li></ul></li><li><p style=""><strong>保存设置</strong> 滚动到页面最底部，点击 <strong>Save &amp; Apply (保存 &amp; 应用)</strong> 按钮。</p></li></ol><blockquote><p style=""><strong>注意：</strong> 保存后，黄色的警告横幅应该会消失。下次登录或使用 SSH 连接时，用户名为 <code>root</code>，密码为你刚才设置的密码。</p></blockquote><p style=""></p><p style="">进入无线模块选定信道点击添加，添加局域网</p><p style=""><img src="/upload/image-Kefv.png" width="50%" height="auto" style="display: inline-block" sizes="(max-width: 640px) 94vw, (max-width: 768px) 92vw, (max-width: 1024px) 88vw, min(800px, 85vw)" srcset="/upload/image-Kefv.png?width=800 800w, /upload/image-Kefv.png?width=1600 1600w, /upload/image-Kefv.png?width=400 400w, /upload/image-Kefv.png?width=1200 1200w"></p><p style=""><img src="/upload/image-FGUN.png" width="100%" height="100%" style="display: inline-block" sizes="(max-width: 640px) 94vw, (max-width: 768px) 92vw, (max-width: 1024px) 88vw, min(800px, 85vw)" srcset="/upload/image-FGUN.png?width=800 800w, /upload/image-FGUN.png?width=1600 1600w, /upload/image-FGUN.png?width=400 400w, /upload/image-FGUN.png?width=1200 1200w"></p><h3 style="" id="%E7%AC%AC%E4%B8%80%E6%AD%A5%EF%BC%9A%E5%BC%80%E5%A7%8B%E8%AE%BE%E7%BD%AE%E6%97%A0%E7%BA%BFwan%E5%8F%A3%E9%80%89%E5%AE%9A%E4%BF%A1%E9%81%93">第一步：开始设置无线wan口选定信道</h3><p style="">radio0是2.4G，radio1是5G信道，考虑到校园网速度跑的并不快，所以可以使用5G即作为WAN口，也作为LAN口，点击扫描后</p><ol><li><p style=""><strong>Network</strong> -&gt; <strong>Wireless</strong>。</p></li><li><p style="">你会看到无线列表界面，找到你想用来连接上级路由的频段（建议用 <strong>5G</strong>，也就是 <code>radio1</code>，速度快）。</p></li></ol><h3 style="" id="%E7%AC%AC%E4%BA%8C%E6%AD%A5%EF%BC%9A%E6%89%AB%E6%8F%8F%E4%B8%8A%E7%BA%A7%E4%BF%A1%E5%8F%B7%EF%BC%88%E5%85%88%E5%85%B3%E9%97%AD%E5%BD%93%E5%89%8D%E4%BF%A1%E9%81%93%E7%9A%84%E5%85%B6%E4%BB%96%E5%B1%80%E5%9F%9F%E7%BD%91%EF%BC%89">第二步：扫描上级信号（先关闭当前信道的其他局域网）</h3><ol><li><p style="">在对应的频段（如 <code>Generic MAC80211 802.11ax/ac/n (radio1)</code>）旁边，点击 <strong>Scan（扫描）</strong> 按钮。</p></li><li><p style="">在弹出的列表中，找到你要连接的那个 Wi-Fi（上级路由的 SSID）。</p></li><li><p style="">点击右侧的 <strong>Join Network（加入网络）</strong>。</p></li><li><p style=""><img src="/upload/image-tAnr.png" width="100%" height="100%" style="display: inline-block" sizes="(max-width: 640px) 94vw, (max-width: 768px) 92vw, (max-width: 1024px) 88vw, min(800px, 85vw)" srcset="/upload/image-tAnr.png?width=800 800w, /upload/image-tAnr.png?width=1600 1600w, /upload/image-tAnr.png?width=400 400w, /upload/image-tAnr.png?width=1200 1200w"></p></li></ol><h3 style="" id="%E7%AC%AC%E4%B8%89%E6%AD%A5%EF%BC%9A%E5%85%B3%E9%94%AE%E9%85%8D%E7%BD%AE%EF%BC%88%E8%BF%99%E6%98%AF%E6%9C%80%E9%87%8D%E8%A6%81%E7%9A%84%E4%B8%80%E6%AD%A5%EF%BC%89">第三步：关键配置（这是最重要的一步）</h3><p style="">点击加入后，会弹出一个配置浮窗，请务必修改以下两项：</p><ol><li><p style=""><strong>WPA Passphrase</strong>：填入上级 Wi-Fi 的密码。</p></li><li><p style=""><strong>Name of the new network</strong>：保持默认或填 <code>wwan</code>。</p></li><li><p style=""><strong>Assign firewall-zone</strong>（防火墙区域）：</p><ul><li><p style=""><strong>这里一定要选 </strong><code>wan</code><strong> (红色)</strong>。</p></li><li><p style=""><em>解释</em>：这是实现你“保持局域网独立性”的核心。选了 <code>wan</code>，OpenWrt 才会启动 NAT 防火墙隔离，把这个 Wi-Fi 当作宽带入口。如果你选了 <code>lan</code>，就会变成桥接中继。</p></li><li><p style=""><img src="/upload/image-oRmN.png" width="100%" height="100%" style="display: inline-block" sizes="(max-width: 640px) 94vw, (max-width: 768px) 92vw, (max-width: 1024px) 88vw, min(800px, 85vw)" srcset="/upload/image-oRmN.png?width=800 800w, /upload/image-oRmN.png?width=1600 1600w, /upload/image-oRmN.png?width=400 400w, /upload/image-oRmN.png?width=1200 1200w"></p></li></ul></li></ol><h3 style="" id="%E7%AC%AC%E5%9B%9B%E6%AD%A5%EF%BC%9A%E4%BF%9D%E5%AD%98%E5%B9%B6%E7%A1%AE%E8%AE%A4">第四步：保存并确认</h3><ol><li><p style="">点击 <strong>Submit</strong>。</p></li><li><p style="">系统会自动带你回到无线配置详情页，此时你会发现 <code>Mode</code> 变成了 <strong>Client</strong>。</p></li><li><p style="">点击页面底部的 <strong>Save &amp; Apply</strong>。</p></li><li><p style=""><img src="/upload/image-JFlF.png" width="100%" height="100%" style="display: inline-block" sizes="(max-width: 640px) 94vw, (max-width: 768px) 92vw, (max-width: 1024px) 88vw, min(800px, 85vw)" srcset="/upload/image-JFlF.png?width=800 800w, /upload/image-JFlF.png?width=1600 1600w, /upload/image-JFlF.png?width=400 400w, /upload/image-JFlF.png?width=1200 1200w"></p></li></ol><h3 style="" id="%E7%BB%93%E6%9E%9C%E9%AA%8C%E8%AF%81">结果验证</h3><p style="">配置完成后，回到 <strong>Network</strong> -&gt; <strong>Wireless</strong> 页面，你应该能看到 <code>radio1</code> 下面现在有了<strong>两个</strong>接口：</p><ol><li><p style=""><strong>Master</strong>: <code>YanChang-WIFI-5G</code> (你图里的这个，发射信号给你手机用)。</p></li><li><p style=""><strong>Client</strong>: 连接着上级 Wi-Fi (作为 WAN 口接收网络)。</p></li></ol><p style=""><strong>注意</strong>：</p><ul><li><p style="">当同一个 5G 频段既做 Master 又做 Client 时，无线速度会减半（因为要分时复用）。</p></li><li><p style="">如果你想追求极速，且上级路由信号够强，可以考虑用 2.4G 去连上级路由（Client），保留 5G 纯粹给自己用（Master）；或者反过来。</p></li></ul><h2 style="" id="%E6%A0%A1%E5%9B%AD%E7%BD%91%E8%AE%A4%E8%AF%81">校园网认证</h2><p style="">但是此时手机和其他设备连接路由器后还是无法触发校园网认证的，因此还是需要进一步的设置</p><h3 style="" id="%E4%BF%AE%E6%94%B9ttl%EF%BC%88%E5%8F%AF%E9%80%89%EF%BC%8C%E6%9C%89%E5%BE%88%E5%A4%A7%E5%8F%AF%E8%83%BD%E4%B8%8E%E6%AD%A4%E6%97%A0%E5%85%B3%EF%BC%89">修改TTL（可选，有很大可能与此无关）</h3><p style="">虽然学校看不到MAC 地址无法通过MAC地址确定是使用路由器，但他们可以通过 <strong>TTL (Time To Live)</strong> 发现在用路由器从而拒绝。</p><ul><li><p style=""><strong>原理</strong>：</p><ul><li><p style="">Windows 发出的数据包默认 TTL = 128。</p></li><li><p style="">经过路由器转发后，TTL 会减 1，变成 127。</p></li><li><p style="">学校服务器一看：“哎？这有个 TTL 127 的包，说明这并不是直接连的电脑，而是经过了一层路由！” -&gt; <strong>检测到共享上网</strong>。</p></li></ul></li><li><p style=""><strong>破解方法 (OpenWrt 神技)</strong>： 我们可以强制路由器把所有发出去的包，TTL 都改回 64 或 128，假装自己就是源头。</p></li></ul><p style=""><strong>操作步骤：</strong></p><ol><li><p style="">在 OpenWrt 菜单，找到 <strong>Network</strong> -&gt; <strong>Firewall</strong> (防火墙)。</p></li><li><p style="">点击 <strong>Custom Rules</strong> (自定义规则) 选项卡。</p></li></ol><p style="">在编辑框的<strong>最下面</strong>，复制粘贴这行代码（这是一行通用的防检测代码）：</p><pre><code># 强制修改 TTL 为 64 (防检测)
+iptables -t mangle -I POSTROUTING -o wlan0 -j TTL --ttl-set 64
+</code></pre><ul><li><p style=""><em>注意</em>：<code>wlan0</code> 是你连接学校 WiFi 的那个接口名。如果不确定，可以去 Interfaces 页面看 WWAN 对应的物理接口是 <code>wlan0</code> 还是 <code>wlan1</code>。或者直接用下面这行<strong>万能通用版</strong>（对所有接口生效）：</p></li></ul><pre><code>iptables -t mangle -I POSTROUTING -j TTL --ttl-set 64
+</code></pre><ol><li><p style="">点击右下角的 <strong>Restart Firewall</strong> (重启防火墙)。</p></li></ol><p style=""><img src="/upload/image-akrf.png" width="100%" height="100%" style="display: inline-block" sizes="(max-width: 640px) 94vw, (max-width: 768px) 92vw, (max-width: 1024px) 88vw, min(800px, 85vw)" srcset="/upload/image-akrf.png?width=800 800w, /upload/image-akrf.png?width=1600 1600w, /upload/image-akrf.png?width=400 400w, /upload/image-akrf.png?width=1200 1200w"></p><p style=""></p><p style="">但是此时依旧是无法进入校园网的认证界面</p><p style=""><img src="/upload/image-yMnB.png" width="100%" height="100%" style="display: inline-block" sizes="(max-width: 640px) 94vw, (max-width: 768px) 92vw, (max-width: 1024px) 88vw, min(800px, 85vw)" srcset="/upload/image-yMnB.png?width=800 800w, /upload/image-yMnB.png?width=1600 1600w, /upload/image-yMnB.png?width=400 400w, /upload/image-yMnB.png?width=1200 1200w"></p><p style="">下一步开始修复DNS问题</p><p style="">从图来看：</p><ol><li><p style=""><strong>HTTP 502 Bad Gateway</strong>：这意味着浏览器<strong>已经解析出了 IP</strong>，并且连上了一个服务器（网关），但是这个服务器无法正常把网页内容传给你。</p></li><li><p style=""><strong>IP 地址获取正常</strong>：<code>172.27.12.177</code>，DNS 也是学校的 <code>202.115.128.33</code>。</p></li></ol><p style="">这通常是因为校园网的认证页面（<code>abc.cdut.edu.cn</code>）解析出来的 IP 是一个<strong>局域网/内网 IP</strong>，而 OpenWrt 默认开启了一项叫 <strong>“DNS 重绑定保护 (DNS Rebinding Protection)”</strong> 的安全功能，它会拦截这种解析，或者导致连接异常。</p><p style="">请尝试以下步骤，能立刻解决问题：</p><h3 style="" id="%E7%AC%AC%E4%B8%80%E6%AD%A5%EF%BC%9A%E5%85%B3%E9%97%AD-dns-%E9%87%8D%E7%BB%91%E5%AE%9A%E4%BF%9D%E6%8A%A4-(%E6%9C%80%E5%85%B3%E9%94%AE%E7%9A%84%E4%B8%80%E6%AD%A5)">第一步：关闭 DNS 重绑定保护 (最关键的一步)</h3><ol><li><p style="">登录 OpenWrt 后台。</p></li><li><p style="">点击顶部菜单 <strong>Network (网络)</strong> -&gt; <strong>DHCP and DNS</strong>.</p></li><li><p style="">在 <strong>General Settings (常规设置)</strong> 页面中，找到 <strong>Rebind protection (重绑定保护)</strong>。</p></li><li><p style=""><strong>取消勾选</strong> 这个选项（去掉钩）。</p></li><li><p style="">点击页面底部的 <strong>Save &amp; Apply (保存并应用)</strong>。</p></li></ol><h3 style="" id="%E7%AC%AC%E4%BA%8C%E6%AD%A5%EF%BC%9A%E5%BC%BA%E5%88%B6%E5%88%B7%E6%96%B0-dns-%E7%BC%93%E5%AD%98%E5%B9%B6%E9%87%8D%E8%AF%95">第二步：强制刷新 DNS 缓存并重试</h3><p style="">修改完配置后，之前的错误缓存可能还在。</p><ol><li><p style=""><strong>断开</strong> 电脑/手机 WiFi，然后<strong>重新连接</strong>。</p></li><li><p style="">不要直接刷新那个 502 的页面，另开一个标签页输入认证的地址进入<br><img src="/upload/image-csms.png" width="100%" height="100%" style="display: inline-block" sizes="(max-width: 640px) 94vw, (max-width: 768px) 92vw, (max-width: 1024px) 88vw, min(800px, 85vw)" srcset="/upload/image-csms.png?width=800 800w, /upload/image-csms.png?width=1600 1600w, /upload/image-csms.png?width=400 400w, /upload/image-csms.png?width=1200 1200w"></p></li></ol><p style="">此时就可以愉快的玩耍了。</p></article>
+      <div
+        class="mt-10 flex flex-col sm:flex-row sm:justify-between"
+      >
+        <div class="flex justify-start">
+          <a
+            role="navigation"
+            class="group inline-flex items-center gap-2 truncate text-sm text-gray-600 hover:text-gray-900 dark:text-slate-100 dark:hover:text-slate-200"
+            href="/archives/javascript-webni-xiang-ji-chu"
+            title="转载javascript Web逆向基础"
+          >
+            <span class="i-tabler-chevron-left translate-x-1 text-lg transition-all group-hover:-translate-x-0"></span>
+            <span>转载javascript Web逆向基础</span>
+          </a>
+        </div>
+        <div class="flex justify-end">
+          <a
+            role="navigation"
+            class="group inline-flex items-center gap-2 truncate text-sm text-gray-600 hover:text-gray-900 dark:text-slate-100 dark:hover:text-slate-200"
+            href="/archives/doc88.comni-xiang-7QOajz6c"
+            title="doc88.com逆向（转载自@Bear 🐻）"
+          >
+            <span>doc88.com逆向（转载自@B...</span>
+            <span class="i-tabler-chevron-right -translate-x-1 text-lg transition-all group-hover:translate-x-0"></span>
+          </a>
+        </div>
+      </div>
+      <hr class="my-10 dark:border-slate-700" />
+      <div id="comment">
+        <h2 class="mb-2 text-base font-medium text-gray-900 dark:text-slate-50">评论</h2>
+        <div id="comment-content-halo-run-Post-c0b2a1b3-085d-4f77-b9a3-be3eef9c4f9d"></div>
+<script type="module" data-pjax>
+  import { init } from "/plugins/PluginCommentWidget/assets/static/comment-widget.js?version=3.1.1";
+  init(
+    "#comment-content-halo-run-Post-c0b2a1b3-085d-4f77-b9a3-be3eef9c4f9d",
+    {
+      group: "content.halo.run",
+      kind: "Post",
+      name: "c0b2a1b3-085d-4f77-b9a3-be3eef9c4f9d",
+    }
+  );
+</script>
+
+      </div>
+    </div>
+  
+      </div>
+      
+        
+    <aside class="z-0 hidden w-72 flex-col gap-6 md:flex">
+  
+    
+      
+    <div
+      class="toc-container sticky top-20 z-[5] w-full cursor-pointer rounded-xl bg-white p-3 shadow transition-all duration-500 hover:shadow-md dark:bg-slate-800"
+    >
+      <h2 class="inline-flex items-center gap-2 text-base dark:text-slate-50">
+        <span class="i-tabler-list text-lg"></span>
+        目录
+      </h2>
+      <div class="toc mt-2 max-h-64 overflow-auto"></div>
+    </div>
+  
+    
+    
+      <div
+  class="w-full overflow-hidden rounded-xl bg-white p-3 shadow transition-all duration-500 hover:shadow-md dark:bg-slate-800"
+>
+  <h2 class="inline-flex items-center gap-2 text-base dark:text-slate-50">
+    <span class="i-tabler-stairs-up text-lg text-red-600 dark:text-red-700"></span>
+    热门文章
+  </h2>
+  <div>
+    <ul
+      role="list"
+      class="divide-y divide-gray-100 dark:divide-slate-700"
+    >
+      <li class="py-3">
+        <div class="flex items-center justify-between">
+          <div class="flex flex-col gap-1">
+            <h3 class="line-clamp-2 text-sm font-medium hover:text-gray-500 hover:underline dark:text-slate-100">
+              <a href="/archives/hong-mi-ax3000-ra81-mian-chai-ji-kai-qi-sshshua-ru-openwrtjiao-cheng" title="红米AX3000(RA81)免拆机开启SSH刷入OpenWrt教程">红米AX3000(RA81)免拆机开启SSH刷入OpenWrt教程</a>
+            </h3>
+            <p
+              class="text-xs tabular-nums text-gray-500 dark:text-slate-400"
+            >2026-01-18</p>
+          </div>
+          <div class="inline-flex items-center gap-1 text-xs text-gray-600 dark:text-slate-500">
+            <span class="i-tabler-eye"></span>
+            <span class="tabular-nums">886</span>
+          </div>
+        </div>
+      </li>
+      <li class="py-3">
+        <div class="flex items-center justify-between">
+          <div class="flex flex-col gap-1">
+            <h3 class="line-clamp-2 text-sm font-medium hover:text-gray-500 hover:underline dark:text-slate-100">
+              <a href="/archives/win11-bug-re-dian-dhcpchu-xian-wen-ti" title="[故障排查] Windows 11 移动热点无法获取 IP 及无网络问题的深度分析与解决">[故障排查] Windows 11 移动热点无法获取 IP 及无网络问题的深度分析与解决</a>
+            </h3>
+            <p
+              class="text-xs tabular-nums text-gray-500 dark:text-slate-400"
+            >2026-01-03</p>
+          </div>
+          <div class="inline-flex items-center gap-1 text-xs text-gray-600 dark:text-slate-500">
+            <span class="i-tabler-eye"></span>
+            <span class="tabular-nums">176</span>
+          </div>
+        </div>
+      </li>
+      <li class="py-3">
+        <div class="flex items-center justify-between">
+          <div class="flex flex-col gap-1">
+            <h3 class="line-clamp-2 text-sm font-medium hover:text-gray-500 hover:underline dark:text-slate-100">
+              <a href="/archives/lan-qiao-bei-guo-sai-jie-shu-liao" title="蓝桥杯国赛结束了">蓝桥杯国赛结束了</a>
+            </h3>
+            <p
+              class="text-xs tabular-nums text-gray-500 dark:text-slate-400"
+            >2026-06-06</p>
+          </div>
+          <div class="inline-flex items-center gap-1 text-xs text-gray-600 dark:text-slate-500">
+            <span class="i-tabler-eye"></span>
+            <span class="tabular-nums">159</span>
+          </div>
+        </div>
+      </li>
+      <li class="py-3">
+        <div class="flex items-center justify-between">
+          <div class="flex flex-col gap-1">
+            <h3 class="line-clamp-2 text-sm font-medium hover:text-gray-500 hover:underline dark:text-slate-100">
+              <a href="/archives/bu-shu-sslzheng-shu-pei-he-dai-li-shi-xian-httpsjia-mi" title="部署SSL证书配合nginx实现https加密">部署SSL证书配合nginx实现https加密</a>
+            </h3>
+            <p
+              class="text-xs tabular-nums text-gray-500 dark:text-slate-400"
+            >2025-09-01</p>
+          </div>
+          <div class="inline-flex items-center gap-1 text-xs text-gray-600 dark:text-slate-500">
+            <span class="i-tabler-eye"></span>
+            <span class="tabular-nums">153</span>
+          </div>
+        </div>
+      </li>
+      <li class="py-3">
+        <div class="flex items-center justify-between">
+          <div class="flex flex-col gap-1">
+            <h3 class="line-clamp-2 text-sm font-medium hover:text-gray-500 hover:underline dark:text-slate-100">
+              <a href="/archives/doc88.comni-xiang-7QOajz6c" title="doc88.com逆向（转载自@Bear 🐻）">doc88.com逆向（转载自@Bear 🐻）</a>
+            </h3>
+            <p
+              class="text-xs tabular-nums text-gray-500 dark:text-slate-400"
+            >2026-01-21</p>
+          </div>
+          <div class="inline-flex items-center gap-1 text-xs text-gray-600 dark:text-slate-500">
+            <span class="i-tabler-eye"></span>
+            <span class="tabular-nums">138</span>
+          </div>
+        </div>
+      </li>
+      <li class="py-3">
+        <div class="flex items-center justify-between">
+          <div class="flex flex-col gap-1">
+            <h3 class="line-clamp-2 text-sm font-medium hover:text-gray-500 hover:underline dark:text-slate-100">
+              <a href="/archives/wei-ming-ming-wen-zhang-cAzG3n5H" title="openlist挂载中国联通云盘">openlist挂载中国联通云盘</a>
+            </h3>
+            <p
+              class="text-xs tabular-nums text-gray-500 dark:text-slate-400"
+            >2026-02-23</p>
+          </div>
+          <div class="inline-flex items-center gap-1 text-xs text-gray-600 dark:text-slate-500">
+            <span class="i-tabler-eye"></span>
+            <span class="tabular-nums">124</span>
+          </div>
+        </div>
+      </li>
+      <li class="py-3">
+        <div class="flex items-center justify-between">
+          <div class="flex flex-col gap-1">
+            <h3 class="line-clamp-2 text-sm font-medium hover:text-gray-500 hover:underline dark:text-slate-100">
+              <a href="/archives/wei-shi-me-tong-yi-kou-jing-de-gr-qu-xian-hu" title="为什么同一口井的 GR 曲线，会长出三条完全不同的 INPEFA 曲线？——从一段 Python 代码讲透全局、局部与分组视角">为什么同一口井的 GR 曲线，会长出三条完全不同的 INPEFA 曲线？——从一段 Python 代码讲透全局、局部与分组视角</a>
+            </h3>
+            <p
+              class="text-xs tabular-nums text-gray-500 dark:text-slate-400"
+            >2026-04-08</p>
+          </div>
+          <div class="inline-flex items-center gap-1 text-xs text-gray-600 dark:text-slate-500">
+            <span class="i-tabler-eye"></span>
+            <span class="tabular-nums">113</span>
+          </div>
+        </div>
+      </li>
+      <li class="py-3">
+        <div class="flex items-center justify-between">
+          <div class="flex flex-col gap-1">
+            <h3 class="line-clamp-2 text-sm font-medium hover:text-gray-500 hover:underline dark:text-slate-100">
+              <a href="/archives/wei-ming-ming-wen-zhang-4xTV2bAT" title="基于 Termux 与 Tmoe 在 Android 上部署 Ubuntu 24.04 (Chroot)">基于 Termux 与 Tmoe 在 Android 上部署 Ubuntu 24.04 (Chroot)</a>
+            </h3>
+            <p
+              class="text-xs tabular-nums text-gray-500 dark:text-slate-400"
+            >2026-03-29</p>
+          </div>
+          <div class="inline-flex items-center gap-1 text-xs text-gray-600 dark:text-slate-500">
+            <span class="i-tabler-eye"></span>
+            <span class="tabular-nums">106</span>
+          </div>
+        </div>
+      </li>
+      <li class="py-3">
+        <div class="flex items-center justify-between">
+          <div class="flex flex-col gap-1">
+            <h3 class="line-clamp-2 text-sm font-medium hover:text-gray-500 hover:underline dark:text-slate-100">
+              <a href="/archives/homelab-zhe-teng-ji-authentik-music-tag-web-wan-mei-bu-shu-shi-jian" title="HomeLab 折腾记：Authentik + Music-Tag-Web 完美部署实践">HomeLab 折腾记：Authentik + Music-Tag-Web 完美部署实践</a>
+            </h3>
+            <p
+              class="text-xs tabular-nums text-gray-500 dark:text-slate-400"
+            >2026-02-21</p>
+          </div>
+          <div class="inline-flex items-center gap-1 text-xs text-gray-600 dark:text-slate-500">
+            <span class="i-tabler-eye"></span>
+            <span class="tabular-nums">100</span>
+          </div>
+        </div>
+      </li>
+      <li class="py-3">
+        <div class="flex items-center justify-between">
+          <div class="flex flex-col gap-1">
+            <h3 class="line-clamp-2 text-sm font-medium hover:text-gray-500 hover:underline dark:text-slate-100">
+              <a href="/archives/ruan-jian-kai-fa-yi-dong-gong-zuo-zhan-xuan-gou" title="软件开发移动工作站选购">软件开发移动工作站选购</a>
+            </h3>
+            <p
+              class="text-xs tabular-nums text-gray-500 dark:text-slate-400"
+            >2025-10-03</p>
+          </div>
+          <div class="inline-flex items-center gap-1 text-xs text-gray-600 dark:text-slate-500">
+            <span class="i-tabler-eye"></span>
+            <span class="tabular-nums">100</span>
+          </div>
+        </div>
+      </li>
+    </ul>
+  </div>
+</div>
+
+    
+      <div
+  class="w-full overflow-hidden rounded-xl bg-white p-3 shadow transition-all duration-500 hover:shadow-md dark:bg-slate-800"
+>
+  <h2 class="inline-flex items-center gap-2 text-base dark:text-slate-50">
+    <span class="i-tabler-category text-lg"></span>
+    分类目录
+  </h2>
+  <div class="mt-2">
+    <ul class="space-y-1">
+      <li>
+    <a
+      href="/categories/sui-sui-nian"
+      title="碎碎念"
+      class="group flex items-center justify-between rounded px-2 py-1 transition-all hover:bg-gray-100 dark:hover:bg-slate-700"
+    >
+      <span class="text-sm opacity-80 dark:text-slate-50">碎碎念</span>
+      <span
+        class="rounded bg-gray-100 px-1 py-0.5 text-xs tabular-nums opacity-70 group-hover:bg-white dark:bg-slate-600 dark:text-slate-50 dark:group-hover:bg-slate-500"
+      >73</span>
+    </a>
+    
+  </li><li>
+    <a
+      href="/categories/fu-wu-qi-ji-shu-zhe-teng"
+      title="技术折腾"
+      class="group flex items-center justify-between rounded px-2 py-1 transition-all hover:bg-gray-100 dark:hover:bg-slate-700"
+    >
+      <span class="text-sm opacity-80 dark:text-slate-50">技术折腾</span>
+      <span
+        class="rounded bg-gray-100 px-1 py-0.5 text-xs tabular-nums opacity-70 group-hover:bg-white dark:bg-slate-600 dark:text-slate-50 dark:group-hover:bg-slate-500"
+      >112</span>
+    </a>
+    
+  </li><li>
+    <a
+      href="/categories/xue-xi"
+      title="学习"
+      class="group flex items-center justify-between rounded px-2 py-1 transition-all hover:bg-gray-100 dark:hover:bg-slate-700"
+    >
+      <span class="text-sm opacity-80 dark:text-slate-50">学习</span>
+      <span
+        class="rounded bg-gray-100 px-1 py-0.5 text-xs tabular-nums opacity-70 group-hover:bg-white dark:bg-slate-600 dark:text-slate-50 dark:group-hover:bg-slate-500"
+      >32</span>
+    </a>
+    
+  </li><li>
+    <a
+      href="/categories/sheng-huo-ji-lu"
+      title="生活记录"
+      class="group flex items-center justify-between rounded px-2 py-1 transition-all hover:bg-gray-100 dark:hover:bg-slate-700"
+    >
+      <span class="text-sm opacity-80 dark:text-slate-50">生活记录</span>
+      <span
+        class="rounded bg-gray-100 px-1 py-0.5 text-xs tabular-nums opacity-70 group-hover:bg-white dark:bg-slate-600 dark:text-slate-50 dark:group-hover:bg-slate-500"
+      >23</span>
+    </a>
+    
+  </li>
+    </ul>
+  </div>
+</div>
+
+    
+      <div
+  class="w-full overflow-hidden rounded-xl bg-white p-3 shadow transition-all duration-500 hover:shadow-md dark:bg-slate-800"
+>
+  <div class="flex items-center justify-between">
+    <h2 class="inline-flex items-center gap-2 text-base dark:text-slate-50">
+      <span class="i-tabler-tags text-lg"></span>
+      标签
+    </h2>
+    <a
+      class="group inline-flex items-center gap-2 text-sm text-gray-600 transition-all hover:text-gray-900 dark:text-slate-400 dark:hover:text-slate-300"
+      href="/tags"
+    >
+      <span>更多</span>
+      <span class="i-tabler-chevron-right -translate-x-1 text-lg transition-all group-hover:translate-x-0"></span>
+    </a>
+  </div>
+  <div class="mt-2 flex flex-wrap gap-2">
+    <a
+      href="/tags/sui-sui-nian"
+      title="碎碎念"
+      class="inline-flex items-center gap-x-1.5 rounded-full border border-gray-200 bg-white px-2.5 py-1 text-xs font-medium text-gray-800 shadow-sm hover:border-indigo-400 dark:border-slate-800 dark:bg-slate-700 dark:text-slate-200 dark:hover:border-indigo-200"
+    >
+      #碎碎念
+      <sup>68</sup>
+    </a><a
+      href="/tags/suan-fa"
+      title="算法"
+      class="inline-flex items-center gap-x-1.5 rounded-full border border-gray-200 bg-white px-2.5 py-1 text-xs font-medium text-gray-800 shadow-sm hover:border-indigo-400 dark:border-slate-800 dark:bg-slate-700 dark:text-slate-200 dark:hover:border-indigo-200"
+    >
+      #算法
+      <sup>24</sup>
+    </a><a
+      href="/tags/da-mo-xing"
+      title="大模型"
+      class="inline-flex items-center gap-x-1.5 rounded-full border border-gray-200 bg-white px-2.5 py-1 text-xs font-medium text-gray-800 shadow-sm hover:border-indigo-400 dark:border-slate-800 dark:bg-slate-700 dark:text-slate-200 dark:hover:border-indigo-200"
+    >
+      #大模型
+      <sup>12</sup>
+    </a><a
+      href="/tags/linux"
+      title="linux"
+      class="inline-flex items-center gap-x-1.5 rounded-full border border-gray-200 bg-white px-2.5 py-1 text-xs font-medium text-gray-800 shadow-sm hover:border-indigo-400 dark:border-slate-800 dark:bg-slate-700 dark:text-slate-200 dark:hover:border-indigo-200"
+    >
+      #linux
+      <sup>59</sup>
+    </a><a
+      href="/tags/webdav"
+      title="webdav"
+      class="inline-flex items-center gap-x-1.5 rounded-full border border-gray-200 bg-white px-2.5 py-1 text-xs font-medium text-gray-800 shadow-sm hover:border-indigo-400 dark:border-slate-800 dark:bg-slate-700 dark:text-slate-200 dark:hover:border-indigo-200"
+    >
+      #webdav
+      <sup>2</sup>
+    </a><a
+      href="/tags/mysql"
+      title="mysql"
+      class="inline-flex items-center gap-x-1.5 rounded-full border border-gray-200 bg-white px-2.5 py-1 text-xs font-medium text-gray-800 shadow-sm hover:border-indigo-400 dark:border-slate-800 dark:bg-slate-700 dark:text-slate-200 dark:hover:border-indigo-200"
+    >
+      #mysql
+      <sup>2</sup>
+    </a><a
+      href="/tags/windowsbug"
+      title="windowsBUG"
+      class="inline-flex items-center gap-x-1.5 rounded-full border border-gray-200 bg-white px-2.5 py-1 text-xs font-medium text-gray-800 shadow-sm hover:border-indigo-400 dark:border-slate-800 dark:bg-slate-700 dark:text-slate-200 dark:hover:border-indigo-200"
+    >
+      #windowsBUG
+      <sup>4</sup>
+    </a><a
+      href="/tags/kao-yan-fu-shi"
+      title="考研复试"
+      class="inline-flex items-center gap-x-1.5 rounded-full border border-gray-200 bg-white px-2.5 py-1 text-xs font-medium text-gray-800 shadow-sm hover:border-indigo-400 dark:border-slate-800 dark:bg-slate-700 dark:text-slate-200 dark:hover:border-indigo-200"
+    >
+      #考研复试
+      <sup>16</sup>
+    </a><a
+      href="/tags/ros"
+      title="ROS"
+      class="inline-flex items-center gap-x-1.5 rounded-full border border-gray-200 bg-white px-2.5 py-1 text-xs font-medium text-gray-800 shadow-sm hover:border-indigo-400 dark:border-slate-800 dark:bg-slate-700 dark:text-slate-200 dark:hover:border-indigo-200"
+    >
+      #ROS
+      <sup>1</sup>
+    </a><a
+      href="/tags/ddns"
+      title="ddns"
+      class="inline-flex items-center gap-x-1.5 rounded-full border border-gray-200 bg-white px-2.5 py-1 text-xs font-medium text-gray-800 shadow-sm hover:border-indigo-400 dark:border-slate-800 dark:bg-slate-700 dark:text-slate-200 dark:hover:border-indigo-200"
+    >
+      #ddns
+      <sup>3</sup>
+    </a><a
+      href="/tags/halo"
+      title=" halo"
+      class="inline-flex items-center gap-x-1.5 rounded-full border border-gray-200 bg-white px-2.5 py-1 text-xs font-medium text-gray-800 shadow-sm hover:border-indigo-400 dark:border-slate-800 dark:bg-slate-700 dark:text-slate-200 dark:hover:border-indigo-200"
+    >
+      # halo
+      <sup>4</sup>
+    </a><a
+      href="/tags/shen-du-xue-xi"
+      title="深度学习"
+      class="inline-flex items-center gap-x-1.5 rounded-full border border-gray-200 bg-white px-2.5 py-1 text-xs font-medium text-gray-800 shadow-sm hover:border-indigo-400 dark:border-slate-800 dark:bg-slate-700 dark:text-slate-200 dark:hover:border-indigo-200"
+    >
+      #深度学习
+      <sup>12</sup>
+    </a><a
+      href="/tags/proot"
+      title="proot"
+      class="inline-flex items-center gap-x-1.5 rounded-full border border-gray-200 bg-white px-2.5 py-1 text-xs font-medium text-gray-800 shadow-sm hover:border-indigo-400 dark:border-slate-800 dark:bg-slate-700 dark:text-slate-200 dark:hover:border-indigo-200"
+    >
+      #proot
+      <sup>6</sup>
+    </a><a
+      href="/tags/debug"
+      title="DeBug"
+      class="inline-flex items-center gap-x-1.5 rounded-full border border-gray-200 bg-white px-2.5 py-1 text-xs font-medium text-gray-800 shadow-sm hover:border-indigo-400 dark:border-slate-800 dark:bg-slate-700 dark:text-slate-200 dark:hover:border-indigo-200"
+    >
+      #DeBug
+      <sup>33</sup>
+    </a><a
+      href="/tags/alist"
+      title="Alist"
+      class="inline-flex items-center gap-x-1.5 rounded-full border border-gray-200 bg-white px-2.5 py-1 text-xs font-medium text-gray-800 shadow-sm hover:border-indigo-400 dark:border-slate-800 dark:bg-slate-700 dark:text-slate-200 dark:hover:border-indigo-200"
+    >
+      #Alist
+      <sup>6</sup>
+    </a><a
+      href="/tags/python"
+      title="python"
+      class="inline-flex items-center gap-x-1.5 rounded-full border border-gray-200 bg-white px-2.5 py-1 text-xs font-medium text-gray-800 shadow-sm hover:border-indigo-400 dark:border-slate-800 dark:bg-slate-700 dark:text-slate-200 dark:hover:border-indigo-200"
+    >
+      #python
+      <sup>18</sup>
+    </a><a
+      href="/tags/ji-qi-xue-xi"
+      title="机器学习"
+      class="inline-flex items-center gap-x-1.5 rounded-full border border-gray-200 bg-white px-2.5 py-1 text-xs font-medium text-gray-800 shadow-sm hover:border-indigo-400 dark:border-slate-800 dark:bg-slate-700 dark:text-slate-200 dark:hover:border-indigo-200"
+    >
+      #机器学习
+      <sup>13</sup>
+    </a><a
+      href="/tags/code-server"
+      title="code-server"
+      class="inline-flex items-center gap-x-1.5 rounded-full border border-gray-200 bg-white px-2.5 py-1 text-xs font-medium text-gray-800 shadow-sm hover:border-indigo-400 dark:border-slate-800 dark:bg-slate-700 dark:text-slate-200 dark:hover:border-indigo-200"
+    >
+      #code-server
+      <sup>1</sup>
+    </a><a
+      href="/tags/nodejs"
+      title="nodejs"
+      class="inline-flex items-center gap-x-1.5 rounded-full border border-gray-200 bg-white px-2.5 py-1 text-xs font-medium text-gray-800 shadow-sm hover:border-indigo-400 dark:border-slate-800 dark:bg-slate-700 dark:text-slate-200 dark:hover:border-indigo-200"
+    >
+      #nodejs
+      <sup>2</sup>
+    </a><a
+      href="/tags/ni-xiang"
+      title="逆向"
+      class="inline-flex items-center gap-x-1.5 rounded-full border border-gray-200 bg-white px-2.5 py-1 text-xs font-medium text-gray-800 shadow-sm hover:border-indigo-400 dark:border-slate-800 dark:bg-slate-700 dark:text-slate-200 dark:hover:border-indigo-200"
+    >
+      #逆向
+      <sup>7</sup>
+    </a><a
+      href="/tags/ngin-x"
+      title="nginx"
+      class="inline-flex items-center gap-x-1.5 rounded-full border border-gray-200 bg-white px-2.5 py-1 text-xs font-medium text-gray-800 shadow-sm hover:border-indigo-400 dark:border-slate-800 dark:bg-slate-700 dark:text-slate-200 dark:hover:border-indigo-200"
+    >
+      #nginx
+      <sup>18</sup>
+    </a><a
+      href="/tags/yun-wei"
+      title="运维"
+      class="inline-flex items-center gap-x-1.5 rounded-full border border-gray-200 bg-white px-2.5 py-1 text-xs font-medium text-gray-800 shadow-sm hover:border-indigo-400 dark:border-slate-800 dark:bg-slate-700 dark:text-slate-200 dark:hover:border-indigo-200"
+    >
+      #运维
+      <sup>49</sup>
+    </a><a
+      href="/tags/filecodebox"
+      title="filecodebox"
+      class="inline-flex items-center gap-x-1.5 rounded-full border border-gray-200 bg-white px-2.5 py-1 text-xs font-medium text-gray-800 shadow-sm hover:border-indigo-400 dark:border-slate-800 dark:bg-slate-700 dark:text-slate-200 dark:hover:border-indigo-200"
+    >
+      #filecodebox
+      <sup>1</sup>
+    </a>
+  </div>
+</div>
+
+    
+  
+</aside>
+  
+      
+      
+    </section>
+    <footer class="mt-10 bg-white py-8 dark:bg-slate-800">
+  <div class="mx-auto max-w-7xl px-4 sm:flex sm:items-center sm:justify-between lg:px-6">
+    <a href="/" class="mb-4 flex items-center justify-center sm:mb-0 sm:justify-start">
+      <img
+        src="/upload/yansuo.jpg"
+        class="mr-3 size-8"
+        alt="畅言的个人网站" sizes="(max-width: 640px) 94vw, (max-width: 768px) 92vw, (max-width: 1024px) 88vw, min(800px, 85vw)" srcset="/upload/yansuo.jpg?width=800 800w, /upload/yansuo.jpg?width=1600 1600w, /upload/yansuo.jpg?width=400 400w, /upload/yansuo.jpg?width=1200 1200w"
+      />
+      <span
+        class="self-center whitespace-nowrap text-2xl font-semibold dark:text-slate-50"
+      >畅言的个人网站</span>
+    </a>
+    
+
+    
+  
+
+
+  </div>
+  <hr class="my-6 border-gray-100 dark:border-slate-700 sm:mx-auto lg:my-8" />
+  <div class="space-y-1">
+    <span
+      class="mx-auto block max-w-7xl px-4 text-center text-sm text-gray-500 dark:text-slate-300 lg:px-6"
+    >
+      <a
+        href="https://beian.miit.gov.cn/"
+        class="hover:underline"
+        target="_blank"
+      >蜀ICP备2026005640号</a>
+    </span>
+    <div
+      class="mx-auto block max-w-7xl px-4 text-center text-sm text-gray-500 dark:text-slate-300 lg:px-6"
+    >
+      <p class="flex items-center justify-center gap-1">
+        <img src="/themes/theme-earth/assets/images/gongan_beian.png?v=1.12.4" class="size-4" alt="gongan_beian" sizes="(max-width: 640px) 94vw, (max-width: 768px) 92vw, (max-width: 1024px) 88vw, min(800px, 85vw)" srcset="/themes/theme-earth/assets/images/gongan_beian.png?v=1.12.4&width=800 800w, /themes/theme-earth/assets/images/gongan_beian.png?v=1.12.4&width=1600 1600w, /themes/theme-earth/assets/images/gongan_beian.png?v=1.12.4&width=400 400w, /themes/theme-earth/assets/images/gongan_beian.png?v=1.12.4&width=1200 1200w" />
+        <a
+          href="https://beian.mps.gov.cn/#/query/webSearch"
+          class="hover:underline"
+          target="_blank"
+        >鲁公网安备37131102371600号</a>
+      </p>
+    </div>
+    <span class="mx-auto block max-w-7xl px-4 text-center text-sm text-gray-500 dark:text-slate-300 lg:px-6">
+      ©
+      2026
+      <a href="/" class="hover:underline">畅言的个人网站</a>. All Rights Reserved. Powered by
+      <a href="http://home.yanchang.pw" class="hover:underline" target="_blank">yanchang</a>.
+    </span>
+    <span class="mx-auto block max-w-7xl px-4 text-center text-sm text-gray-500 dark:text-slate-300 lg:px-6">
+      <div class="flex flex-col items-center gap-2 text-sm text-gray-500">
+    <a href="mailto:yanchang@yanchang.cc" class="hover:text-gray-900 hover:underline transition-colors">
+        违法和不良信息举报邮箱：yanchang@yanchang.cc
+    </a>
+</div>
+
+    </span>
+  </div>
+</footer>
+
+
+
+    
+      
+    <script>
+      main.generateToc();
+    </script>
+  
+    
+
+    <button
+      type="button"
+      id="btn-scroll-to-top"
+      aria-label="回到顶部"
+      class="fixed bottom-5 right-5 flex items-center justify-center rounded-full bg-white p-3 opacity-0 shadow transition-all duration-300 hover:opacity-70 hover:shadow-lg dark:bg-slate-600 lg:bottom-10 lg:right-10"
+    >
+      <span class="i-tabler-chevron-up text-2xl text-gray-600 dark:text-slate-200"></span>
+    </button>
+  </body>
+</html>

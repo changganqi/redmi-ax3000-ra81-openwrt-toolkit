@@ -1,0 +1,13 @@
+Package: kmod-rt2800-soc
+Version: 5.15.167+6.1.110-1-1
+Depends: kernel (=5.15.167-1-c10d3b9bfc20b45e128b218caee4082b), kmod-rt2800-mmio, kmod-rt2800-lib
+Source: feeds/base/kernel/mac80211
+SourceName: kmod-rt2800-soc
+License: GPL-2.0-only
+LicenseFiles: COPYING
+Section: kernel
+SourceDateEpoch: 1726358381
+Maintainer: Felix Fietkau <nbd@nbd.name>
+Architecture: mipsel_24kc
+Installed-Size: 4158
+Description:  Ralink Drivers for RT2x00 cards (RT28xx/RT3xxx SoC)

@@ -1,0 +1,12 @@
+Package: kmod-mt76-core
+Version: 5.15.167+2024-04-03-1e336a85-1
+Depends: kernel (=5.15.167-1-c10d3b9bfc20b45e128b218caee4082b), kmod-mac80211
+Source: feeds/base/kernel/mt76
+SourceName: kmod-mt76-core
+License: GPLv2
+Section: kernel
+SourceDateEpoch: 1720466006
+Maintainer: Felix Fietkau <nbd@nbd.name>
+Architecture: mipsel_24kc
+Installed-Size: 32290
+Description:  MediaTek MT76xx wireless driver

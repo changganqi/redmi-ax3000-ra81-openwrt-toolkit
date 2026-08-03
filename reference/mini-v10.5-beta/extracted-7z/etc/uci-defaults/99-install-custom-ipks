@@ -1,0 +1,24 @@
+#!/bin/sh
+
+# 进入存放 ipk 的目录
+
+cd /root/ipks/
+
+opkg install *.ipk
+
+[ -f /etc/init.d/mentohust ] && /etc/init.d/mentohust enable && sed -i 's/^START=.*/START=99/' /etc/init.d/mentohust && /etc/init.d/mentohust disable && /etc/init.d/mentohust enable
+uci set mentohust.@mentohust[0].pinghost='8.8.8.8'
+uci commit mentohust
+# UA2F 配置
+uci set ua2f.enabled.enabled=1
+uci set ua2f.firewall.handle_fw=1
+uci set ua2f.firewall.handle_tls=1
+uci set ua2f.firewall.handle_intranet=1
+uci set ua2f.main.custom_ua="Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/141.0.0.1 Safari/537.36 Edg/141.0.0.1"
+uci commit ua2f
+service ua2f enable
+service ua2f start
+# (可选) 安装完后删除安装包以节省空间
+# rm -rf /root/ipks/
+
+exit 0

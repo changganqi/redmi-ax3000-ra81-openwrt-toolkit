@@ -1,0 +1,82 @@
+#!/bin/sh
+
+
+uci set luci.main.mediaurlbase='/luci-static/argon'
+uci commit luci
+
+uci set network.lan.ipaddr='192.168.5.1'
+echo -e "password\npassword" | passwd root
+
+uci set wireless.default_radio1.ssid='Nwrt_2.4g'
+uci set wireless.default_radio0.ssid='Nwrt_5g'
+uci set wireless.radio0.disabled='0'
+uci set wireless.radio1.disabled='0'
+uci commit wireless
+wifi reload
+
+
+
+# UA2F 配置
+
+#关软件分流和硬件
+uci set firewall.@defaults[0].flow_offloading='0'
+uci set firewall.@defaults[0].flow_offloading_hw='0'
+uci commit firewall
+
+# 1. 启用 NTP 客户端
+uci set system.ntp.enabled='1'
+
+# 2. 启用作为 NTP 服务器提供服务
+uci set system.ntp.enable_server='1'
+uci set system.ntp.interface='lan'
+# 3. 设置上游 NTP 服务器
+uci delete system.ntp.server 2>/dev/null
+uci add_list system.ntp.server='ntp1.aliyun.com'
+uci add_list system.ntp.server='time1.cloud.tencent.com'
+uci add_list system.ntp.server='stdtime.gov.hk'
+uci add_list system.ntp.server='pool.ntp.org'
+
+# 保存并生效
+uci commit system
+/etc/init.d/sysntpd restart
+#重定向ntp
+uci add firewall redirect
+uci set firewall.@redirect[-1].src='lan'
+uci set firewall.@redirect[-1].dest='lan'
+uci set firewall.@redirect[-1].proto='udp'
+uci set firewall.@redirect[-1].src_dport='123'
+uci set firewall.@redirect[-1].dest_ip='192.168.5.1'
+uci commit firewall
+
+# 进入 nftables 规则目录
+cd /etc/nftables.d
+
+# 使用 cat 创建规则文件 12-mangle-ttl-128.nft
+cat << EOF > 12-mangle-ttl-128.nft
+chain mangle_postrouting_ttl128 {
+    type filter hook postrouting priority 300; policy accept;
+    counter ip ttl set 128
+}
+
+chain mangle_prerouting_ttl128 {
+    type filter hook prerouting priority 300; policy accept;
+    counter ip ttl set 128
+}
+EOF
+
+
+# 重启防火墙应用规则
+service firewall restart
+
+uci set wireless.radio0.txpower='19'
+uci set wireless.radio0.mu_beamformer='0'
+uci set wireless.radio0.airtime_fairness='0'
+uci set wireless.radio1.airtime_fairness='0'
+uci set wireless.radio1.mu_beamformer='0'
+uci set wireless.radio1.txpower='19'
+uci commit wireless  
+wifi reload 
+
+# Mentohust 启动顺序和自启动
+
+exit 0

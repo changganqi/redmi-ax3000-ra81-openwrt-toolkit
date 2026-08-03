@@ -1,0 +1,12 @@
+Package: kmod-usb3
+Version: 5.15.167-1
+Depends: kernel (=5.15.167-1-c10d3b9bfc20b45e128b218caee4082b), kmod-usb-xhci-hcd, kmod-usb-core
+Source: feeds/base/kernel/linux
+SourceName: kmod-usb3
+License: GPL-2.0-only
+LicenseFiles: COPYING
+Section: kernel
+SourceDateEpoch: 1726325473
+Architecture: mipsel_24kc
+Installed-Size: 6074
+Description:  Kernel support for USB3 (XHCI) controllers

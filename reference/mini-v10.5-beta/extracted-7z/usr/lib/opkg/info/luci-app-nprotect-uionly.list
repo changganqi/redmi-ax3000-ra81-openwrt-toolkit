@@ -1,0 +1,6 @@
+/etc/init.d/nprotect
+/usr/lib/lua/luci/controller/nprotect.lua
+/etc/config/nprotect
+/usr/libexec/nprotect-apply
+/usr/lib/lua/luci/model/cbi/nprotect.lua
+/etc/uci-defaults/99_luci-app-nprotect

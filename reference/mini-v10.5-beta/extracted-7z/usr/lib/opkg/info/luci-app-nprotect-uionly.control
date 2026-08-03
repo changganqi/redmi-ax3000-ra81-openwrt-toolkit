@@ -1,0 +1,12 @@
+Package: luci-app-nprotect-uionly
+Version: 1.0.0-1
+Depends: libc, luci-base, luci-compat, firewall4
+Source: feeds/base/luci-app-nprotect-uionly
+SourceName: luci-app-nprotect-uionly
+License: MIT
+Section: luci
+SourceDateEpoch: 1772677565
+Maintainer: Codex
+Architecture: all
+Installed-Size: 2535
+Description:  NProtect anti-detection and acceleration management interface for OpenWrt with UI-only enable3.

@@ -1,0 +1,89 @@
+<%+header%>
+
+<h2 name="content">负载均衡</h2>
+
+<% if message then %>
+<div class="alert-message success"><%=pcdata(message)%></div>
+<% end %>
+
+<div class="cbi-map">
+    <div class="cbi-section">
+        <h3>一键操作</h3>
+        <form method="post" action="<%=REQUEST_URI%>">
+            <input type="hidden" name="token" value="<%=luci.dispatcher.context.authsession%>" />
+            <div class="cbi-page-actions">
+                <button class="cbi-button cbi-button-apply" name="action" value="mwan_start" type="submit">开启负载均衡</button>
+                <button class="cbi-button cbi-button-reset" name="action" value="mwan_stop" type="submit">关闭负载均衡</button>
+                <button class="cbi-button cbi-button-save" name="action" value="ua3f_recover" type="submit">恢复 UA3F 规则</button>
+                <button class="cbi-button" name="action" value="refresh" type="submit">刷新状态</button>
+            </div>
+        </form>
+    </div>
+
+    <div class="cbi-section">
+        <h3>认证出口</h3>
+        <p>多账号登录时，先开启负载均衡，再依次选择一个出口并打开认证页；每个出口用不同账号认证成功后，最后点“恢复均衡”。</p>
+        <form method="post" action="<%=REQUEST_URI%>">
+            <input type="hidden" name="token" value="<%=luci.dispatcher.context.authsession%>" />
+            <div class="cbi-page-actions">
+                <button class="cbi-button" name="action" value="policy_wan" type="submit">认证走 wan</button>
+                <button class="cbi-button" name="action" value="policy_wan2" type="submit">认证走 wan2</button>
+                <button class="cbi-button" name="action" value="policy_wan3" type="submit">认证走 wan3</button>
+                <button class="cbi-button cbi-button-apply" name="action" value="policy_balanced" type="submit">恢复均衡</button>
+            </div>
+        </form>
+    </div>
+
+    <div class="cbi-section">
+        <h3>接线模式</h3>
+        <p>多网口模式需要多根上联网线；单线模式只用原 WAN 口一根网线，并通过虚拟 MAC 生成 wan2/wan3。单线模式是否成功取决于上游交换机是否允许同一端口多个 MAC。</p>
+        <form method="post" action="<%=REQUEST_URI%>">
+            <input type="hidden" name="token" value="<%=luci.dispatcher.context.authsession%>" />
+            <div class="cbi-page-actions">
+                <button class="cbi-button cbi-button-apply" name="action" value="mode_single" type="submit">切换单线多账号模式</button>
+                <button class="cbi-button" name="action" value="mode_physical" type="submit">恢复多网口模式</button>
+            </div>
+        </form>
+    </div>
+
+    <div class="cbi-section">
+        <h3>当前状态</h3>
+        <table class="table cbi-section-table">
+            <tr><td>UA3F</td><td><strong><%=pcdata(ua3f_running)%></strong></td></tr>
+            <tr><td>mwan3 开机启用</td><td><strong><%=pcdata(mwan_enabled)%></strong></td></tr>
+            <tr><td>mwan3 init 状态</td><td><strong><%=pcdata(mwan_running)%></strong></td></tr>
+            <tr><td>当前默认策略</td><td><strong><%=pcdata(active_policy)%></strong></td></tr>
+            <tr><td>当前接线模式</td><td><strong><%=pcdata(link_mode)%></strong></td></tr>
+            <tr><td>wan2 设备</td><td><strong><%=pcdata(wan2_device)%></strong></td></tr>
+            <tr><td>wan3 设备</td><td><strong><%=pcdata(wan3_device)%></strong></td></tr>
+            <tr><td>mwan3 进程</td><td><pre><%=pcdata(mwan_proc ~= "" and mwan_proc or "NO_MWAN3_PROCESS")%></pre></td></tr>
+        </table>
+    </div>
+
+    <div class="cbi-section">
+        <h3>端口提醒</h3>
+        <p>当前配置中，原 WAN、wan2、wan3 都是上联口；电脑有线管理请插 3 号 LAN 口，或连接 RA81 Wi-Fi 后访问 192.168.1.1。</p>
+    </div>
+
+    <div class="cbi-section">
+        <h3>mwan3 状态</h3>
+        <pre><%=pcdata(mstatus ~= "" and mstatus or "无状态输出")%></pre>
+    </div>
+
+    <div class="cbi-section">
+        <h3>防检测规则</h3>
+        <p>IPv4 mangle:</p>
+        <pre><%=pcdata(ttl ~= "" and ttl or "NO_IPV4_RULES")%></pre>
+        <p>IPv6 HL:</p>
+        <pre><%=pcdata(hl ~= "" and hl or "NO_IPV6_HL_RULE")%></pre>
+        <p>NTP:</p>
+        <pre><%=pcdata(ntp ~= "" and ntp or "NO_NTP_RULE")%></pre>
+    </div>
+
+    <div class="cbi-section">
+        <h3>路由摘要</h3>
+        <pre><%=pcdata(routes)%></pre>
+    </div>
+</div>
+
+<%+footer%>

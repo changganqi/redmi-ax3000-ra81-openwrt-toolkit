@@ -1,0 +1,12 @@
+Package: luci-base
+Version: git-24.264.56413-c7a3562
+Depends: libc, rpcd, rpcd-mod-file, rpcd-mod-luci, rpcd-mod-ucode, cgi-io, ucode, ucode-mod-fs, ucode-mod-uci, ucode-mod-ubus, ucode-mod-math, ucode-mod-html, liblucihttp-ucode
+Source: feeds/luci/modules/luci-base
+SourceName: luci-base
+License: MIT
+Section: luci
+SourceDateEpoch: 1726846813
+Maintainer: OpenWrt LuCI community
+Architecture: mipsel_24kc
+Installed-Size: 124389
+Description:  LuCI core runtime

@@ -1,0 +1,11 @@
+#!/bin/sh
+# Firewall reload flushes custom UA3F chains; restore them once reload settles.
+[ "$(uci -q get ua3f.enabled.enabled)" = "1" ] || exit 0
+(
+    lock=/tmp/ra81-ua3f-recover.lock
+    mkdir "$lock" 2>/dev/null || exit 0
+    trap 'rmdir "$lock" 2>/dev/null' EXIT
+    sleep 4
+    /usr/libexec/ra81-ua3f-recover >/tmp/ra81-ua3f-recover.log 2>&1
+) &
+exit 0

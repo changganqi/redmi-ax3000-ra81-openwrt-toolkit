@@ -1,0 +1,1388 @@
+Package: ahcpd
+Version: 0.53-3
+Depends: libc, ip, librt
+License: MIT
+Section: net
+Architecture: arm_cortex-a7_neon-vfpv4
+Installed-Size: 21271
+Filename: ahcpd_0.53-3_arm_cortex-a7_neon-vfpv4.ipk
+Size: 22157
+SHA256sum: 9c4a4f57c16f7b0b33447a015f6bfd3e52aa5e099848bfbf001a4a862dd5f081
+Description:  Ahcpd is a daemon for configuring an IPv6 network using the Ad-Hoc
+ Configuration Protocol (AHCP).  AHCP is designed for wireless mesh
+ networks, where IPv6 autoconfiguration and DHCPv6 do not work, but may
+ also be used on wired networks.
+
+Package: alfred
+Version: 2021.1-3
+Depends: libc, libnl-tiny1, librt
+License: GPL-2.0-only MIT
+Section: net
+Architecture: arm_cortex-a7_neon-vfpv4
+Installed-Size: 22717
+Filename: alfred_2021.1-3_arm_cortex-a7_neon-vfpv4.ipk
+Size: 23960
+SHA256sum: 9a9ce14b7dabe46708f36c2fb26d74488668734874875188c0e022f62a1c6e6f
+Description:  alfred is a user space daemon for distributing arbitrary local information
+ over the mesh/network in a decentralized fashion. This data can be anything
+ which appears to be useful - originally designed to replace the batman-adv
+ visualization (vis), you may distribute hostnames, phone books, administration
+ information, DNS information, the local weather forecast ...
+ 
+ alfred runs as daemon in the background of the system. A user may insert
+ information by using the alfred binary on the command line, or use special
+ programs to communicate with alfred (done via unix sockets). alfred then takes
+ care of distributing the local information to other alfred servers on other
+ nodes. This is done via IPv6 link-local multicast, and does not require any
+ configuration. A user can request data from alfred, and will receive the
+ information available from all alfred servers in the network.
+
+Package: babel-pinger
+Version: 0.1-1
+Depends: libc, librt
+Section: net
+Architecture: arm_cortex-a7_neon-vfpv4
+Installed-Size: 3648
+Filename: babel-pinger_0.1-1_arm_cortex-a7_neon-vfpv4.ipk
+Size: 4443
+SHA256sum: e2e14407e87d3cb121b9a808bd40b50d05227c1406b9c6ced42522fa307b26dc
+Description:  Babel-pinger is a hack to export a default route into Babel for people
+ using DHCP to configure their routers rather than speaking to their
+ upstream provider with a proper routing protocol.
+
+Package: babeld
+Version: 1.12.2-1
+Depends: libc, libubus20210630, libubox20210516
+License: MIT
+Section: net
+Architecture: arm_cortex-a7_neon-vfpv4
+Installed-Size: 62119
+Filename: babeld_1.12.2-1_arm_cortex-a7_neon-vfpv4.ipk
+Size: 63253
+SHA256sum: 66762dbab514311acb5e726ed72808d12d33c2a67421af330eaf6866b25136b6
+Description:  Babel is a loop-avoiding distance-vector routing protocol for IPv6 and IPv4
+ with fast convergence properties. It is based on the ideas in DSDV, AODV and
+ Cisco's EIGRP, but is designed to work well not only in wired networks but
+ also in wireless mesh networks, and has been extended with support for
+ overlay networks. Babel is an IETF standard protocol (RFC 8966).
+
+Package: batctl-default
+Version: 2021.1-2
+Depends: libc, libnl-tiny1, librt
+Provides: batctl
+Alternatives: 200:/usr/sbin/batctl:/usr/libexec/batctl-default
+License: GPL-2.0-only ISC MIT
+Section: net
+Architecture: arm_cortex-a7_neon-vfpv4
+Installed-Size: 41262
+Filename: batctl-default_2021.1-2_arm_cortex-a7_neon-vfpv4.ipk
+Size: 42361
+SHA256sum: e2674552de4e2dce086f47c439861359c44f5d90526b59df3fa79e7312b525ca
+Description:  batctl is a more intuitive managment utility for B.A.T.M.A.N.-Advanced.
+ It is an easier method for configuring batman-adv and provides some
+ additional tools for debugging as well. This package builds
+ version 2021.1 of the user space utility.
+ Standard subcommands for configuration and online debugging are enabled.
+
+Package: batctl-full
+Version: 2021.1-2
+Depends: libc, libnl-tiny1, librt
+Provides: batctl
+Alternatives: 300:/usr/sbin/batctl:/usr/libexec/batctl-full
+License: GPL-2.0-only ISC MIT
+Section: net
+Architecture: arm_cortex-a7_neon-vfpv4
+Installed-Size: 48444
+Filename: batctl-full_2021.1-2_arm_cortex-a7_neon-vfpv4.ipk
+Size: 49506
+SHA256sum: 841887019885dae1b67a15f067abc03153f66cffc9822829195565862b91d9c4
+Description:  batctl is a more intuitive managment utility for B.A.T.M.A.N.-Advanced.
+ It is an easier method for configuring batman-adv and provides some
+ additional tools for debugging as well. This package builds
+ version 2021.1 of the user space utility.
+ Subcommands for configuration, online and offline debugging are enabled.
+
+Package: batctl-tiny
+Version: 2021.1-2
+Depends: libc, libnl-tiny1, librt
+Provides: batctl
+Alternatives: 100:/usr/sbin/batctl:/usr/libexec/batctl-tiny
+License: GPL-2.0-only ISC MIT
+Section: net
+Architecture: arm_cortex-a7_neon-vfpv4
+Installed-Size: 13769
+Filename: batctl-tiny_2021.1-2_arm_cortex-a7_neon-vfpv4.ipk
+Size: 14748
+SHA256sum: cb743de8aa35c095249a85c381b0e750074ab99a054fe117de119e2c6135750f
+Description:  batctl is a more intuitive managment utility for B.A.T.M.A.N.-Advanced.
+ It is an easier method for configuring batman-adv and provides some
+ additional tools for debugging as well. This package builds
+ version 2021.1 of the user space utility.
+ Only configuration relevant subcommands are enabled.
+
+Package: batmand
+Version: 1440-1
+Depends: libc, libpthread, kmod-tun
+License: GPL-2.0
+Section: net
+Architecture: arm_cortex-a7_neon-vfpv4
+Installed-Size: 39541
+Filename: batmand_1440-1_arm_cortex-a7_neon-vfpv4.ipk
+Size: 40354
+SHA256sum: a5edda94de1079c64540069f49afd1469b84139d32b66aad581508cc5ae07581
+Description:  B.A.T.M.A.N. layer 3 routing daemon
+
+Package: bird1-ipv4-uci
+Version: 0.3-5
+Depends: libc, libuci20130104, uci, bird1-ipv4
+License: GPL-3.0-or-later
+Section: net
+Architecture: arm_cortex-a7_neon-vfpv4
+Installed-Size: 6836
+Filename: bird1-ipv4-uci_0.3-5_arm_cortex-a7_neon-vfpv4.ipk
+Size: 7885
+SHA256sum: c8b1d85d49ba59319d8cf0252bbf2d05e78b23aa38f4e4a33cdfb7824b8290f0
+Description:  The BIRD UCI module (v1.6) (IPv4)
+
+Package: bird1-ipv4
+Version: 1.6.8-2
+Depends: libc, libpthread
+Conflicts: bird4
+License: GPL-2.0
+Section: net
+Architecture: arm_cortex-a7_neon-vfpv4
+Installed-Size: 198002
+Filename: bird1-ipv4_1.6.8-2_arm_cortex-a7_neon-vfpv4.ipk
+Size: 199086
+SHA256sum: 7bb97f3678d7bc2c2b8786730ae0bdc49ffe8ed6184e9dc69d1dc50c79b45e69
+Description:  BIRD is an internet routing daemon which manages TCP/IP routing tables
+ with support of modern routing protocols, easy to use configuration
+ interface and powerful route filtering language. It is lightweight and
+ efficient and therefore appropriate for small embedded routers.
+ 
+ This packages the legacy v1.6 branch of Bird, which splits IPv4 and IPv6
+ support into separate binaries. See also the bird2 package for the newer
+ branch which integrates support for both IP protocols in a single binary.
+ 
+ This is IPv4 version of BIRD, it supports OSPFv2, RIPv2 and BGP
+ protocols.
+ 
+ In BGP, BIRD supports communities, multiprotocol extensions, MD5
+ authentication, 32bit AS numbers and could act as a route server or a
+ route reflector. BIRD also supports multiple RIBs, multiple kernel
+ routing tables and redistribution between the protocols with a powerful
+ configuration syntax.
+ 
+
+Package: bird1-ipv6-uci
+Version: 0.3-5
+Depends: libc, libuci20130104, uci, bird1-ipv6
+License: GPL-3.0-or-later
+Section: net
+Architecture: arm_cortex-a7_neon-vfpv4
+Installed-Size: 6004
+Filename: bird1-ipv6-uci_0.3-5_arm_cortex-a7_neon-vfpv4.ipk
+Size: 6985
+SHA256sum: 5f7d64d741e1c2b8633f4a006defdb8b4ffcd954f23c5a14ad9bff7da6091b36
+Description:  The BIRD UCI module (v1.6) (IPv6)
+
+Package: bird1-ipv6
+Version: 1.6.8-2
+Depends: libc, libpthread
+Conflicts: bird6
+License: GPL-2.0
+Section: net
+Architecture: arm_cortex-a7_neon-vfpv4
+Installed-Size: 227428
+Filename: bird1-ipv6_1.6.8-2_arm_cortex-a7_neon-vfpv4.ipk
+Size: 228481
+SHA256sum: a89f4c2ddff9963d81f996ed4ad9edee38f41e299bd4031f03d24bb4bf04f6fe
+Description:  BIRD is an internet routing daemon which manages TCP/IP routing tables
+ with support of modern routing protocols, easy to use configuration
+ interface and powerful route filtering language. It is lightweight and
+ efficient and therefore appropriate for small embedded routers.
+ 
+ This packages the legacy v1.6 branch of Bird, which splits IPv4 and IPv6
+ support into separate binaries. See also the bird2 package for the newer
+ branch which integrates support for both IP protocols in a single binary.
+ 
+ This is IPv6 version of BIRD, it supports OSPFv3, RIPng and BGP
+ protocols.
+ 
+ In BGP, BIRD supports communities, multiprotocol extensions, MD5
+ authentication, 32bit AS numbers and could act as a route server or a
+ route reflector. BIRD also supports multiple RIBs, multiple kernel
+ routing tables and redistribution between the protocols with a powerful
+ configuration syntax.
+ 
+
+Package: bird1c-ipv4
+Version: 1.6.8-2
+Depends: libc, libreadline8, libncurses6, bird1-ipv4
+Conflicts: birdc4
+License: GPL-2.0
+Section: net
+Architecture: arm_cortex-a7_neon-vfpv4
+Installed-Size: 8520
+Filename: bird1c-ipv4_1.6.8-2_arm_cortex-a7_neon-vfpv4.ipk
+Size: 9731
+SHA256sum: 2bb4666a3f1a197341c60c974f87408bfb5e9590874c301ef8389acd23f1eee3
+Description:  BIRD is an internet routing daemon which manages TCP/IP routing tables
+ with support of modern routing protocols, easy to use configuration
+ interface and powerful route filtering language. It is lightweight and
+ efficient and therefore appropriate for small embedded routers.
+ 
+ This packages the legacy v1.6 branch of Bird, which splits IPv4 and IPv6
+ support into separate binaries. See also the bird2 package for the newer
+ branch which integrates support for both IP protocols in a single binary.
+ 
+ This is a BIRD command-line client. It is used to send commands to BIRD,
+ commands can perform simple actions such as enabling/disabling of
+ protocols, telling BIRD to show various information, telling it to show
+ a routing table filtered by a filter, or asking BIRD to reconfigure.
+ 
+ Unless you can't afford dependency on ncurses and readline, you
+ should install BIRD command-line client together with BIRD.
+ 
+
+Package: bird1c-ipv6
+Version: 1.6.8-2
+Depends: libc, libreadline8, libncurses6, bird1-ipv6
+Conflicts: birdc6
+License: GPL-2.0
+Section: net
+Architecture: arm_cortex-a7_neon-vfpv4
+Installed-Size: 8595
+Filename: bird1c-ipv6_1.6.8-2_arm_cortex-a7_neon-vfpv4.ipk
+Size: 9805
+SHA256sum: 7e3f64c1c8fb31a77da347893029170e43d1d6c9ad28fd96439aac16e19116cf
+Description:  BIRD is an internet routing daemon which manages TCP/IP routing tables
+ with support of modern routing protocols, easy to use configuration
+ interface and powerful route filtering language. It is lightweight and
+ efficient and therefore appropriate for small embedded routers.
+ 
+ This packages the legacy v1.6 branch of Bird, which splits IPv4 and IPv6
+ support into separate binaries. See also the bird2 package for the newer
+ branch which integrates support for both IP protocols in a single binary.
+ 
+ This is a BIRD command-line client. It is used to send commands to BIRD,
+ commands can perform simple actions such as enabling/disabling of
+ protocols, telling BIRD to show various information, telling it to show
+ a routing table filtered by a filter, or asking BIRD to reconfigure.
+ 
+ Unless you can't afford dependency on ncurses and readline, you
+ should install BIRD command-line client together with BIRD.
+ 
+
+Package: bird1cl-ipv4
+Version: 1.6.8-2
+Depends: libc, bird1-ipv4
+Conflicts: birdcl4
+License: GPL-2.0
+Section: net
+Architecture: arm_cortex-a7_neon-vfpv4
+Installed-Size: 7817
+Filename: bird1cl-ipv4_1.6.8-2_arm_cortex-a7_neon-vfpv4.ipk
+Size: 8961
+SHA256sum: 1d263209a729a6760d2363feb23388ed55648edeace51152da5378ef4374bfa1
+Description:  BIRD is an internet routing daemon which manages TCP/IP routing tables
+ with support of modern routing protocols, easy to use configuration
+ interface and powerful route filtering language. It is lightweight and
+ efficient and therefore appropriate for small embedded routers.
+ 
+ This packages the legacy v1.6 branch of Bird, which splits IPv4 and IPv6
+ support into separate binaries. See also the bird2 package for the newer
+ branch which integrates support for both IP protocols in a single binary.
+ 
+ This is a BIRD lightweight command-line client. It is used to send commands to BIRD,
+ commands can perform simple actions such as enabling/disabling of
+ protocols, telling BIRD to show various information, telling it to show
+ a routing table filtered by a filter, or asking BIRD to reconfigure.
+ 
+
+Package: bird1cl-ipv6
+Version: 1.6.8-2
+Depends: libc, bird1-ipv6
+Conflicts: birdcl6
+License: GPL-2.0
+Section: net
+Architecture: arm_cortex-a7_neon-vfpv4
+Installed-Size: 7892
+Filename: bird1cl-ipv6_1.6.8-2_arm_cortex-a7_neon-vfpv4.ipk
+Size: 9036
+SHA256sum: 9830a9af8a3847586388971965a27a6ab67f721a362a4d6c5540bfe4fc9e6488
+Description:  BIRD is an internet routing daemon which manages TCP/IP routing tables
+ with support of modern routing protocols, easy to use configuration
+ interface and powerful route filtering language. It is lightweight and
+ efficient and therefore appropriate for small embedded routers.
+ 
+ This packages the legacy v1.6 branch of Bird, which splits IPv4 and IPv6
+ support into separate binaries. See also the bird2 package for the newer
+ branch which integrates support for both IP protocols in a single binary.
+ 
+ This is a BIRD lightweight command-line client. It is used to send commands to BIRD,
+ commands can perform simple actions such as enabling/disabling of
+ protocols, telling BIRD to show various information, telling it to show
+ a routing table filtered by a filter, or asking BIRD to reconfigure.
+ 
+
+Package: bird2
+Version: 2.0.12-1
+Depends: libc, libpthread
+Conflicts: bird1-ipv4, bird1-ipv6, bird4, bird6
+License: GPL-2.0-or-later
+Section: net
+Architecture: arm_cortex-a7_neon-vfpv4
+Installed-Size: 345295
+Filename: bird2_2.0.12-1_arm_cortex-a7_neon-vfpv4.ipk
+Size: 345056
+SHA256sum: 02bea879ac6cde28778c5f09e17e07657518f6b2ebed818d181210a61297c2ed
+Description:  BIRD is an internet routing daemon which manages TCP/IP routing tables
+ with support of modern routing protocols, easy to use configuration
+ interface and powerful route filtering language. It is lightweight and
+ efficient and therefore appropriate for small embedded routers.
+ 
+ 
+ BIRD supports OSPFv2, RIPv2, Babel and BGP protocols for IPv4 and
+ OSPFv3, RIPng, Babel and BGP protocols for IPv6.
+ 
+ In BGP, BIRD supports communities, multiprotocol extensions, MD5
+ authentication, 32bit AS numbers and could act as a route server or a
+ route reflector. BIRD also supports multiple RIBs, multiple kernel
+ routing tables and redistribution between the protocols with a powerful
+ configuration syntax.
+ 
+ This is the 2.0 branch of Bird which integrates support for IPv4 and IPv6
+ into a single branch, and also adds support for the Babel routing protocol.
+
+Package: bird2c
+Version: 2.0.12-1
+Depends: libc, bird2, libreadline8, libncurses6
+Conflicts: bird1c-ipv4, bird1c-ipv6, birdc4, birdc6
+License: GPL-2.0-or-later
+Section: net
+Architecture: arm_cortex-a7_neon-vfpv4
+Installed-Size: 8505
+Filename: bird2c_2.0.12-1_arm_cortex-a7_neon-vfpv4.ipk
+Size: 9560
+SHA256sum: e312e7fb0114939dcf960027b2211a7f180476d1da1f3b3da2c992ee54065018
+Description:  BIRD is an internet routing daemon which manages TCP/IP routing tables
+ with support of modern routing protocols, easy to use configuration
+ interface and powerful route filtering language. It is lightweight and
+ efficient and therefore appropriate for small embedded routers.
+ 
+ 
+ This is a BIRD command-line client. It is used to send commands to BIRD,
+ commands can perform simple actions such as enabling/disabling of
+ protocols, telling BIRD to show various information, telling it to show
+ a routing table filtered by a filter, or asking BIRD to reconfigure.
+ 
+ Unless you can't afford dependency on ncurses and readline, you
+ should install BIRD command-line client together with BIRD.
+
+Package: bird2cl
+Version: 2.0.12-1
+Depends: libc, bird2
+Conflicts: bird1cl-ipv4, bird1cl-ipv6, birdcl4, birdcl6
+License: GPL-2.0-or-later
+Section: net
+Architecture: arm_cortex-a7_neon-vfpv4
+Installed-Size: 7216
+Filename: bird2cl_2.0.12-1_arm_cortex-a7_neon-vfpv4.ipk
+Size: 8263
+SHA256sum: 06c0e8cfac4cde23bf97b2c8f5fa9bbd2107cea28a5f170f78a4924ea69fb134
+Description:  BIRD is an internet routing daemon which manages TCP/IP routing tables
+ with support of modern routing protocols, easy to use configuration
+ interface and powerful route filtering language. It is lightweight and
+ efficient and therefore appropriate for small embedded routers.
+ 
+ 
+ This is a BIRD lightweight command-line client. It is used to send commands
+ to BIRD, commands can perform simple actions such as enabling/disabling of
+ protocols, telling BIRD to show various information, telling it to show
+ a routing table filtered by a filter, or asking BIRD to reconfigure.
+
+Package: bmx6-json
+Version: r2018051214-2
+Depends: libc, bmx6, libjson-c5
+License: GPL-2.0
+Section: net
+Architecture: arm_cortex-a7_neon-vfpv4
+Installed-Size: 6403
+Filename: bmx6-json_r2018051214-2_arm_cortex-a7_neon-vfpv4.ipk
+Size: 7157
+SHA256sum: cfe4a86cf03ffb989ab4784f90a8c53a849cdac0d617790aa59608db28b21bf4
+Description:  json plugin based on json-c
+
+Package: bmx6-sms
+Version: r2018051214-2
+Depends: libc, bmx6
+License: GPL-2.0
+Section: net
+Architecture: arm_cortex-a7_neon-vfpv4
+Installed-Size: 4876
+Filename: bmx6-sms_r2018051214-2_arm_cortex-a7_neon-vfpv4.ipk
+Size: 5591
+SHA256sum: ba247a3c1d75ecd36f523e894f470a24ca6dfd8b4386a38eb3e11a67932c1df2
+Description:  sms plugin
+
+Package: bmx6-table
+Version: r2018051214-2
+Depends: libc, bmx6
+License: GPL-2.0
+Section: net
+Architecture: arm_cortex-a7_neon-vfpv4
+Installed-Size: 8464
+Filename: bmx6-table_r2018051214-2_arm_cortex-a7_neon-vfpv4.ipk
+Size: 9219
+SHA256sum: 3be67d03f65e2be15348fefb78e4104c3f52f050899ada1443dd3c4a2d772ccb
+Description:  bmx6 table plugin to automatic announce routing-table routes via ip6ip tunnels
+
+Package: bmx6-uci-config
+Version: r2018051214-2
+Depends: libc, bmx6, libuci20130104
+License: GPL-2.0
+Section: net
+Architecture: arm_cortex-a7_neon-vfpv4
+Installed-Size: 8374
+Filename: bmx6-uci-config_r2018051214-2_arm_cortex-a7_neon-vfpv4.ipk
+Size: 9204
+SHA256sum: 1fb38bb35cec28447a61fc6001cd199105665f2cd6c165a1f375242e837203d6
+Description:  configuration plugin based on uci (recommended!)
+
+Package: bmx6
+Version: r2018051214-2
+Depends: libc, kmod-ip6-tunnel, kmod-iptunnel6, kmod-tun
+License: GPL-2.0
+Section: net
+Architecture: arm_cortex-a7_neon-vfpv4
+Installed-Size: 139436
+Filename: bmx6_r2018051214-2_arm_cortex-a7_neon-vfpv4.ipk
+Size: 140206
+SHA256sum: 97f86e3a432a8242860280f766b410caa407ab4784866d265849c73b957af490
+Description:  BMX6 layer 3 routing daemon supporting IPv4, IPv6, and IPv4 over IPv6
+
+Package: bmx7-iwinfo
+Version: 7.1.1-4
+Depends: libc, bmx7, libiwinfo20210430
+License: GPL-2.0-or-later
+Section: net
+Architecture: arm_cortex-a7_neon-vfpv4
+Installed-Size: 3889
+Filename: bmx7-iwinfo_7.1.1-4_arm_cortex-a7_neon-vfpv4.ipk
+Size: 4662
+SHA256sum: 15244a1a3f776f06c9dd953cea712627c9dea63c59c9c2061005ace06bcddec2
+Description:  link characteristics plugin via libiwinfo (recommended!)
+
+Package: bmx7-json
+Version: 7.1.1-4
+Depends: libc, bmx7, libjson-c5
+License: GPL-2.0-or-later
+Section: net
+Architecture: arm_cortex-a7_neon-vfpv4
+Installed-Size: 7509
+Filename: bmx7-json_7.1.1-4_arm_cortex-a7_neon-vfpv4.ipk
+Size: 8313
+SHA256sum: 08b354821905d71b3f4afaab584479930121223c8f0d292556879c03d388b5bd
+Description:  json plugin based on json-c
+
+Package: bmx7-sms
+Version: 7.1.1-4
+Depends: libc, bmx7
+License: GPL-2.0-or-later
+Section: net
+Architecture: arm_cortex-a7_neon-vfpv4
+Installed-Size: 5311
+Filename: bmx7-sms_7.1.1-4_arm_cortex-a7_neon-vfpv4.ipk
+Size: 6042
+SHA256sum: 42b48783abe7f20927fb41a2fbf794699a4f07a3b281abf4fea9ca60c77327a6
+Description:  sms plugin
+
+Package: bmx7-table
+Version: 7.1.1-4
+Depends: libc, bmx7, bmx7-tun
+License: GPL-2.0-or-later
+Section: net
+Architecture: arm_cortex-a7_neon-vfpv4
+Installed-Size: 9533
+Filename: bmx7-table_7.1.1-4_arm_cortex-a7_neon-vfpv4.ipk
+Size: 10333
+SHA256sum: acc81b4412909917aa0ad568554d76f5268b5f4c86a89dd82f0f0174440ba5ea
+Description:  plugin to announce routes from tables via tunnels
+
+Package: bmx7-topology
+Version: 7.1.1-4
+Depends: libc, bmx7
+License: GPL-2.0-or-later
+Section: net
+Architecture: arm_cortex-a7_neon-vfpv4
+Installed-Size: 4936
+Filename: bmx7-topology_7.1.1-4_arm_cortex-a7_neon-vfpv4.ipk
+Size: 5662
+SHA256sum: 6eb4d61de77b836942686770bd08c09a07d3d1b8f6bcf3adf7fca61bd654fbdc
+Description:  topology plugin
+
+Package: bmx7-tun
+Version: 7.1.1-4
+Depends: libc, bmx7, kmod-ip6-tunnel, kmod-iptunnel6, kmod-tun
+License: GPL-2.0-or-later
+Section: net
+Architecture: arm_cortex-a7_neon-vfpv4
+Installed-Size: 25549
+Filename: bmx7-tun_7.1.1-4_arm_cortex-a7_neon-vfpv4.ipk
+Size: 26322
+SHA256sum: 32f14b2ccf5f0cc86d27cd53e04a582f784a8963f5a42ac568009ff2135dcd67
+Description:  ipip-based tunnel plugin (recommended!)
+
+Package: bmx7-uci-config
+Version: 7.1.1-4
+Depends: libc, bmx7, libuci20130104
+License: GPL-2.0-or-later
+Section: net
+Architecture: arm_cortex-a7_neon-vfpv4
+Installed-Size: 8070
+Filename: bmx7-uci-config_7.1.1-4_arm_cortex-a7_neon-vfpv4.ipk
+Size: 8916
+SHA256sum: 1cebedb4ea8105525297ac310a08307758bcc5290676e980387e4d3238b57617
+Description:  configuration plugin based on uci (recommended!)
+
+Package: bmx7
+Version: 7.1.1-4
+Depends: libc, zlib, libmbedtls12, libiwinfo20210430
+License: GPL-2.0-or-later
+Section: net
+Architecture: arm_cortex-a7_neon-vfpv4
+Installed-Size: 170828
+Filename: bmx7_7.1.1-4_arm_cortex-a7_neon-vfpv4.ipk
+Size: 171555
+SHA256sum: f18ab4e981effbb87ccf0f009334ae133e2e676c5c153bbd4a3cff50d84e2c1c
+Description:  BMX7 routing daemon supporting securely-entrusted IPv6 (and IPv4in6) routing
+
+Package: cjdns-tests
+Version: v21.1-4
+Depends: libc, libpthread, librt
+License: GPL-3.0-or-later
+Section: net
+Architecture: arm_cortex-a7_neon-vfpv4
+Installed-Size: 345476
+Filename: cjdns-tests_v21.1-4_arm_cortex-a7_neon-vfpv4.ipk
+Size: 345041
+SHA256sum: 1a63285b99f434d5d8791cbfeec3c9a07d2e0c818476e65b9c98239354f1ebf9
+Description:  cjdns test cases
+
+Package: cjdns
+Version: v21.1-4
+Depends: libc, kmod-tun, libnl-tiny1, libpthread, librt, libuci-lua, lua-bencode, dkjson, luasocket, lua-sha2
+License: GPL-3.0-or-later
+Section: net
+Architecture: arm_cortex-a7_neon-vfpv4
+Installed-Size: 407065
+Filename: cjdns_v21.1-4_arm_cortex-a7_neon-vfpv4.ipk
+Size: 406731
+SHA256sum: 06655ab9052f40f6265d98c5d56e1919b39defc91c7885669eab54a37d5afd13
+Description:  Cjdns implements an encrypted IPv6 network using public-key cryptography for address allocation and a distributed hash table for routing. This provides near-zero-configuration networking, and prevents many of the security and scalability issues that plague existing networks.
+
+Package: hnet-full-l2tp
+Version: 2018-12-21-c4376661-1
+Depends: libc, hnetd-nossl, luci-app-hnet, ip-full, kmod-l2tp-eth, babeld, ohybridproxy, zonestitcher, miniupnpd, minimalist-pcproxy
+License: GPL-2.0-only
+Section: net
+Architecture: arm_cortex-a7_neon-vfpv4
+Installed-Size: 545
+Filename: hnet-full-l2tp_2018-12-21-c4376661-1_arm_cortex-a7_neon-vfpv4.ipk
+Size: 1398
+SHA256sum: 4a52212f88fb04d4d696f34d960b8d2e233fbd86fd192aa9f707fae70faf654a
+Description:  HNCP Homenet metapackage (w/ L2TP)
+
+Package: hnet-full-secure
+Version: 2018-12-21-c4376661-1
+Depends: libc, hnetd-openssl, luci-app-hnet, ip, babeld, ohybridproxy, zonestitcher, miniupnpd, minimalist-pcproxy
+License: GPL-2.0-only
+Section: net
+Architecture: arm_cortex-a7_neon-vfpv4
+Installed-Size: 97
+Filename: hnet-full-secure_2018-12-21-c4376661-1_arm_cortex-a7_neon-vfpv4.ipk
+Size: 938
+SHA256sum: 3f986542b36e24083dcca8b671be59b558673df061b0b3cfc70f527f0d81e1f1
+Description:  HNCP Homenet metapackage (w/ SSL)
+
+Package: hnet-full
+Version: 2018-12-21-c4376661-1
+Depends: libc, hnetd-nossl, luci-app-hnet, ip, babeld, ohybridproxy, zonestitcher, miniupnpd, minimalist-pcproxy
+License: GPL-2.0-only
+Section: net
+Architecture: arm_cortex-a7_neon-vfpv4
+Installed-Size: 97
+Filename: hnet-full_2018-12-21-c4376661-1_arm_cortex-a7_neon-vfpv4.ipk
+Size: 927
+SHA256sum: e0560cf39a5fde7540c844f132e2e85faa45f0c8e7d6e21ff49a8024cbd1b97d
+Description:  HNCP Homenet metapackage
+
+Package: hnetd-nossl
+Version: 2018-12-21-c4376661-1
+Depends: libc, odhcpd, odhcp6c, netifd
+License: GPL-2.0-only
+Section: net
+Architecture: arm_cortex-a7_neon-vfpv4
+Installed-Size: 92922
+Filename: hnetd-nossl_2018-12-21-c4376661-1_arm_cortex-a7_neon-vfpv4.ipk
+Size: 93970
+SHA256sum: 2aa7f9dc746d14ac1199b5702ac8eab33319b0c0ba73e596a0a70c92a439d930
+Description:  This package provides a daemon which implementats distributed prefix assignment
+ and service discovery for a home network consisting of multiple routers
+ connected to multiple service providers. It provides a netifd protocol "hnet"
+ for use in /etc/config/network.
+
+Package: hnetd-openssl
+Version: 2018-12-21-c4376661-1
+Depends: libc, odhcpd, odhcp6c, netifd, libopenssl1.1
+License: GPL-2.0-only
+Section: net
+Architecture: arm_cortex-a7_neon-vfpv4
+Installed-Size: 102519
+Filename: hnetd-openssl_2018-12-21-c4376661-1_arm_cortex-a7_neon-vfpv4.ipk
+Size: 103540
+SHA256sum: 9504c1083058fdfaa281aadc26bbb3d8055a066fc8d47bfe8fbe014ccd3eb2aa
+Description:  This package provides a daemon which implementats distributed prefix assignment
+ and service discovery for a home network consisting of multiple routers
+ connected to multiple service providers. It provides a netifd protocol "hnet"
+ for use in /etc/config/network.
+
+Package: luci-app-bird1-ipv4
+Version: 0.3-5
+Depends: libc, luci-base, luci-compat, bird1-ipv4-uci
+License: GPL-3.0-or-later
+Section: luci
+Architecture: arm_cortex-a7_neon-vfpv4
+Installed-Size: 7423
+Filename: luci-app-bird1-ipv4_0.3-5_arm_cortex-a7_neon-vfpv4.ipk
+Size: 8253
+SHA256sum: d0f6490c0bff36a972a6e14c8bba70d7406fe6cdd9326d636625869366564c66
+Description:  LuCI support for BIRD (v1.6) (IPv4)
+
+Package: luci-app-bird1-ipv6
+Version: 0.3-5
+Depends: libc, luci-base, luci-compat, bird1-ipv6-uci
+License: GPL-3.0-or-later
+Section: luci
+Architecture: arm_cortex-a7_neon-vfpv4
+Installed-Size: 7468
+Filename: luci-app-bird1-ipv6_0.3-5_arm_cortex-a7_neon-vfpv4.ipk
+Size: 8284
+SHA256sum: 92a175cf927deeb29c86e70e11186c0cd4b819eb06fe81a78f9671bbe992de2c
+Description:  LuCI support for BIRD (v1.6) (IPv6)
+
+Package: luci-app-bmx6
+Version: 6
+Depends: libc, luci-lib-json, luci-base, luci-lib-httpclient, bmx6, luci-lib-jquery-1-4, luci-lib-dracula
+License: GPL-2.0+
+Section: luci
+Architecture: arm_cortex-a7_neon-vfpv4
+Installed-Size: 30302
+Filename: luci-app-bmx6_6_arm_cortex-a7_neon-vfpv4.ipk
+Size: 31126
+SHA256sum: 2c3d117fb24beae80f083759605882e9632b239b3859c12f10656a5a2d4a681a
+Description:  bmx6 web application (status and configuration) for LuCi web interface
+
+Package: luci-app-cjdns
+Version: 1.3-9
+Depends: libc, cjdns, luci-compat, luci-base
+License: GPL-3.0-or-later
+Section: luci
+Architecture: arm_cortex-a7_neon-vfpv4
+Installed-Size: 5673
+Filename: luci-app-cjdns_1.3-9_arm_cortex-a7_neon-vfpv4.ipk
+Size: 6569
+SHA256sum: cfd281d56240438f70883a6ff1b6c86f05c9ee6d464c36b6b5bcf6ed8db7579b
+Description:  Cjdns implements an encrypted IPv6 network using public-key cryptography for address allocation and a distributed hash table for routing. This provides near-zero-configuration networking, and prevents many of the security and scalability issues that plague existing networks.
+
+Package: luci-app-hnet
+Version: 2018-12-21-c4376661-1
+Depends: libc
+License: GPL-2.0-only
+Section: luci
+Architecture: arm_cortex-a7_neon-vfpv4
+Installed-Size: 56777
+Filename: luci-app-hnet_2018-12-21-c4376661-1_arm_cortex-a7_neon-vfpv4.ipk
+Size: 57624
+SHA256sum: da1438efe106e2eda0444f51bac104d4602cd10b99776bec0956f8d1620b3d40
+Description:  HNCP Homenet configuration and visualization
+
+Package: luci-lib-dracula
+Version: 6
+Depends: libc
+License: GPL-2.0+
+Section: luci
+Architecture: arm_cortex-a7_neon-vfpv4
+Installed-Size: 23282
+Filename: luci-lib-dracula_6_arm_cortex-a7_neon-vfpv4.ipk
+Size: 24004
+SHA256sum: 1b369354f40dbc9c2acd0fb75cfe245bf0a530087a190667caf4331d5a43325e
+Description:  dracula graph javascript library
+
+Package: luci-lib-jquery-1-4
+Version: 6
+Depends: libc
+License: GPL-2.0+
+Section: luci
+Architecture: arm_cortex-a7_neon-vfpv4
+Installed-Size: 24819
+Filename: luci-lib-jquery-1-4_6_arm_cortex-a7_neon-vfpv4.ipk
+Size: 25558
+SHA256sum: f36942c9fa94cbcf75e85fe255be9e646f66893a3f54494a9eda6ca8444f935e
+Description:  minified javascript jQuery 1.4 library
+
+Package: mcproxy
+Version: 2017-08-24-93b5ace42268160ebbfff4c61818fb15fa2d9b99-3
+Depends: libc, libpthread, libstdcpp6
+License: GPL-2.0+
+Section: net
+Architecture: arm_cortex-a7_neon-vfpv4
+Installed-Size: 113105
+Filename: mcproxy_2017-08-24-93b5ace42268160ebbfff4c61818fb15fa2d9b99-3_arm_cortex-a7_neon-vfpv4.ipk
+Size: 114087
+SHA256sum: 266a70cb9738ca1de956c5d0beaaf6361a77f00cd1d5556a6641a67127e51a9e
+Description:  mcproxy is a free & open source implementation of the IGMP/MLD proxy function (see  RFC 4605) for Linux systems.
+ It operates on the kernel tables for multicast routing and allows for multiple instantiations,
+ as well as dynamically changing downstream interfaces.
+
+Package: mesh11sd
+Version: 1.2.0-3
+Depends: libc
+License: GPL-2.0-or-later
+Section: net
+Architecture: all
+Installed-Size: 3803
+Filename: mesh11sd_1.2.0-3_all.ipk
+Size: 5037
+SHA256sum: fcc30ec57d705a1a68ef82b6226aee772daa04c21c3fdb97d9008f1842bf33ac
+Description:  Mesh11sd is a dynamic parameter configuration daemon for 802.11s mesh networks.
+ It was originally designed to leverage 802.11s mesh networking at Captive Portal venues.
+ This is the open source version and it enables easy and automated mesh network operation with multiple mesh nodes.
+ It allows all mesh parameters supported by the wireless driver to be set in the uci config file.
+ Settings take effect immediately without having to restart the wireless network.
+ Default settings give rapid and reliable layer 2 mesh convergence.
+ Without mesh11sd, many mesh parameters cannot be set in the uci wireless config file as the mesh interface must be up before the parameters can be set.
+ Some of those that are supported, would fail to be implemented when the network is (re)started resulting in errors or dropped nodes.
+ The mesh11sd daemon dynamically checks configured parameters and sets them as required.
+ This version does not require a Captive Portal to be running.
+
+Package: minimalist-pcproxy
+Version: 2015-01-12-2d6d1b0b0a3b79a9b4a9b0a7606a84600a967bcb-2
+Depends: libc, libubox20210516
+License: GPL-2.0
+Section: net
+Architecture: arm_cortex-a7_neon-vfpv4
+Installed-Size: 5995
+Filename: minimalist-pcproxy_2015-01-12-2d6d1b0b0a3b79a9b4a9b0a7606a84600a967bcb-2_arm_cortex-a7_neon-vfpv4.ipk
+Size: 7039
+SHA256sum: 9e8742dbe517e196c7905fa1253082d69b3d4b0ca2ce8d4eeaff6cbd3057786d
+Description:  This package contains a daemon which can be used to forward
+ PCP (Port Control Protocol - RFC6887) requests requests to PCP remote servers.
+ 
+ In and of itself, it is not very useful, but combined with hnetd+miniupnpd
+ it allows for control of NAT forwarding and firewall pinholes from multiple
+ hops away.
+
+Package: mrd6
+Version: 2013-11-30-c805eb33-7
+Depends: libc, libstdcpp6
+License: GPL-2.0-or-later
+Section: net
+Architecture: arm_cortex-a7_neon-vfpv4
+Installed-Size: 254084
+Filename: mrd6_2013-11-30-c805eb33-7_arm_cortex-a7_neon-vfpv4.ipk
+Size: 254851
+SHA256sum: ac77f8b028a516bfcf2f395c4b5b8bbf9f3bb83ee8514c8c017a4c1d7a30b068
+Description:  Multicast is becoming a major component in next generation networks, used 
+ in several scenarios, from video broadcasting to multimedia conferencing. 
+ In order to be implemented, new technology needs supporting hardware and 
+ software across a set of devices and systems. MRD6 is an implementation of 
+ a modular IPv6 Multicast Routing Framework for the Linux operating system 
+ and provides MLDv2 (as well as MLDv1), PIM-SM and MBGP support.
+
+Package: naywatch
+Version: 1-7
+Depends: libc, owipcalc
+License: GPL-2.0-only
+Section: utils
+Architecture: all
+Installed-Size: 1940
+Filename: naywatch_1-7_all.ipk
+Size: 2843
+SHA256sum: b71d89cb7d9768e3f7562af2686d00c87add5ff9a8f00d0e0cfbd60427cf48ea
+Description:  Reboots or triggers watchdog if no link-local neighbor is available.
+ 
+ Important:
+ Be careful when you do a sysupgrade. Stop naywatch first, and make
+ sure procd took control again of the watchdog.
+ You can do this using 'ubus call system watchdog'.  Status should be "running".
+
+Package: ndppd
+Version: 0.2.5-1
+Depends: libc, uclibcxx
+License: GPL-3.0+
+Section: net
+Architecture: arm_cortex-a7_neon-vfpv4
+Installed-Size: 29895
+Filename: ndppd_0.2.5-1_arm_cortex-a7_neon-vfpv4.ipk
+Size: 30929
+SHA256sum: 956824abfd91dc022dab64ca368abb19b871a5a35c711f9817a9c1d873b6bfc8
+Description:  ndppd, or NDP Proxy Daemon, is a daemon that proxies NDP (Neighbor Discovery
+ Protocol) messages between interfaces.  ndppd currently only supports Neighbor
+ Solicitation Messages and Neighbor Advertisement Messages.
+ 
+ The ndp_proxy provided by Linux doesn't support listing proxies, and only hosts
+ are supported.  No subnets.  ndppd solves this by listening for Neighbor
+ Solicitation messages on an interface, then query the internal interfaces for
+ that target IP before finally sending a Neighbor Advertisement message.
+
+Package: nodogsplash
+Version: 5.0.0-1
+Depends: libc, libpthread, iptables-mod-ipopt, libmicrohttpd-no-ssl
+Conflicts: nodogsplash2
+License: GPL-2.0+
+Section: net
+Architecture: arm_cortex-a7_neon-vfpv4
+Installed-Size: 45762
+Filename: nodogsplash_5.0.0-1_arm_cortex-a7_neon-vfpv4.ipk
+Size: 46770
+SHA256sum: 94e6fb5fbd3d5c09bea0ab4ecdc192d61b220a09ccac2d086b05f6cfd6ee0d2c
+Description:  Nodogsplash is a Captive Portal that offers a simple way to
+ provide restricted access to the Internet by showing a splash
+ page to the user before Internet access is granted.
+ It also incorporates an API that allows the creation of
+ sophisticated authentication applications.
+
+Package: ohybridproxy
+Version: 2020-05-22-0dfef1eb-3
+Depends: libc, libubox20210516, mdnsd
+License: GPL-2.0-only
+Section: net
+Architecture: arm_cortex-a7_neon-vfpv4
+Installed-Size: 10225
+Filename: ohybridproxy_2020-05-22-0dfef1eb-3_arm_cortex-a7_neon-vfpv4.ipk
+Size: 11095
+SHA256sum: 62ff9c6901c3d3ca4813c655fd7b7c91f0b07c548c0b19072e03880006122f45
+Description:  This package provides a statically configured daemon for translating DNS
+ requests to Multicast DNS and back again.
+
+Package: olsrd-mod-arprefresh
+Version: 2021-06-12-4973feb5-8
+Depends: libc, olsrd
+License: BSD-3-Clause
+Section: net
+Architecture: arm_cortex-a7_neon-vfpv4
+Installed-Size: 1924
+Filename: olsrd-mod-arprefresh_2021-06-12-4973feb5-8_arm_cortex-a7_neon-vfpv4.ipk
+Size: 2707
+SHA256sum: 6b91bb17301a89d34ca9ad22c1c4559af103068c2138a125a6c4862fa5d2563f
+Description:  Kernel ARP cache refresh plugin
+
+Package: olsrd-mod-bmf
+Version: 2021-06-12-4973feb5-8
+Depends: libc, olsrd, kmod-tun
+License: BSD-3-Clause
+Section: net
+Architecture: arm_cortex-a7_neon-vfpv4
+Installed-Size: 11787
+Filename: olsrd-mod-bmf_2021-06-12-4973feb5-8_arm_cortex-a7_neon-vfpv4.ipk
+Size: 12583
+SHA256sum: a06572047c838358585299751662ad5bc2717fd4e23751272d4399c3b205204f
+Description:  Basic multicast forwarding plugin
+
+Package: olsrd-mod-dot-draw
+Version: 2021-06-12-4973feb5-8
+Depends: libc, olsrd
+License: BSD-3-Clause
+Section: net
+Architecture: arm_cortex-a7_neon-vfpv4
+Installed-Size: 3680
+Filename: olsrd-mod-dot-draw_2021-06-12-4973feb5-8_arm_cortex-a7_neon-vfpv4.ipk
+Size: 4428
+SHA256sum: 2cc29a38bd1eb3b5d7af5ee4c18740c66412e06446d51592e222f7fd4760adc2
+Description:  Dot topology information plugin
+
+Package: olsrd-mod-dyn-gw-plain
+Version: 2021-06-12-4973feb5-8
+Depends: libc, olsrd
+License: BSD-3-Clause
+Section: net
+Architecture: arm_cortex-a7_neon-vfpv4
+Installed-Size: 2202
+Filename: olsrd-mod-dyn-gw-plain_2021-06-12-4973feb5-8_arm_cortex-a7_neon-vfpv4.ipk
+Size: 2987
+SHA256sum: 25a184cf4f46bf0028eae9891262777e7040b5008059575f0f14fb62237833ef
+Description:  Dynamic internet gateway plain plugin
+
+Package: olsrd-mod-dyn-gw
+Version: 2021-06-12-4973feb5-8
+Depends: libc, olsrd
+License: BSD-3-Clause
+Section: net
+Architecture: arm_cortex-a7_neon-vfpv4
+Installed-Size: 3848
+Filename: olsrd-mod-dyn-gw_2021-06-12-4973feb5-8_arm_cortex-a7_neon-vfpv4.ipk
+Size: 4598
+SHA256sum: 1f23e45006ac08634e98a3fcfea3a2eefb58b426bc7d2f3b6af6b0d56df3c86a
+Description:  Dynamic internet gateway plugin
+
+Package: olsrd-mod-filtergw
+Version: 2021-06-12-4973feb5-8
+Depends: libc, olsrd
+License: BSD-3-Clause
+Section: net
+Architecture: arm_cortex-a7_neon-vfpv4
+Installed-Size: 2408
+Filename: olsrd-mod-filtergw_2021-06-12-4973feb5-8_arm_cortex-a7_neon-vfpv4.ipk
+Size: 3147
+SHA256sum: 6d1a265638f5a14f008ba7227a874971e3522d1e64c1958d3f0aa968c707ad7f
+Description:  Filter Gateway plugin
+
+Package: olsrd-mod-httpinfo
+Version: 2021-06-12-4973feb5-8
+Depends: libc, olsrd
+License: BSD-3-Clause
+Section: net
+Architecture: arm_cortex-a7_neon-vfpv4
+Installed-Size: 32033
+Filename: olsrd-mod-httpinfo_2021-06-12-4973feb5-8_arm_cortex-a7_neon-vfpv4.ipk
+Size: 32880
+SHA256sum: 13f08581fc3afbcf8f8d283f2d1e257961e6ba482af1b78af4fb5845c5d43b7e
+Description:  Small informative web server plugin
+
+Package: olsrd-mod-jsoninfo
+Version: 2021-06-12-4973feb5-8
+Depends: libc, olsrd
+License: BSD-3-Clause
+Section: net
+Architecture: arm_cortex-a7_neon-vfpv4
+Installed-Size: 24066
+Filename: olsrd-mod-jsoninfo_2021-06-12-4973feb5-8_arm_cortex-a7_neon-vfpv4.ipk
+Size: 24806
+SHA256sum: 62677ddc40f7680a8ac09d735ab745ef93cd968282d9e9789c06a217d61729ef
+Description:  Small informative plugin with JSON output
+
+Package: olsrd-mod-mdns
+Version: 2021-06-12-4973feb5-8
+Depends: libc, olsrd
+License: BSD-3-Clause
+Section: net
+Architecture: arm_cortex-a7_neon-vfpv4
+Installed-Size: 8813
+Filename: olsrd-mod-mdns_2021-06-12-4973feb5-8_arm_cortex-a7_neon-vfpv4.ipk
+Size: 9598
+SHA256sum: 64aa2a3688729fbcb612a88b053d6f94733f43a9ccffaf29eb511711b001901a
+Description:  MDNS/Zeroconf/Bonjour packet distribution 
+
+Package: olsrd-mod-nameservice
+Version: 2021-06-12-4973feb5-8
+Depends: libc, olsrd
+License: BSD-3-Clause
+Section: net
+Architecture: arm_cortex-a7_neon-vfpv4
+Installed-Size: 10572
+Filename: olsrd-mod-nameservice_2021-06-12-4973feb5-8_arm_cortex-a7_neon-vfpv4.ipk
+Size: 11291
+SHA256sum: 48953e4b3f2cab9600a3a70ec2f9e7fdbbd2eb1cb598cf641aa9afaa27677ddd
+Description:  Lightweight hostname resolver plugin
+
+Package: olsrd-mod-netjson
+Version: 2021-06-12-4973feb5-8
+Depends: libc, olsrd
+License: BSD-3-Clause
+Section: net
+Architecture: arm_cortex-a7_neon-vfpv4
+Installed-Size: 13430
+Filename: olsrd-mod-netjson_2021-06-12-4973feb5-8_arm_cortex-a7_neon-vfpv4.ipk
+Size: 14158
+SHA256sum: 7d575aa7f006b1901ddc042365f09505ded6fde5b301346d987a8a50daa67af5
+Description:  netjson plugin with JSON output
+
+Package: olsrd-mod-p2pd
+Version: 2021-06-12-4973feb5-8
+Depends: libc, olsrd
+License: BSD-3-Clause
+Section: net
+Architecture: arm_cortex-a7_neon-vfpv4
+Installed-Size: 8100
+Filename: olsrd-mod-p2pd_2021-06-12-4973feb5-8_arm_cortex-a7_neon-vfpv4.ipk
+Size: 8905
+SHA256sum: 161f2aa5b482c874c0d44b07205e4d0166d71e4641d64f230bcd1ab4a9cdcce2
+Description:  Peer to Peer Discovery plugin
+
+Package: olsrd-mod-pgraph
+Version: 2021-06-12-4973feb5-8
+Depends: libc, olsrd
+License: BSD-3-Clause
+Section: net
+Architecture: arm_cortex-a7_neon-vfpv4
+Installed-Size: 2785
+Filename: olsrd-mod-pgraph_2021-06-12-4973feb5-8_arm_cortex-a7_neon-vfpv4.ipk
+Size: 3543
+SHA256sum: f32a5f75f331c414d881b93402388b17bdffc4345ce7579120da7021b3207e52
+Description:  output network topology for pgraph
+
+Package: olsrd-mod-pud
+Version: 2021-06-12-4973feb5-8
+Depends: libc, olsrd, libgps29
+License: BSD-3-Clause
+Section: net
+Architecture: arm_cortex-a7_neon-vfpv4
+Installed-Size: 57160
+Filename: olsrd-mod-pud_2021-06-12-4973feb5-8_arm_cortex-a7_neon-vfpv4.ipk
+Size: 57862
+SHA256sum: d9a9d1bdb2271fe6700a0809651382352bf9f4e1b7a4259122fff0620c170b8c
+Description:  Position Update Distribution plugin
+
+Package: olsrd-mod-quagga
+Version: 2021-06-12-4973feb5-8
+Depends: libc, olsrd
+License: BSD-3-Clause
+Section: net
+Architecture: arm_cortex-a7_neon-vfpv4
+Installed-Size: 5974
+Filename: olsrd-mod-quagga_2021-06-12-4973feb5-8_arm_cortex-a7_neon-vfpv4.ipk
+Size: 6728
+SHA256sum: d9bb994919bb913de37188a99c51499094c43286ce6d23337d807ec995dd7027
+Description:  Quagga plugin
+
+Package: olsrd-mod-secure
+Version: 2021-06-12-4973feb5-8
+Depends: libc, olsrd
+License: BSD-3-Clause
+Section: net
+Architecture: arm_cortex-a7_neon-vfpv4
+Installed-Size: 10281
+Filename: olsrd-mod-secure_2021-06-12-4973feb5-8_arm_cortex-a7_neon-vfpv4.ipk
+Size: 11084
+SHA256sum: df520b26c6c8d59fb918cbd8f8cc703688221bb8e1f00b7b540cda0c7e1ac553
+Description:  Message signing plugin to secure routing domain
+
+Package: olsrd-mod-sgwdynspeed
+Version: 2021-06-12-4973feb5-8
+Depends: libc, olsrd
+License: BSD-3-Clause
+Section: net
+Architecture: arm_cortex-a7_neon-vfpv4
+Installed-Size: 4176
+Filename: olsrd-mod-sgwdynspeed_2021-06-12-4973feb5-8_arm_cortex-a7_neon-vfpv4.ipk
+Size: 4975
+SHA256sum: 3be09e6a6ce23730af8541f360762f9c57d73cdfb4f925efc37eef8c90e78a24
+Description:  Smart Gateway dynamic speed plugin
+
+Package: olsrd-mod-txtinfo
+Version: 2021-06-12-4973feb5-8
+Depends: libc, olsrd
+License: BSD-3-Clause
+Section: net
+Architecture: arm_cortex-a7_neon-vfpv4
+Installed-Size: 15028
+Filename: olsrd-mod-txtinfo_2021-06-12-4973feb5-8_arm_cortex-a7_neon-vfpv4.ipk
+Size: 15774
+SHA256sum: 3e99b2885a9338458eeb2794fed331b2fd6eaf5640700eab4e8599491c737b5d
+Description:  Small informative web server plugin
+
+Package: olsrd-mod-watchdog
+Version: 2021-06-12-4973feb5-8
+Depends: libc, olsrd
+License: BSD-3-Clause
+Section: net
+Architecture: arm_cortex-a7_neon-vfpv4
+Installed-Size: 1533
+Filename: olsrd-mod-watchdog_2021-06-12-4973feb5-8_arm_cortex-a7_neon-vfpv4.ipk
+Size: 2298
+SHA256sum: bd85280aa3ceb44f84427c9cd5c67d978d488d125ecf9f6d4fbc08299e23bb22
+Description:  Watchdog plugin
+
+Package: olsrd-utils
+Version: 2021-06-12-4973feb5-8
+Depends: libc, olsrd
+License: BSD-3-Clause
+Section: net
+Architecture: arm_cortex-a7_neon-vfpv4
+Installed-Size: 1180
+Filename: olsrd-utils_2021-06-12-4973feb5-8_arm_cortex-a7_neon-vfpv4.ipk
+Size: 1941
+SHA256sum: 08eaf4ed082a9161934dcc8d4a6d26558fc26d9aab01be4db9c6c355b6f75638
+Description:  Utils for OLSRD
+
+Package: olsrd
+Version: 2021-06-12-4973feb5-8
+Depends: libc, libpthread, libubus20210630
+License: BSD-3-Clause
+Section: net
+Architecture: arm_cortex-a7_neon-vfpv4
+Installed-Size: 138878
+Filename: olsrd_2021-06-12-4973feb5-8_arm_cortex-a7_neon-vfpv4.ipk
+Size: 139634
+SHA256sum: 7cb0b953c49c807dc0851bc346400b3603b52a643978fd8f5d4d0edc9a5bf8d1
+Description:  OLSR (Optimized Link State Routing) daemon
+
+Package: oonf-dlep-proxy
+Version: v0.15.1
+Depends: libc, librt, libnl-tiny1, libuci20130104, oonf-init-scripts
+Section: net
+Architecture: arm_cortex-a7_neon-vfpv4
+Installed-Size: 107057
+Filename: oonf-dlep-proxy_v0.15.1_arm_cortex-a7_neon-vfpv4.ipk
+Size: 107957
+SHA256sum: d64b4e2c530f67771d5dcc4e1186b48e3789208a80b916779eec9dba4834ecce
+Description:  Build DLEP Radio+Router Agent
+
+Package: oonf-dlep-radio
+Version: 0.15.1-30
+Depends: libc, librt, libnl-tiny1, libuci20130104, oonf-init-scripts
+Section: net
+Architecture: arm_cortex-a7_neon-vfpv4
+Installed-Size: 103228
+Filename: oonf-dlep-radio_0.15.1-30_arm_cortex-a7_neon-vfpv4.ipk
+Size: 104039
+SHA256sum: cbbee6a79bbe1291db811ea9a1111481a5a6f811180bd9df0863295081b0e91e
+Description:  Build DLEP Radio Agent
+
+Package: oonf-init-scripts
+Version: 0.9.1-r3
+Depends: libc
+Section: net
+Architecture: arm_cortex-a7_neon-vfpv4
+Installed-Size: 1385
+Filename: oonf-init-scripts_0.9.1-r3_arm_cortex-a7_neon-vfpv4.ipk
+Size: 2132
+SHA256sum: dbf02458d54ff89ad719b2bc2449cc2d1dfb29c7f5911fee57b1fac6dc33e6f4
+Description:  Common OONF startup scripts
+
+Package: oonf-olsrd2
+Version: v0.15.1
+Depends: libc, librt, libnl-tiny1, libuci20130104, oonf-init-scripts
+Section: net
+Architecture: arm_cortex-a7_neon-vfpv4
+Installed-Size: 162973
+Filename: oonf-olsrd2_v0.15.1_arm_cortex-a7_neon-vfpv4.ipk
+Size: 163871
+SHA256sum: 7fa01ae977cd92011e637582386991dfe23e34350388fd55f8c0e08e65118ea6
+Description:  Build Olsrd V2 Routing Agent
+
+Package: opennds
+Version: 9.8.0-2
+Depends: libc, kmod-ipt-conntrack, kmod-ipt-nat, libmicrohttpd-no-ssl
+Conflicts: nodogsplash
+License: GPL-2.0-or-later
+Section: net
+Architecture: arm_cortex-a7_neon-vfpv4
+Installed-Size: 143735
+Filename: opennds_9.8.0-2_arm_cortex-a7_neon-vfpv4.ipk
+Size: 143704
+SHA256sum: 7fae345233eefa0be60234cf562743578a6d7636a19225525a0569a41e2d76c7
+Description:  openNDS is a Captive Portal solution that offers an instant way to provide restricted access to the Internet.
+ With little or no configuration, a dynamically generated and adaptive splash page sequence is automatically served.
+ Both client driven Captive Portal Detection (CPD) and gateway driven Captive Portal Identification (CPI - RFC 8910 and RFC 8908) are supported.
+ Internet access is granted by either a click to continue button, or after credential verification as a result of filling in a login form.
+ The package incorporates the FAS API allowing many flexible customisation options.
+ The creation of sophisticated third party authentication applications is fully supported.
+ Internet hosted https portals can be implemented with no security errors, to inspire maximum user confidence.
+ This version requires iptables-legacy.
+
+Package: pimbd
+Version: 2018-06-19-dbf4e5913b06e3160f506df15e6a047a403a5f21-2
+Depends: libc, netifd
+License: Apache-2.0
+Section: net
+Architecture: arm_cortex-a7_neon-vfpv4
+Installed-Size: 81091
+Filename: pimbd_2018-06-19-dbf4e5913b06e3160f506df15e6a047a403a5f21-2_arm_cortex-a7_neon-vfpv4.ipk
+Size: 82065
+SHA256sum: 68042b29020fdcdc6cca6a6266a5ad0a61b06305db0c38c78ba9a7690c12d527
+Description:  This package provides a daemon which implements the Protocol Independent
+ Multicast BIDIR routing protocol. Note that a routing protocol must be 
+ installed and running in order for PIM to function.
+
+Package: prince
+Version: v0.4-2
+Depends: libc, libjson-c5, libpthread
+License: MIT
+Section: net
+Architecture: arm_cortex-a7_neon-vfpv4
+Installed-Size: 25175
+Filename: prince_v0.4-2_arm_cortex-a7_neon-vfpv4.ipk
+Size: 26083
+SHA256sum: ffc78da138ba34cae988e292079ee8233d624e8f821dff0c446fb38906194005
+Description:  Prince is an open source implementation of the PopRouting Algorithm.
+ It has been developed as a Google Summer of Code Project in collaboration with Freifunk and the University of Trento.
+ 
+ Prince fetches topology data from a Link State routing daemon (OONF, OLSR, OSPF, etc),
+ calculates the betweenness centrality using the topology and then computes the
+ the timers' optimal values using these data. At the end of the computation the timers are pushed back to the routing daemon.
+ Since v0.4 it supports both OONF and OLSRd.
+
+Package: quagga-bgpd
+Version: 1.2.4-2
+Depends: libc, quagga, quagga-libzebra
+License: GPL-2.0
+Section: net
+Architecture: arm_cortex-a7_neon-vfpv4
+Installed-Size: 205638
+Filename: quagga-bgpd_1.2.4-2_arm_cortex-a7_neon-vfpv4.ipk
+Size: 205848
+SHA256sum: 8458c0810b525fe47aae2df011428230c3bd73c61e611341cdde1257ab76fe28
+Description:  BGPv4, BGPv4+, BGPv4- routing engine
+
+Package: quagga-isisd
+Version: 1.2.4-2
+Depends: libc, quagga, quagga-libzebra
+License: GPL-2.0
+Section: net
+Architecture: arm_cortex-a7_neon-vfpv4
+Installed-Size: 91001
+Filename: quagga-isisd_1.2.4-2_arm_cortex-a7_neon-vfpv4.ipk
+Size: 91601
+SHA256sum: 0cc4c1c6371fff2d5f547479fda6addb9762f7c4b8a5e82f12e5dafd30947aad
+Description:  IS-IS routing engine
+
+Package: quagga-libospf
+Version: 1.2.4-2
+Depends: libc, quagga, quagga-libzebra
+License: GPL-2.0
+Section: net
+Architecture: arm_cortex-a7_neon-vfpv4
+Installed-Size: 192712
+Filename: quagga-libospf_1.2.4-2_arm_cortex-a7_neon-vfpv4.ipk
+Size: 191415
+SHA256sum: 6a043bbc1990f63b921c8257d36a68b18a4707ec0ffd8031a960b10018965f8f
+Description:  OSPF library
+
+Package: quagga-libzebra
+Version: 1.2.4-2
+Depends: libc, quagga
+License: GPL-2.0
+Section: net
+Architecture: arm_cortex-a7_neon-vfpv4
+Installed-Size: 131192
+Filename: quagga-libzebra_1.2.4-2_arm_cortex-a7_neon-vfpv4.ipk
+Size: 130628
+SHA256sum: 6095a717b40b57cbb8fc09a8e3aa510143cdd9992d8c377443bff7119a83c400
+Description:  zebra library
+
+Package: quagga-ospf6d
+Version: 1.2.4-2
+Depends: libc, quagga, quagga-libospf
+License: GPL-2.0
+Section: net
+Architecture: arm_cortex-a7_neon-vfpv4
+Installed-Size: 87957
+Filename: quagga-ospf6d_1.2.4-2_arm_cortex-a7_neon-vfpv4.ipk
+Size: 88753
+SHA256sum: 4acb8fd2398d8118eabc9c220e6b98f068b1917cd741277f0f1649c06d541d2a
+Description:  OSPFv3 routing engine
+
+Package: quagga-ospfd
+Version: 1.2.4-2
+Depends: libc, quagga, quagga-libospf
+License: GPL-2.0
+Section: net
+Architecture: arm_cortex-a7_neon-vfpv4
+Installed-Size: 3520
+Filename: quagga-ospfd_1.2.4-2_arm_cortex-a7_neon-vfpv4.ipk
+Size: 4303
+SHA256sum: 8298069e5d8e3efb1e0da27d782c4bd892e97eca3c0a1ee315221e5fdd2c4412
+Description:  OSPFv2 routing engine
+
+Package: quagga-ripd
+Version: 1.2.4-2
+Depends: libc, quagga, quagga-libzebra
+License: GPL-2.0
+Section: net
+Architecture: arm_cortex-a7_neon-vfpv4
+Installed-Size: 36218
+Filename: quagga-ripd_1.2.4-2_arm_cortex-a7_neon-vfpv4.ipk
+Size: 36863
+SHA256sum: 67ca7816f77b0cf57e94e41e8231aca01ae8be6130162e4ff1fa2389d7858225
+Description:  RIP routing engine
+
+Package: quagga-ripngd
+Version: 1.2.4-2
+Depends: libc, quagga, quagga-libzebra
+License: GPL-2.0
+Section: net
+Architecture: arm_cortex-a7_neon-vfpv4
+Installed-Size: 29604
+Filename: quagga-ripngd_1.2.4-2_arm_cortex-a7_neon-vfpv4.ipk
+Size: 30301
+SHA256sum: 9c66493b8bad8bb4ecf7e780d6acf718cabc9e8463df43dd8134403a252ed66f
+Description:  RIPNG routing engine
+
+Package: quagga-vtysh
+Version: 1.2.4-2
+Depends: libc, quagga, quagga-libzebra, libreadline8, libncurses6
+License: GPL-2.0
+Section: net
+Architecture: arm_cortex-a7_neon-vfpv4
+Installed-Size: 124348
+Filename: quagga-vtysh_1.2.4-2_arm_cortex-a7_neon-vfpv4.ipk
+Size: 124636
+SHA256sum: 331337dee7db590e83ea0bc62fcaf343921a488fa78a8596ce3121823b8f4519
+Description:  integrated shell for Quagga routing software
+
+Package: quagga-watchquagga
+Version: 1.2.4-2
+Depends: libc, quagga, quagga-libzebra
+License: GPL-2.0
+Section: net
+Architecture: arm_cortex-a7_neon-vfpv4
+Installed-Size: 11229
+Filename: quagga-watchquagga_1.2.4-2_arm_cortex-a7_neon-vfpv4.ipk
+Size: 11994
+SHA256sum: 164f5cb734c4cb6e69e36858a9eb6435af7d317bc91b38976ff63a25a86647fe
+Description:  Quagga watchdog
+
+Package: quagga-zebra
+Version: 1.2.4-2
+Depends: libc, quagga, quagga-libzebra
+License: GPL-2.0
+Section: net
+Architecture: arm_cortex-a7_neon-vfpv4
+Installed-Size: 89027
+Filename: quagga-zebra_1.2.4-2_arm_cortex-a7_neon-vfpv4.ipk
+Size: 89364
+SHA256sum: 7e4c08227a6dc7787626988574a06ac02ef53f71c33a07ea5af5ff40aab621eb
+Description:  Zebra daemon
+
+Package: quagga
+Version: 1.2.4-2
+Depends: libc, librt
+License: GPL-2.0
+Section: net
+Architecture: arm_cortex-a7_neon-vfpv4
+Installed-Size: 2380
+Filename: quagga_1.2.4-2_arm_cortex-a7_neon-vfpv4.ipk
+Size: 3202
+SHA256sum: ddd63e02a6e266b3bea9c396f93d28b9c22722e8ae4a8f273f449d866dd84798
+Description:  A routing software package that provides TCP/IP based routing services
+ with routing protocols support such as RIPv1, RIPv2, RIPng, OSPFv2,
+ OSPFv3, BGP-4, and BGP-4+
+
+Package: vis
+Version: 1440-2
+Depends: libc, libpthread
+License: GPL-2.0
+Section: net
+Architecture: arm_cortex-a7_neon-vfpv4
+Installed-Size: 10270
+Filename: vis_1440-2_arm_cortex-a7_neon-vfpv4.ipk
+Size: 11090
+SHA256sum: 3ff21639568623cdb8c0994224f07841829dba1aa09bee74c3990d97cea4c09c
+Description:  visualization server for B.A.T.M.A.N. layer 3
+
+Package: zonestitcher
+Version: 2020-05-22-0dfef1eb-3
+Depends: libc, libubox20210516
+License: GPL-2.0-only
+Section: net
+Architecture: arm_cortex-a7_neon-vfpv4
+Installed-Size: 8165
+Filename: zonestitcher_2020-05-22-0dfef1eb-3_arm_cortex-a7_neon-vfpv4.ipk
+Size: 9051
+SHA256sum: 8cab3807536013034be63e93cb2afaf8e5729fb81cfe7ec95898327b32a104c0
+Description:  This package provides a statically configured daemon for translating DNS
+ requests to Multicast DNS and back again.
+

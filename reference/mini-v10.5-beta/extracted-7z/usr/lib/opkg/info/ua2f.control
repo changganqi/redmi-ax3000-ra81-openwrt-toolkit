@@ -1,0 +1,11 @@
+Package: ua2f
+Version: 4.10.2-1
+Depends: libc, libnetfilter-conntrack3, libnetfilter-queue1, libpthread, libuci20130104, kmod-nft-queue
+Source: feeds/ua2f/openwrt
+SourceName: ua2f
+License: GPL-3.0-only
+Section: net
+SourceDateEpoch: 1772628073
+Architecture: mipsel_24kc
+Installed-Size: 103581
+Description:  Change User-agent to Fwords to prevent being detected.

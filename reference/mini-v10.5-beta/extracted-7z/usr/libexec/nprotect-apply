@@ -1,0 +1,143 @@
+#!/bin/sh
+
+set -u
+
+TTL_RULE_FILE="/etc/nftables.d/12-mangle-ttl-128.nft"
+NEED_FIREWALL_RESTART=0
+UA2F_ACTION="none"
+
+get_uci_bool() {
+    local value
+
+    value="$(uci -q get "$1" 2>/dev/null || true)"
+    [ "$value" = "1" ]
+}
+
+write_ttl_rule() {
+    local tmp_file
+
+    [ -d /etc/nftables.d ] || return 0
+
+    tmp_file="$(mktemp /tmp/nprotect-ttl.XXXXXX)" || return 1
+    cat > "$tmp_file" <<'EOF'
+chain mangle_postrouting_ttl128 {
+    type filter hook postrouting priority 300; policy accept;
+    counter ip ttl set 128
+}
+
+chain mangle_prerouting_ttl128 {
+    type filter hook prerouting priority 300; policy accept;
+    counter ip ttl set 128
+}
+EOF
+
+    if [ ! -f "$TTL_RULE_FILE" ] || ! cmp -s "$tmp_file" "$TTL_RULE_FILE"; then
+        mv "$tmp_file" "$TTL_RULE_FILE"
+        NEED_FIREWALL_RESTART=1
+    else
+        rm -f "$tmp_file"
+    fi
+}
+
+remove_ttl_rule() {
+    if [ -f "$TTL_RULE_FILE" ]; then
+        rm -f "$TTL_RULE_FILE"
+        NEED_FIREWALL_RESTART=1
+    fi
+}
+
+apply_ua2f_state() {
+    local should_enable="$1"
+    local current
+
+    if [ ! -x /etc/init.d/ua2f ] || [ ! -f /etc/config/ua2f ]; then
+        return 0
+    fi
+
+    current="$(uci -q get ua2f.enabled.enabled 2>/dev/null || true)"
+
+    if [ "$should_enable" = "1" ]; then
+        if [ "$current" != "1" ]; then
+            uci -q set ua2f.enabled.enabled='1'
+            uci -q commit ua2f
+        fi
+        /etc/init.d/ua2f enable >/dev/null 2>&1
+        UA2F_ACTION="enable"
+    else
+        if [ "$current" != "0" ]; then
+            uci -q set ua2f.enabled.enabled='0'
+            uci -q commit ua2f
+        fi
+        /etc/init.d/ua2f disable >/dev/null 2>&1
+        /etc/init.d/ua2f stop >/dev/null 2>&1
+        UA2F_ACTION="disable"
+    fi
+}
+
+apply_flow_offload() {
+    local enabled="$1"
+    local new_offload
+    local new_hw
+    local cur_offload
+    local cur_hw
+    local changed=0
+
+    if ! uci -q get firewall.@defaults[0] >/dev/null 2>&1; then
+        return 0
+    fi
+
+    if [ "$enabled" = "1" ]; then
+        new_offload='1'
+        new_hw='1'
+    else
+        new_offload='0'
+        new_hw='0'
+    fi
+
+    cur_offload="$(uci -q get firewall.@defaults[0].flow_offloading 2>/dev/null || true)"
+    cur_hw="$(uci -q get firewall.@defaults[0].flow_offloading_hw 2>/dev/null || true)"
+
+    if [ "$cur_offload" != "$new_offload" ]; then
+        uci -q set firewall.@defaults[0].flow_offloading="$new_offload"
+        changed=1
+    fi
+
+    if [ "$cur_hw" != "$new_hw" ]; then
+        uci -q set firewall.@defaults[0].flow_offloading_hw="$new_hw"
+        changed=1
+    fi
+
+    if [ "$changed" = "1" ]; then
+        uci -q commit firewall
+        NEED_FIREWALL_RESTART=1
+    fi
+}
+
+if get_uci_bool nprotect.main.enable; then
+    write_ttl_rule
+else
+    remove_ttl_rule
+fi
+
+if get_uci_bool nprotect.main.enable4; then
+    apply_flow_offload 1
+    apply_ua2f_state 0
+else
+    apply_flow_offload 0
+    if get_uci_bool nprotect.main.enable2; then
+        apply_ua2f_state 1
+    else
+        apply_ua2f_state 0
+    fi
+fi
+
+if [ "$NEED_FIREWALL_RESTART" = "1" ] && [ -x /etc/init.d/firewall ]; then
+    /etc/init.d/firewall restart >/dev/null 2>&1
+fi
+
+if [ "$UA2F_ACTION" = "enable" ] && [ -x /etc/init.d/ua2f ]; then
+    /etc/init.d/ua2f restart >/dev/null 2>&1
+    /etc/init.d/ua2f setup_firewall >/dev/null 2>&1 || true
+fi
+
+exit 0

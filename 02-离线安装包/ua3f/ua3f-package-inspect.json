@@ -1,0 +1,738 @@
+[
+  {
+    "name": "ua3f_2.2.2-r1_arm_cortex-a7_neon-vfpv4.ipk",
+    "control": "Package: ua3f\nVersion: 2.2.2-r1\nDepends: libc, luci-compat, ipset, iptables, iptables-mod-tproxy, iptables-mod-extra, iptables-mod-ipopt, iptables-mod-nfqueue, iptables-mod-conntrack-extra, kmod-nf-conntrack-netlink\nSource: /feed/openwrt\nSourceName: UA3F\nLicense: GPL-3.0-only\nLicenseFiles: LICENSE\nSection: net\nSourceDateEpoch: 1765451576\nURL: https://github.com/SunBK201/UA3F\nMaintainer: SunBK201 <sunbk201gm@gmail.com>\nArchitecture: arm_cortex-a7_neon-vfpv4\nInstalled-Size: 8437760\nDescription:  Advanced HTTP Header Rewriting Tool\n",
+    "conffiles": "/etc/config/ua3f\n",
+    "postinst": "#!/bin/sh\n[ \"${IPKG_NO_SCRIPT}\" = \"1\" ] && exit 0\n[ -s ${IPKG_INSTROOT}/lib/functions.sh ] || exit 0\n. ${IPKG_INSTROOT}/lib/functions.sh\ndefault_postinst $0 $@\n",
+    "prerm": "#!/bin/sh\n[ -s ${IPKG_INSTROOT}/lib/functions.sh ] || exit 0\n. ${IPKG_INSTROOT}/lib/functions.sh\ndefault_prerm $0 $@\n",
+    "dataList": [
+      {
+        "name": "./",
+        "size": 0,
+        "type": "5",
+        "preview": ""
+      },
+      {
+        "name": "./etc/",
+        "size": 0,
+        "type": "5",
+        "preview": ""
+      },
+      {
+        "name": "./etc/config/",
+        "size": 0,
+        "type": "5",
+        "preview": ""
+      },
+      {
+        "name": "./etc/config/ua3f",
+        "size": 1664,
+        "type": "0",
+        "preview": "config 'ua3f' 'enabled'\n\toption enabled '0'\n\nconfig 'ua3f' 'main'\n    option server_mode 'TPROXY'\n    option port '1080'\n    option bind '0.0.0.0'\n    option rewrite_mode 'GLOBAL'\n\toption ua 'FFF'\n    option ua_regex ''\n    option partial_replace '0'\n    option log_level 'WARN'\n    option log_lines '1000'\n    option set_ttl '0'\n    option del_tcpts '0'\n    option set_ipid '0'\n    option set_tcp_init_window '0'\n    option desync_enabled '0'\n    option rewrite_rules '[{\"enabled\":false,\"type\":\"DEST-PORT\",\"action\":\"DIRECT\",\"match_value\":\"443\",\"rewrite_header\":\"User-Agent\",\"rewrite_value\":\"\",\"description\":\"\"},{\"enabled\":true,\"type\":\"KEYWORD\",\"action\":\"DIRECT\",\"match_value\":\"MicroMessenger Client\",\"rewrite_header\":\"User-Agent\",\"rewrite_value\":\"\",\"description\":\"\"},{\"enabled\":true,\"type\":\"KEYWORD\",\"action\":\"DIRECT\",\"match_value\":\"Bilibili Freedoooooom\\/MarkII\",\"rewrite_header\":\"User-Agent\",\"rewrite_value\":\"\",\"description\":\"\"},{\"enabled\":true,\"type\":\"KEYWORD\",\"action\":\"DIRECT\",\"match_value\":\"Valve\\/Steam HTTP Client 1.0\",\"rewrite_header\":\"User-Agent\",\"rewrite_value\":\"\",\"description\":\"\"},{\"enabled\":true,\"type\":\"KEYWORD\",\"action\":\"REPLACE\",\"match_value\":\"Mac\",\"rewrite_header\":\"User-Agent\",\"description\":\"\",\"rewrite_value\":\"FFF\"},{\"enabled\":true,\"type\":\"REGEX\",\"action\":\"REPLACE\",\"match_value\":\"(Apple|iPhone|iPad|Macintosh|Mac OS X|Mac|Darwin|Microsoft|Windows|Linux|Android|OpenHarmony|HUAWEI|OPPO|Vivo|XiaoMi|Mobile|Dalvik)\",\"rewrite_header\":\"User-Agent\",\"description\":\"\",\"rewrite_value\":\"FFF\"},{\"enabled\":true,\"type\":\"FINAL\",\"action\":\"REPLACE\",\"match_value\":\"\",\"rewrite_header\":\"User-Agent\",\"description\":\"Default Fallback Rule\",\"rewrite_value\":\"FFF\"}]'"
+      },
+      {
+        "name": "./etc/init.d/",
+        "size": 0,
+        "type": "5",
+        "preview": ""
+      },
+      {
+        "name": "./etc/init.d/ua3f",
+        "size": 2743,
+        "type": "0",
+        "preview": "#!/bin/sh /etc/rc.common\n# shellcheck disable=SC2034,SC3043\n\nUSE_PROCD=1\nSTART=99\n\nNAME=\"ua3f\"\nPROG=\"/usr/bin/$NAME\"\n\nstart_service() {\n    config_load \"$NAME\"\n\n    mkdir -p /var/log/ua3f && chmod o+w /var/log/ua3f\n\n    local enabled\n    config_get_bool enabled \"enabled\" \"enabled\" \"0\"\n    [ \"$enabled\" -eq \"1\" ] || return 0\n\n    local server_mode port bind ua log_level ua_regex partial_replace\n    local rewrite_mode rewrite_rules\n    local set_ttl set_ipid del_tcpts set_tcp_init_window\n    config_get server_mode \"main\" \"server_mode\" \"TPROXY\"\n    config_get port \"main\" \"port\" \"1080\"\n    config_get bind \"main\" \"bind\" \"127.0.0.1\"\n    config_get ua \"main\" \"ua\" \"FFF\"\n    config_get ua_regex \"main\" \"ua_regex\" \"\"\n    config_get_bool partial_replace \"main\" \"partial_replace\" 0\n    config_get log_level \"main\" \"log_level\" \"WARN\"\n    config_get rewrite_mode \"main\" \"rewrite_mode\" \"GLOBAL\"\n    config_get rewrite_rules \"main\" \"rewrite_rules\" \"\"\n    config_get_bool set_ttl \"main\" \"set_ttl\" 0\n    config_get_bool set_ipid \"main\" \"set_ipid\" 0\n    config_get_bool del_tcpts \"main\" \"del_tcpts\" 0\n    config_get_bool set_tcp_init_window \"main\" \"set_tcp_init_window\" 0\n\n    local desync_enabled desync_ct_bytes desync_ct_packets\n    config_get_bool desync_enabled \"main\" \"desync_enabled\" 0\n    if [ \"$desync_enabled\" -eq \"1\" ]; then\n        config_get desync_ct_bytes \"main\" \"desync_ct_bytes\" \"1500\"\n        config_get desync_ct_packets \"main\" \"desync_ct_packets\" \"8\"\n    fi\n\n    procd_open_instance \"$NAME\"\n    procd_set_param command \"$PROG\"\n    procd_append_param command -m \"$server_mode\"\n    procd_append_param command -p \"$port\"\n    procd_append_param command -b \"$bind\"\n    procd_append_param command -f \"$ua\"\n    procd_append_param command -r \"$ua_regex\"\n    procd_append_param command -l \"$log_level\"\n    procd_append_param command -x \"$rewrite_mode\"\n    procd_append_param command -z \"$rewrite_rules\"\n    [ \"$partial_replace\" = \"1\" ] && procd_append_param command -s\n    procd_append_param env UA3F"
+      },
+      {
+        "name": "./etc/uci-defaults/",
+        "size": 0,
+        "type": "5",
+        "preview": ""
+      },
+      {
+        "name": "./etc/uci-defaults/luci-ua3f",
+        "size": 237,
+        "type": "0",
+        "preview": "#!/bin/sh\n\n[ -e \"/etc/config/ucitrack\" ] && {\n    uci -q delete ucitrack.@ua3f[-1]\n    uci -q add ucitrack ua3f\n    uci -q set ucitrack.@ua3f[-1].init=ua3f\n    uci -q commit ucitrack\n}\n\nrm -f /tmp/luci-indexcache* >/dev/null 2>&1\nexit 0\n"
+      },
+      {
+        "name": "./usr/",
+        "size": 0,
+        "type": "5",
+        "preview": ""
+      },
+      {
+        "name": "./usr/bin/",
+        "size": 0,
+        "type": "5"
+      },
+      {
+        "name": "./usr/bin/ua3f",
+        "size": 8322376,
+        "type": "0"
+      },
+      {
+        "name": "./usr/lib/",
+        "size": 0,
+        "type": "5",
+        "preview": ""
+      },
+      {
+        "name": "./usr/lib/lua/",
+        "size": 0,
+        "type": "5",
+        "preview": ""
+      },
+      {
+        "name": "./usr/lib/lua/luci/",
+        "size": 0,
+        "type": "5",
+        "preview": ""
+      },
+      {
+        "name": "./usr/lib/lua/luci/controller/",
+        "size": 0,
+        "type": "5",
+        "preview": ""
+      },
+      {
+        "name": "./usr/lib/lua/luci/controller/ua3f.lua",
+        "size": 5957,
+        "type": "0"
+      },
+      {
+        "name": "./usr/lib/lua/luci/i18n/",
+        "size": 0,
+        "type": "5",
+        "preview": ""
+      },
+      {
+        "name": "./usr/lib/lua/luci/i18n/ua3f.zh-cn.lmo",
+        "size": 4056,
+        "type": "0",
+        "preview": "状态\u0000\u0000常规\u0000\u0000启用\u0000\u0000运行中\u0000\u0000\u0000未运行\u0000\u0000\u0000通用设置统计信息重写规则运行日志服务模式端口\u0000\u0000绑定地址日志级别重写策略直接转发全局重写规则判定直接转发：不进行任何重写。全局重写：将所有 User-Agent 重写为指定值。规则判定：根据重写规则判定行为。重写后的 User-Agent\u0000User-Agent 正则表达式\u0000\u0000用于匹配 User-Agent，只有匹配成功的 User-Agent 才会被修改，为空则匹配所有 User-Agent\u0000\u0000\u0000部分替换仅替换 User-Agent 正则匹配的部分，仅在 User-Agent 正则表达式非空时有效\u0000\u0000\u0000直接转发不进行重写直接转发数据包重写次数实时统计地址\u0000\u0000次数\u0000\u0000原始 Header\u0000\u0000\u0000重写后 Header放行次数实时统计最近访问源地址\u0000\u0000\u0000最近访问目标地址显示行数DEBUG 仅用于问题反馈与调试，请勿长时间保持该级别。下载日志清除日志其他设置固定 TTL\u0000\u0000固定数据包的 TTL 为 64\u0000\u0000\u0000连接实时统计\u0000\u0000嗅探协议源地址\u0000\u0000\u0000目标地址持续时间连接总数添加规则序号\u0000\u0000类型\u0000\u0000匹配值\u0000\u0000\u0000重写策略重写值\u0000\u0000\u0000匹配模式替换内容操作\u0000\u0000暂无配置规则，点击「添加规则」创建新规则添加重写规则\u0000\u0000编辑重写规则\u0000\u0000输入匹配值\u0000输入重写值\u0000描述\u0000\u0000可选\u0000\u0000输入规则描述\u0000\u0000取消\u0000\u0000保存\u0000\u0000编辑\u0000\u0000上移\u0000\u0000下移\u0000\u0000删除\u0000\u0000确定要删除此规则吗？\u0000\u0000删除规则失败\u0000\u0000移动规则失败\u0000\u0000保存规则失败\u0000\u0000匹配值为必填项\u0000\u0000\u0000REPLACE 和 REPLACE-PART 策略需要填写重写值匹配模式和替换内容为必填项\u0000规则保存成功\u0000\u0000规则删除成功\u0000\u0000确认\u0000\u0000注意：重写规则仅在规则判定模式下生效。NFQUEUE 模式暂不可用。\u0000\u0000重写请求头\u0000删除 TCP 时间戳移除 TCP 时间戳选项\u0000\u0000固定 TCP 初始接收窗口\u0000\u0000\u0000固定 TCP SYN 的 TCP 初始接收窗口设置为 65535固定 IP ID将数据包的 IP ID 设置为 0，不推荐开启\u0000问题反馈日志管理Desync 设置\u0000\u0000\u0000启用 TCP 分片乱序发射\u0000\u0000\u0000Desync 字节\u0000\u0000\u0000Desync 数据包乱序发射的字节数，谨慎设置过大\u0000\u0000\u0000乱序发射的数据包数，谨慎设置过大启用 TCP 分片乱序发射，用于对抗 DPI 检测\u0000建议安装 kmod-nft-tproxy 软件包以增强兼容性建议安装 kmod-nft-queue 软件包以增强兼容性\u0000防火墙设置中启用了流量卸载，可能导致 NFQUEUE 模式无法正常工作\u0000防火墙设置中启用了流量卸载，可能导致 TCP Desync 无法正常工作\u0000\u000e8\u000f\u0000\u0000\u0000\u0001\u0000\u0000\u0005(\u0000\u0000\u0000\u0006\u0000D��\u0000\u0000\u0000\u0001\u0000\u0000\u0007�\u0000\u0000\u0000\r\u0001\\��\u0000\u0000\u0000\u0001\u0000\u0000\u0004�\u0000\u0000\u0000\u0012\u0002\u0005C�\u0000\u0000\u0000\u0001\u0000\u0000\u0003\u001c\u0000\u0000\u0000\f\u0002��\u0000\u0000\u0000\u0001\u0000\u0000\u0005�\u0000\u0000\u0000\u0012\u0003�T�\u0000\u0000\u0000\u0001\u0000\u0000\u0004h\u0000\u0000\u0000\u0006\u0006�7�\u0000\u0000\u0000\u0001\u0000\u0000\u0000t\u0000\u0000\u0000\f\t�\u0017�\u0000\u0000\u0000\u0001\u0000\u0000\u0004�\u0000\u0000\u0000\u000f\u000bꮎ\u0000\u0000\u0000\u0001\u0000\u0000\u0002�\u0000\u0000\u0000\u0006\f$И\u0000\u0000\u0000\u0001\u0000\u0000\u0004,\u0000\u0000\u0000\t\u000e��=\u0000\u0000\u0000\u0001\u0000\u0000\u0002�\u0000\u0000\u0000\u0018\u0013|\u000f�\u0000\u0000\u0000\u0001\u0000\u0000\u0004P\u0000\u0000\u0000\f\u0013���\u0000\u0000\u0000\u0001\u0000\u0000\u0001d\u0000\u0000\u0000\u001a\u0014Q�\u001c\u0000\u0000\u0000\u0001\u0000\u0000\u0003�\u0000\u0000\u0000\t\u0018��\u0002\u0000\u0000\u0000\u0001\u0000\u0000\u0001�\u0000\u0000\u0000m\u0019�Z$\u0000\u0000\u0000\u0001\u0000\u0000\u0001�\u0000\u0000\u0000]\u001cy�`\u0000\u0000\u0000\u0001\u0000\u0000\u00048\u0000\u0000\u0000\f ���\u0000\u0000\u0000\u0001\u0000\u0000\u0000\u0018\u0000\u0000\u0000\t!�f�\u0000\u0000\u0000\u0001\u0000\u0000\u0005 \u0000\u0000\u0000\u0006%��X\u0000\u0000\u0000\u0001\u0000\u0000\u0002�\u0000\u0000\u0000\u0018&s��\u0000\u0000\u0000\u0001\u0000\u0000\u0004�\u0000\u0000\u0000\u0006'�{\u0000\u0000\u0000\u0001\u0000\u0000\u0000\u0010\u0000\u0000\u0000\u0006(dz^\u0000\u0000\u0000\u0001\u0000\u0000\u0005|\u0000\u0000\u0000\u0012)\u0007R�\u0000\u0000\u0000\u0001\u0000\u0000\b�\u0000\u0000\u00007-�?S\u0000\u0000\u0000\u0001\u0000\u0000\u0000`\u0000\u0000\u0000\f2��[\u0000\u0000\u0000\u0001\u0000\u0000\u0006,\u0000\u0000\u0000\u00125U�o\u0000\u0000\u0000\u0001\u0000\u0000\u0003�\u0000\u0000\u0000\f5�r�\u0000\u0000\u0000\u0001\u0000\u0000\u0002�\u0000\u0000\u0000\u00108`�w\u0000\u0000\u0000\u0001\u0000\u0000\u00050\u0000\u0000\u0000\u0006:Pތ\u0000\u0000\u0000\u0001\u0000\u0000\bx\u0000\u0000\u00008;�2�\u0000\u0000\u0000\u0001\u0000\u0000\u0000�\u0000\u0000\u0000�<�c�\u0000\u0000\u0000\u0001\u0000\u0000\u00078\u0000\u0000\u0000\fE���\u0000\u0000\u0000\u0001\u0000\u0000\u0003�\u0000\u0000\u0000\nF�:5\u0000\u0000\u0000\u0001\u0000\u0000\u0000$\u0000\u0000\u0000\tU}��\u0000\u0000\u0000\u0001\u0000\u0000\u0000<\u0000\u0000\u0000\fU���\u0000\u0000\u0000\u0001\u0000\u0000\u0003(\u0000\u0000\u0000HX��$\u0000\u0000\u0000\u0001\u0000\u0000\b@\u0000\u0000\u00007ZBF(\u0000\u0000\u0000\u0001\u0000\u0000\u0003|\u0000\u0000\u0000\f`�}\u0018\u0000\u0000\u0000\u0001\u0000\u0000\u00000\u0000\u0000\u0000\fet;\u001c\u0000\u0000\u0000\u0001\u0000\u0000\u0004D\u0000\u0000\u0000\tf3Y�\u0000\u0000\u0000\u0001\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0006i=\u0001�\u0000\u0000\u0000\u0001\u0000\u0000\u0007�\u0000\u0000\u0000\u0010i�\\3\u0000\u0000\u0000\u0001\u0000\u0000\u0005�\u0000\u0000\u0000'l\tfm\u0000\u0000\u0000\u0001\u0000\u0000\u0006�\u0000\u0000\u0000\u001alw�\u000e\u0000\u0000\u0000\u0001\u0000\u0000\u0000�\u0000\u0000\u0000\fm��\u0005\u0000\u0000\u0000\u0001\u0000\u0000\u0004�\u0000\u0000\u0000\u000fp�\u0018\u001c\u0000\u0000\u0000\u0001\u0000\u0000\u0004p\u0000\u0000\u0000<tz�]\u0000\u0000\u0000\u0001\u0000\u0000\u0007�\u0000\u0000\u0000\ft�\u0000�\u0000\u0000\u0000\u0001\u0000\u0000\u0003�\u0000\u0000\u0000\f}V?�\u0000\u0000\u0000\u0001\u0000\u0000\u0004�\u0000\u0000\u0000\u0006�km�\u0000\u0000\u0000\u0001\u0000\u0000\b\u0010\u0000\u0000\u00000��)%\u0000\u0000\u0000\u0001\u0000\u0000\u0002�\u0000\u0000\u0000\r�e�Z\u0000\u0000\u0000\u0001\u0000\u0000\u0003\u0004\u0000\u0000\u0000\u0018���\u0000\u0000\u0000\u0001\u0000\u0000\u0000�\u0000\u0000\u0000\f�:\u001a4\u0000\u0000\u0000\u0001\u0000\u0000\u0000�\u0000\u0000\u0000\f�:\u001a4\u0000\u0000\u0000\u0001\u0000\u0000\u0002\\\u0000\u0000\u0000\f����\u0000\u0000\u0000\u0001\u0000\u0000\u0006�\u0000\u0000\u0000\u000f�"
+      },
+      {
+        "name": "./usr/lib/lua/luci/model/",
+        "size": 0,
+        "type": "5",
+        "preview": ""
+      },
+      {
+        "name": "./usr/lib/lua/luci/model/cbi/",
+        "size": 0,
+        "type": "5",
+        "preview": ""
+      },
+      {
+        "name": "./usr/lib/lua/luci/model/cbi/ua3f/",
+        "size": 0,
+        "type": "5",
+        "preview": ""
+      },
+      {
+        "name": "./usr/lib/lua/luci/model/cbi/ua3f/desync.lua",
+        "size": 2207,
+        "type": "0",
+        "preview": "local M = {}\n\nlocal cbi = require(\"luci.cbi\")\nlocal i18n = require(\"luci.i18n\")\nlocal utils = require(\"luci.model.cbi.ua3f.utils\")\nlocal translate = i18n.translate\n\nlocal Flag = cbi.Flag\nlocal Value = cbi.Value\nlocal DummyValue = cbi.DummyValue\n\nfunction M.add_desync_fields(section)\n    -- Enable TCP Desync\n    local desync_enabled = section:taboption(\"desync\", Flag, \"desync_enabled\", translate(\"Enable TCP Desync\"))\n    desync_enabled.description = translate(\"Enable TCP Desynchronization to evade DPI\")\n\n    if not utils.nfqueue_exists() then\n        local nfqueue_warning = section:taboption(\"desync\", DummyValue, \"_desync_nfqueue_warning\", \" \")\n        nfqueue_warning.rawhtml = true\n        nfqueue_warning:depends(\"desync_enabled\", 1)\n        function nfqueue_warning.cfgvalue(self, section)\n            return \"<strong style='color:red;'>\" ..\n                translate(\"Recommend install kmod-nft-queue package for NFQUEUE mode\") .. \"</strong>\"\n        end\n    end\n\n    if utils.offloading_enabled() then\n        local offloading_warning = section:taboption(\"desync\", DummyValue, \"_desync_offloading_warning\", \" \")\n        offloading_warning.rawhtml = true\n        offloading_warning:depends(\"desync_enabled\", 1)\n        function offloading_warning.cfgvalue(self, section)\n            return \"<strong style='color:red;'>\" ..\n                translate(\n                    \"Flow Offloading is enabled in firewall settings, it may cause TCP Desync to not work properly\") ..\n                \"</strong>\"\n        end\n    end\n\n    -- CT Byte Setting\n    local ct_byte = section:taboption(\"desync\", Value, \"desync_ct_bytes\", translate(\"Desync Bytes\"))\n    ct_byte.placeholder = \"1500\"\n    ct_byte.datatype = \"uinteger\"\n    ct_byte.description = translate(\"Number of bytes for fragmented random emission\")\n    ct_byte:depends(\"desync_enabled\", \"1\")\n\n    -- CT Packets Setting\n    local ct_packets = section:taboption(\"desync\", Value, \"desync_ct_packets\", translate(\"Desync Packets\"))\n    ct_packets"
+      },
+      {
+        "name": "./usr/lib/lua/luci/model/cbi/ua3f/general.lua",
+        "size": 4262,
+        "type": "0",
+        "preview": "local M = {}\n\nlocal cbi = require(\"luci.cbi\")\nlocal i18n = require(\"luci.i18n\")\nlocal utils = require(\"luci.model.cbi.ua3f.utils\")\nlocal translate = i18n.translate\n\nlocal Flag = cbi.Flag\nlocal Value = cbi.Value\nlocal ListValue = cbi.ListValue\nlocal DummyValue = cbi.DummyValue\n\nfunction M.add_general_fields(section)\n    -- Server Mode\n    local server_mode = section:taboption(\"general\", ListValue, \"server_mode\", translate(\"Server Mode\"))\n    server_mode:value(\"HTTP\", \"HTTP\")\n    server_mode:value(\"SOCKS5\", \"SOCKS5\")\n    server_mode:value(\"TPROXY\", \"TPROXY\")\n    server_mode:value(\"REDIRECT\", \"REDIRECT\")\n    server_mode:value(\"NFQUEUE\", \"NFQUEUE\")\n    server_mode.default = \"TPROXY\"\n\n    if not utils.tproxy_exists() then\n        local tproxy_warning = section:taboption(\"general\", DummyValue, \"_tproxy_warning\", \" \")\n        tproxy_warning.rawhtml = true\n        tproxy_warning:depends(\"server_mode\", \"TPROXY\")\n        function tproxy_warning.cfgvalue(self, section)\n            return \"<strong style='color:red;'>\" ..\n                translate(\"Recommend install kmod-nft-tproxy package for TPROXY mode\") .. \"</strong>\"\n        end\n    end\n\n    if not utils.nfqueue_exists() then\n        local nfqueue_warning = section:taboption(\"general\", DummyValue, \"_nfqueue_warning\", \" \")\n        nfqueue_warning.rawhtml = true\n        nfqueue_warning:depends(\"server_mode\", \"NFQUEUE\")\n        function nfqueue_warning.cfgvalue(self, section)\n            return \"<strong style='color:red;'>\" ..\n                translate(\"Recommend install kmod-nft-queue package for NFQUEUE mode\") .. \"</strong>\"\n        end\n    end\n\n    if utils.offloading_enabled() then\n        local offloading_warning = section:taboption(\"general\", DummyValue, \"_offloading_warning\", \" \")\n        offloading_warning.rawhtml = true\n        offloading_warning:depends(\"server_mode\", \"NFQUEUE\")\n        function offloading_warning.cfgvalue(self, section)\n            return \"<strong style='color:red;'>\" ..\n                translate(\n "
+      },
+      {
+        "name": "./usr/lib/lua/luci/model/cbi/ua3f/log.lua",
+        "size": 4456,
+        "type": "0",
+        "preview": "local M = {}\n\nlocal cbi = require(\"luci.cbi\")\nlocal i18n = require(\"luci.i18n\")\nlocal translate = i18n.translate\n\nlocal Value = cbi.Value\nlocal ListValue = cbi.ListValue\nlocal DummyValue = cbi.DummyValue\nlocal TextValue = cbi.TextValue\n\nfunction M.add_log_fields(section)\n    -- Log Display\n    local log = section:taboption(\"log\", TextValue, \"log\")\n    log.readonly = true\n    log.rows = 30\n    log.wrap = \"off\"\n    function log.cfgvalue(self, section)\n        local logfile = \"/var/log/ua3f/ua3f.log\"\n        local fs = require(\"nixio.fs\")\n        if not fs.access(logfile) then\n            return \"\"\n        end\n        local n = tonumber(luci.model.uci.cursor():get(\"ua3f\", section, \"log_lines\")) or 1000\n        return luci.sys.exec(\"tail -n \" .. n .. \" \" .. logfile)\n    end\n\n    function log.write(self, section, value) end\n\n    function log.render(self, section, scope)\n        TextValue.render(self, section, scope)\n        luci.http.write(\"<script>\")\n        luci.http.write([[\n            var textarea = document.getElementById('cbid.ua3f.main.log');\n            if (textarea) {\n                textarea.removeAttribute('name');\n                textarea.scrollTop = textarea.scrollHeight;\n            }\n        ]])\n        luci.http.write(\"</script>\")\n    end\n\n    -- Log Level\n    local log_level = section:taboption(\"log\", ListValue, \"log_level\", translate(\"Log Level\"))\n    log_level:value(\"DEBUG\")\n    log_level:value(\"INFO\")\n    log_level:value(\"WARN\")\n    log_level:value(\"ERROR\")\n    log_level.default = \"WARN\"\n    log_level.description = translate(\n        \"Sets the logging level. Do not keep the log level set to DEBUG for an extended period of time.\")\n\n    -- Log Lines\n    local logLines = section:taboption(\"log\", Value, \"log_lines\", translate(\"Display Lines\"))\n    logLines.default = \"1000\"\n    logLines.datatype = \"uinteger\"\n    logLines.rmempty = false\n\n    -- Button Container (DummyValue to hold all buttons)\n    local button_container = section:taboption(\"log\", DummyVal"
+      },
+      {
+        "name": "./usr/lib/lua/luci/model/cbi/ua3f/others.lua",
+        "size": 1626,
+        "type": "0",
+        "preview": "local M = {}\n\nlocal cbi = require(\"luci.cbi\")\nlocal i18n = require(\"luci.i18n\")\nlocal utils = require(\"luci.model.cbi.ua3f.utils\")\nlocal translate = i18n.translate\n\nlocal Flag = cbi.Flag\nlocal DummyValue = cbi.DummyValue\n\nfunction M.add_others_fields(section)\n    -- TTL Setting\n    local ttl = section:taboption(\"others\", Flag, \"set_ttl\", translate(\"Set TTL\"))\n    ttl.description = translate(\"Set the TTL 64 for packets\")\n\n    -- TCP Timestamp Deletion\n    local tcpts = section:taboption(\"others\", Flag, \"del_tcpts\", translate(\"Delete TCP Timestamps\"))\n    tcpts.description = translate(\"Remove TCP Timestamp option\")\n\n    -- TCP Initial Window\n    local tcp_init_window = section:taboption(\"others\", Flag, \"set_tcp_init_window\", translate(\"Set TCP Initial Window\"))\n    tcp_init_window.description = translate(\"Set the TCP Initial Window to 65535 for SYN packets\")\n\n    -- IP ID Setting\n    local ipid = section:taboption(\"others\", Flag, \"set_ipid\", translate(\"Set IP ID\"))\n    ipid.description = translate(\"Set the IP ID to 0 for packets\")\n\n    if not utils.nfqueue_exists() then\n        local nfqueue_warning = section:taboption(\"others\", DummyValue, \"_others_nfqueue_warning\", \" \")\n        nfqueue_warning.rawhtml = true\n        nfqueue_warning:depends(\"del_tcpts\", 1)\n        nfqueue_warning:depends(\"set_tcp_init_window\", 1)\n        nfqueue_warning:depends(\"set_ipid\", 1)\n        function nfqueue_warning.cfgvalue(self, section)\n            return \"<strong style='color:red;'>\" ..\n                translate(\"Recommend install kmod-nft-queue package for NFQUEUE mode\") .. \"</strong>\"\n        end\n    end\nend\n\nreturn M\n"
+      },
+      {
+        "name": "./usr/lib/lua/luci/model/cbi/ua3f/rule.lua",
+        "size": 227,
+        "type": "0",
+        "preview": "local M = {}\n\nlocal cbi = require(\"luci.cbi\")\n\nlocal DummyValue = cbi.DummyValue\n\nfunction M.add_rule_fields(section)\n    local rules = section:taboption(\"rules\", DummyValue, \"\")\n    rules.template = \"ua3f/rules\"\nend\n\nreturn M\n"
+      },
+      {
+        "name": "./usr/lib/lua/luci/model/cbi/ua3f/statistics.lua",
+        "size": 2267,
+        "type": "0",
+        "preview": "local M = {}\n\nlocal cbi = require(\"luci.cbi\")\n\nlocal DummyValue = cbi.DummyValue\n\nfunction M.add_statistics_fields(section)\n    local stats = section:taboption(\"statistics\", DummyValue, \"\")\n    stats.template = \"ua3f/statistics\"\nend\n\n-- Read rewrite statistics from file\nfunction M.read_rewrite_stats()\n    local stats = {}\n    local file = io.open(\"/var/log/ua3f/rewrite_stats\", \"r\")\n    if file then\n        for line in file:lines() do\n            local host, count, origin_ua, mocked_ua = line:match(\"^(%S+)%s+(%d+)%s+(.-)SEQSEQ(.-)%s*$\")\n            if host and count then\n                table.insert(stats, {\n                    host = host,\n                    count = count,\n                    origin_ua = origin_ua,\n                    mocked_ua = mocked_ua\n                })\n            end\n        end\n        file:close()\n    end\n    return stats\nend\n\n-- Read pass-through statistics from file\nfunction M.read_pass_stats()\n    local stats = {}\n    local file = io.open(\"/var/log/ua3f/pass_stats\", \"r\")\n    if file then\n        for line in file:lines() do\n            local srcAddr, destAddr, count, ua = line:match(\"^(%S+)%s(%S+)%s(%d+)%s(.+)$\")\n            if ua and count then\n                table.insert(stats, {\n                    ua = ua,\n                    count = count,\n                    srcAddr = srcAddr,\n                    destAddr = destAddr\n                })\n            end\n        end\n        file:close()\n    end\n    return stats\nend\n\n-- Read connection statistics from file\nfunction M.read_conn_stats()\n    local stats = {}\n    local file = io.open(\"/var/log/ua3f/conn_stats\", \"r\")\n    if file then\n        for line in file:lines() do\n            local protocol, srcAddr, destAddr, duration = line:match(\"^(%S+)%s(%S+)%s(%S+)%s(.+)$\")\n            if protocol and srcAddr and destAddr and duration then\n                table.insert(stats, {\n                    protocol = protocol,\n                    srcAddr = srcAddr,\n                    destAddr = destAddr,\n "
+      },
+      {
+        "name": "./usr/lib/lua/luci/model/cbi/ua3f/status.lua",
+        "size": 448,
+        "type": "0",
+        "preview": "local M = {}\n\nlocal cbi = require(\"luci.cbi\")\nlocal i18n = require(\"luci.i18n\")\nlocal translate = i18n.translate\n\nlocal Flag = cbi.Flag\nlocal DummyValue = cbi.DummyValue\n\nfunction M.add_status_fields(section)\n    -- Enabled Flag\n    section:option(Flag, \"enabled\", translate(\"Enabled\"))\n\n    -- Running Status Display\n    local running = section:option(DummyValue, \"running\", translate(\"Status\"))\n    running.template = \"ua3f/status\"\nend\n\nreturn M\n"
+      },
+      {
+        "name": "./usr/lib/lua/luci/model/cbi/ua3f/utils.lua",
+        "size": 1188,
+        "type": "0",
+        "preview": "local M = {}\n\nlocal sys = require(\"luci.sys\")\n\nlocal function cmd_exists(cmd)\n    return sys.call(\"command -v \" .. cmd .. \" >/dev/null 2>&1\") == 0\nend\n\nlocal function opkg_installed(pkg)\n    if not cmd_exists(\"opkg\") then return false end\n    local output = sys.exec(\"opkg list-installed \" .. pkg .. \" 2>&1\")\n    if output:find(pkg, 1, true) then\n        return true\n    end\n    if output:find(\"Could not lock /var/lock/opkg.lock\", 1, true) then\n        return true\n    end\n    return false\nend\n\nlocal function apk_installed(pkg)\n    if not cmd_exists(\"apk\") then return false end\n    local output = sys.exec(\"apk info | grep \" .. pkg .. \" 2>&1\")\n    return output:find(pkg, 1, true) ~= nil\nend\n\nfunction M.nfqueue_exists()\n    return opkg_installed(\"kmod-nft-queue\") or apk_installed(\"kmod-nft-queue\")\nend\n\nfunction M.tproxy_exists()\n    return opkg_installed(\"kmod-nft-tproxy\") or apk_installed(\"kmod-nft-tproxy\")\nend\n\nfunction M.offloading_enabled()\n    -- uci get firewall.@defaults[0].flow_offloading\n    local uci = require(\"luci.model.uci\").cursor()\n    local flow_offloading = uci:get(\"firewall\", \"@defaults[0]\", \"flow_offloading\")\n    return flow_offloading == \"1\"\nend\n\nreturn M\n"
+      },
+      {
+        "name": "./usr/lib/lua/luci/model/cbi/ua3f.lua",
+        "size": 2012,
+        "type": "0",
+        "preview": "local cbi = require(\"luci.cbi\")\nlocal i18n = require(\"luci.i18n\")\nlocal translate = i18n.translate\nlocal NamedSection = cbi.NamedSection\n\nlocal function load_version_desc()\n    local fs = require(\"nixio.fs\")\n    local content = fs.readfile(\"/usr/lib/lua/luci/view/ua3f/version.htm\")\n    if content then\n        return content\n    end\n    -- Fallback if file not found\n    return [[\n        <a href=\"https://github.com/SunBK201/UA3F\" target=\"_blank\">GitHub</a>\n        <br>\n        Across the Campus we can reach every corner in the world.\n    ]]\nend\n\nlocal ua3f = cbi.Map(\"ua3f\", \"UA3F\", load_version_desc())\n\nlocal status = require(\"luci.model.cbi.ua3f.status\")\nlocal general = require(\"luci.model.cbi.ua3f.general\")\nlocal rule = require(\"luci.model.cbi.ua3f.rule\")\nlocal desync = require(\"luci.model.cbi.ua3f.desync\")\nlocal others = require(\"luci.model.cbi.ua3f.others\")\nlocal statistics = require(\"luci.model.cbi.ua3f.statistics\")\nlocal log = require(\"luci.model.cbi.ua3f.log\")\n\nfunction create_sections(map)\n    local sections = {}\n\n    -- Status Section\n    sections.status = map:section(NamedSection, \"enabled\", \"ua3f\", translate(\"Status\"))\n\n    -- General Section with tabs\n    sections.general = map:section(NamedSection, \"main\", \"ua3f\", translate(\"General\"))\n    sections.general:tab(\"general\", translate(\"Settings\"))\n    sections.general:tab(\"rules\", translate(\"Rewrite Rules\"))\n    sections.general:tab(\"desync\", translate(\"Desync Settings\"))\n    sections.general:tab(\"others\", translate(\"Others Settings\"))\n    sections.general:tab(\"statistics\", translate(\"Statistics\"))\n    sections.general:tab(\"log\", translate(\"Log\"))\n\n    return sections\nend\n\nlocal sections = create_sections(ua3f)\n\nstatus.add_status_fields(sections.status)\ngeneral.add_general_fields(sections.general)\nrule.add_rule_fields(sections.general)\ndesync.add_desync_fields(sections.general)\nothers.add_others_fields(sections.general)\nstatistics.add_statistics_fields(sections.general)\nlog.add_log_fields(sections.general)\n\n"
+      },
+      {
+        "name": "./usr/lib/lua/luci/view/",
+        "size": 0,
+        "type": "5",
+        "preview": ""
+      },
+      {
+        "name": "./usr/lib/lua/luci/view/ua3f/",
+        "size": 0,
+        "type": "5",
+        "preview": ""
+      },
+      {
+        "name": "./usr/lib/lua/luci/view/ua3f/rules.htm",
+        "size": 29921,
+        "type": "0"
+      },
+      {
+        "name": "./usr/lib/lua/luci/view/ua3f/statistics.htm",
+        "size": 14407,
+        "type": "0"
+      },
+      {
+        "name": "./usr/lib/lua/luci/view/ua3f/status.htm",
+        "size": 2538,
+        "type": "0",
+        "preview": "<div class=\"cbi-value\">\n    <label class=\"cbi-value-title\">\n        <%:Status%>\n    </label>\n    <div id=\"ua3f-status\" class=\"cbi-value-field\">\n        <input disabled type=\"button\" style=\"opacity: 1;\" class=\"btn cbi-button cbi-button-neutral\"\n            value=\"<%:Loading%>\" />\n    </div>\n</div>\n\n<script type=\"text/javascript\">\n    (function () {\n        var statusContainer = document.getElementById('ua3f-status');\n        var updateInterval = 5000; // 5 seconds\n        var statusUrl = '<%=luci.dispatcher.build_url(\"admin/services/ua3f/status\")%>';\n\n        function updateStatus() {\n            var xhr = new XMLHttpRequest();\n            xhr.open('GET', statusUrl, true);\n            xhr.timeout = 5000;\n\n            xhr.onreadystatechange = function () {\n                if (xhr.readyState === 4) {\n                    if (xhr.status === 200) {\n                        try {\n                            var data = JSON.parse(xhr.responseText);\n                            if (data.running) {\n                                statusContainer.innerHTML = '<input disabled type=\"button\" style=\"opacity: 1;\" class=\"btn cbi-button cbi-button-add\" value=\"<%:Running%>\" />';\n                            } else {\n                                statusContainer.innerHTML = '<input disabled type=\"button\" style=\"opacity: 1;\" class=\"btn cbi-button cbi-button-reset\" value=\"<%:Stop%>\" />';\n                            }\n                        } catch (e) {\n                            statusContainer.innerHTML = '<input disabled type=\"button\" style=\"opacity: 1;\" class=\"btn cbi-button cbi-button-neutral\" value=\"<%:Error%>\" />';\n                        }\n                    } else {\n                        statusContainer.innerHTML = '<input disabled type=\"button\" style=\"opacity: 1;\" class=\"btn cbi-button cbi-button-neutral\" value=\"<%:Error%>\" />';\n                    }\n                }\n            };\n\n            xhr.onerror = function () {\n                statusContainer.innerHTML = '<input"
+      },
+      {
+        "name": "./usr/lib/lua/luci/view/ua3f/version.htm",
+        "size": 2346,
+        "type": "0",
+        "preview": "<span style=\"display: inline-flex;\">\n    <a href=\"https://github.com/SunBK201/UA3F\" target=\"_blank\">\n        Version: <span id=\"ua3f-current-version\">2.2.2</span>\n    </a>\n    <span id=\"ua3f-update-status\" style=\"margin-left: 10px;\"></span>\n</span>\n<br>\nAcross the Campus we can reach every corner in the world.\n\n<script type=\"text/javascript\">\n    (function () {\n        var CURRENT_VERSION = document.getElementById('ua3f-current-version').textContent;\n\n        function compareVersions(v1, v2) {\n            var parts1 = v1.replace(/^v/, '').split('.').map(Number);\n            var parts2 = v2.replace(/^v/, '').split('.').map(Number);\n            for (var i = 0; i < 3; i++) {\n                var p1 = parts1[i] || 0;\n                var p2 = parts2[i] || 0;\n                if (p1 < p2) return -1;\n                if (p1 > p2) return 1;\n            }\n            return 0;\n        }\n\n        function checkUpdate() {\n            var statusEl = document.getElementById('ua3f-update-status');\n            if (!statusEl) return;\n\n            fetch('https://api.github.com/repos/SunBK201/UA3F/releases/latest')\n                .then(function (response) {\n                    if (!response.ok) throw new Error('Network error');\n                    return response.json();\n                })\n                .then(function (data) {\n                    if (data && data.tag_name) {\n                        var latestVersion = data.tag_name.replace(/^v/, '');\n                        var hasUpdate = compareVersions(CURRENT_VERSION, latestVersion) < 0;\n                        var releaseUrl = data.html_url || 'https://github.com/SunBK201/UA3F/releases/latest';\n\n                        if (hasUpdate) {\n                            statusEl.innerHTML = '<a href=\"' + releaseUrl + '\" target=\"_blank\" style=\"color: #ff6600; font-weight: bold;\">New version available: ' + latestVersion + '</a>';\n                        }\n                    } else {\n                        statusEl.innerHTML = '';\n     "
+      }
+    ]
+  },
+  {
+    "name": "ua3f_3.3.0-r1_arm_cortex-a7_neon-vfpv4.ipk",
+    "control": "Package: ua3f\nVersion: 3.3.0-r1\nDepends: libc, luci-compat, ipset, iptables, iptables-mod-tproxy, iptables-mod-extra, iptables-mod-ipopt, iptables-mod-nfqueue, iptables-mod-conntrack-extra, kmod-nf-conntrack-netlink\nSource: /feed/openwrt\nSourceName: UA3F\nLicense: GPL-3.0-only\nLicenseFiles: LICENSE\nSection: net\nSourceDateEpoch: 1773844331\nURL: https://github.com/SunBK201/UA3F\nMaintainer: SunBK201 <sunbk201gm@gmail.com>\nArchitecture: arm_cortex-a7_neon-vfpv4\nInstalled-Size: 15656960\nDescription:  Advanced HTTP Rewriting Proxy\n",
+    "conffiles": "/etc/config/ua3f\n",
+    "postinst": "#!/bin/sh\n[ \"${IPKG_NO_SCRIPT}\" = \"1\" ] && exit 0\n[ -s ${IPKG_INSTROOT}/lib/functions.sh ] || exit 0\n. ${IPKG_INSTROOT}/lib/functions.sh\ndefault_postinst $0 $@\n",
+    "prerm": "#!/bin/sh\n[ -s ${IPKG_INSTROOT}/lib/functions.sh ] || exit 0\n. ${IPKG_INSTROOT}/lib/functions.sh\ndefault_prerm $0 $@\n",
+    "dataList": [
+      {
+        "name": "./",
+        "size": 0,
+        "type": "5",
+        "preview": ""
+      },
+      {
+        "name": "./etc/",
+        "size": 0,
+        "type": "5",
+        "preview": ""
+      },
+      {
+        "name": "./etc/config/",
+        "size": 0,
+        "type": "5",
+        "preview": ""
+      },
+      {
+        "name": "./etc/config/ua3f",
+        "size": 1534,
+        "type": "0",
+        "preview": "config 'ua3f' 'enabled'\n\toption enabled '0'\n\nconfig 'ua3f' 'main'\n    option server_mode 'TPROXY'\n    option port '1080'\n    option bind '0.0.0.0'\n    option rewrite_mode 'GLOBAL'\n\toption ua 'FFF'\n    option ua_regex ''\n    option partial_replace '0'\n    option log_level 'WARN'\n    option log_lines '1000'\n    option header_rewrite '[{\"enabled\":true,\"type\":\"DOMAIN-SUFFIX\",\"match_value\":\"ua-check.stagoh.com\",\"action\":\"REPLACE\",\"rewrite_header\":\"User-Agent\",\"rewrite_value\":\"UA3F\"},{\"enabled\":false,\"type\":\"DEST-PORT\",\"match_value\":\"443\",\"action\":\"DIRECT\"},{\"enabled\":true,\"type\":\"HEADER-KEYWORD\",\"match_header\":\"User-Agent\",\"match_value\":\"MicroMessenger Client\",\"action\":\"DIRECT\"},{\"enabled\":true,\"type\":\"HEADER-KEYWORD\",\"match_header\":\"User-Agent\",\"match_value\":\"Bilibili Freedoooooom/MarkII\",\"action\":\"DIRECT\"},{\"enabled\":true,\"type\":\"HEADER-KEYWORD\",\"match_header\":\"User-Agent\",\"match_value\":\"Valve/Steam HTTP Client 1.0\",\"action\":\"DIRECT\"},{\"enabled\":true,\"type\":\"HEADER-KEYWORD\",\"match_header\":\"User-Agent\",\"match_value\":\"Mac\",\"action\":\"REPLACE\",\"rewrite_header\":\"User-Agent\",\"rewrite_value\":\"FFF\"},{\"enabled\":true,\"type\":\"HEADER-REGEX\",\"match_header\":\"User-Agent\",\"match_value\":\"(Apple|iPhone|iPad|Macintosh|Mac OS X|Mac|Darwin|Microsoft|Windows|Linux|Android|OpenHarmony|HUAWEI|OPPO|Vivo|XiaoMi|Mobile|Dalvik)\",\"action\":\"REPLACE\",\"rewrite_header\":\"User-Agent\",\"rewrite_value\":\"FFF\"},{\"enabled\":true,\"type\":\"FINAL\",\"action\":\"REPLACE\",\"rewrite_header\":\"User-Agent\",\"rewrite_value\":\"FFF\",\"description\":\"Default Fallback Rule\"}]'"
+      },
+      {
+        "name": "./etc/init.d/",
+        "size": 0,
+        "type": "5",
+        "preview": ""
+      },
+      {
+        "name": "./etc/init.d/ua3f",
+        "size": 4774,
+        "type": "0",
+        "preview": "#!/bin/sh /etc/rc.common\n# shellcheck disable=SC2034,SC3043\n\nUSE_PROCD=1\nSTART=99\n\nNAME=\"ua3f\"\nPROG=\"/usr/bin/$NAME\"\n\nstart_service() {\n    config_load \"$NAME\"\n\n    local enabled\n    config_get_bool enabled \"enabled\" \"enabled\" \"0\"\n    [ \"$enabled\" -eq \"1\" ] || return 0\n\n    local server_mode port bind ua log_level ua_regex partial_replace\n    local rewrite_mode header_rewrite body_rewrite url_redirect\n    local set_ttl set_ipid del_tcpts set_tcp_init_window\n    config_get server_mode \"main\" \"server_mode\" \"TPROXY\"\n    config_get port \"main\" \"port\" \"1080\"\n    config_get bind \"main\" \"bind\" \"127.0.0.1\"\n    config_get ua \"main\" \"ua\" \"FFF\"\n    config_get ua_regex \"main\" \"ua_regex\" \"\"\n    config_get_bool partial_replace \"main\" \"partial_replace\" 0\n    config_get log_level \"main\" \"log_level\" \"WARN\"\n    config_get rewrite_mode \"main\" \"rewrite_mode\" \"GLOBAL\"\n    config_get header_rewrite \"main\" \"header_rewrite\" \"\"\n    config_get body_rewrite \"main\" \"body_rewrite\" \"\"\n    config_get url_redirect \"main\" \"url_redirect\" \"\"\n\n    local l3_rewrite_ttl l3_rewrite_ipid l3_rewrite_tcpts l3_rewrite_tcpwin l3_rewrite_bpf_offload\n    config_get_bool l3_rewrite_ttl \"main\" \"l3_rewrite_ttl\" 0\n    config_get_bool l3_rewrite_ipid \"main\" \"l3_rewrite_ipid\" 0\n    config_get_bool l3_rewrite_tcpts \"main\" \"l3_rewrite_tcpts\" 0\n    config_get_bool l3_rewrite_tcpwin \"main\" \"l3_rewrite_tcpwin\" 0\n    config_get_bool l3_rewrite_bpf_offload \"main\" \"l3_rewrite_bpf_offload\" 0\n\n    local desync_reorder desync_reorder_bytes desync_reorder_packets desync_ports\n    config_get_bool desync_reorder \"main\" \"desync_reorder\" 0\n    if [ \"$desync_reorder\" -eq \"1\" ]; then\n        config_get desync_reorder_bytes \"main\" \"desync_reorder_bytes\" \"1500\"\n        config_get desync_reorder_packets \"main\" \"desync_reorder_packets\" \"8\"\n    fi\n    local desync_inject desync_inject_ttl\n    config_get_bool desync_inject \"main\" \"desync_inject\" 0\n    if [ \"$desync_inject\" -eq \"1\" ]; then\n        config_get desync_inject_ttl \"main\" \"desync_"
+      },
+      {
+        "name": "./etc/uci-defaults/",
+        "size": 0,
+        "type": "5",
+        "preview": ""
+      },
+      {
+        "name": "./etc/uci-defaults/luci-ua3f",
+        "size": 237,
+        "type": "0",
+        "preview": "#!/bin/sh\n\n[ -e \"/etc/config/ucitrack\" ] && {\n    uci -q delete ucitrack.@ua3f[-1]\n    uci -q add ucitrack ua3f\n    uci -q set ucitrack.@ua3f[-1].init=ua3f\n    uci -q commit ucitrack\n}\n\nrm -f /tmp/luci-indexcache* >/dev/null 2>&1\nexit 0\n"
+      },
+      {
+        "name": "./usr/",
+        "size": 0,
+        "type": "5",
+        "preview": ""
+      },
+      {
+        "name": "./usr/bin/",
+        "size": 0,
+        "type": "5"
+      },
+      {
+        "name": "./usr/bin/ua3f",
+        "size": 15497032,
+        "type": "0"
+      },
+      {
+        "name": "./usr/lib/",
+        "size": 0,
+        "type": "5",
+        "preview": ""
+      },
+      {
+        "name": "./usr/lib/lua/",
+        "size": 0,
+        "type": "5",
+        "preview": ""
+      },
+      {
+        "name": "./usr/lib/lua/luci/",
+        "size": 0,
+        "type": "5",
+        "preview": ""
+      },
+      {
+        "name": "./usr/lib/lua/luci/controller/",
+        "size": 0,
+        "type": "5",
+        "preview": ""
+      },
+      {
+        "name": "./usr/lib/lua/luci/controller/ua3f.lua",
+        "size": 10973,
+        "type": "0"
+      },
+      {
+        "name": "./usr/lib/lua/luci/i18n/",
+        "size": 0,
+        "type": "5",
+        "preview": ""
+      },
+      {
+        "name": "./usr/lib/lua/luci/i18n/ua3f.zh-cn.lmo",
+        "size": 6344,
+        "type": "0"
+      },
+      {
+        "name": "./usr/lib/lua/luci/model/",
+        "size": 0,
+        "type": "5",
+        "preview": ""
+      },
+      {
+        "name": "./usr/lib/lua/luci/model/cbi/",
+        "size": 0,
+        "type": "5",
+        "preview": ""
+      },
+      {
+        "name": "./usr/lib/lua/luci/model/cbi/ua3f/",
+        "size": 0,
+        "type": "5",
+        "preview": ""
+      },
+      {
+        "name": "./usr/lib/lua/luci/model/cbi/ua3f/desync.lua",
+        "size": 4155,
+        "type": "0",
+        "preview": "local M = {}\n\nlocal cbi = require(\"luci.cbi\")\nlocal i18n = require(\"luci.i18n\")\nlocal utils = require(\"luci.model.cbi.ua3f.utils\")\nlocal translate = i18n.translate\n\nlocal Flag = cbi.Flag\nlocal Value = cbi.Value\nlocal DummyValue = cbi.DummyValue\n\nfunction M.add_desync_fields(section)\n    -- Enable TCP Desync\n    local desync_reorder = section:taboption(\"desync\", Flag, \"desync_reorder\", translate(\"TCP Desync Reordering\"))\n    desync_reorder.description = translate(\"Enable TCP Reordering to resist DPI\")\n\n    if not utils.nfqueue_exists() then\n        local nfqueue_warning = section:taboption(\"desync\", DummyValue, \"_desync_reorder_nfqueue_warning\", \" \")\n        nfqueue_warning.rawhtml = true\n        nfqueue_warning:depends(\"desync_reorder\", 1)\n        function nfqueue_warning.cfgvalue(self, section)\n            return \"<strong style='color:red;'>\" ..\n                translate(\"Recommend install kmod-nft-queue package for compatibility\") .. \"</strong>\"\n        end\n    end\n\n    if utils.offloading_enabled() then\n        local offloading_warning = section:taboption(\"desync\", DummyValue, \"_desync_reorder_offloading_warning\", \" \")\n        offloading_warning.rawhtml = true\n        offloading_warning:depends(\"desync_reorder\", 1)\n        function offloading_warning.cfgvalue(self, section)\n            return \"<strong style='color:red;'>\" ..\n                translate(\n                    \"Flow Offloading is enabled in firewall settings, it may cause TCP Desync to not work properly\") ..\n                \"</strong>\"\n        end\n    end\n\n    -- CT Byte Setting\n    local ct_byte = section:taboption(\"desync\", Value, \"desync_reorder_bytes\", translate(\"Desync Reorder Bytes\"))\n    ct_byte.placeholder = \"1500\"\n    ct_byte.datatype = \"uinteger\"\n    ct_byte.description = translate(\"Number of bytes for fragmented random emission\")\n    ct_byte:depends(\"desync_reorder\", \"1\")\n\n    -- CT Packets Setting\n    local ct_packets = section:taboption(\"desync\", Value, \"desync_reorder_packets\", translate("
+      },
+      {
+        "name": "./usr/lib/lua/luci/model/cbi/ua3f/general.lua",
+        "size": 4266,
+        "type": "0",
+        "preview": "local M = {}\n\nlocal cbi = require(\"luci.cbi\")\nlocal i18n = require(\"luci.i18n\")\nlocal utils = require(\"luci.model.cbi.ua3f.utils\")\nlocal translate = i18n.translate\n\nlocal Flag = cbi.Flag\nlocal Value = cbi.Value\nlocal ListValue = cbi.ListValue\nlocal DummyValue = cbi.DummyValue\n\nfunction M.add_general_fields(section)\n    -- Server Mode\n    local server_mode = section:taboption(\"general\", ListValue, \"server_mode\", translate(\"Server Mode\"))\n    server_mode:value(\"HTTP\", \"HTTP\")\n    server_mode:value(\"SOCKS5\", \"SOCKS5\")\n    server_mode:value(\"TPROXY\", \"TPROXY\")\n    server_mode:value(\"REDIRECT\", \"REDIRECT\")\n    server_mode:value(\"NFQUEUE\", \"NFQUEUE\")\n    server_mode.default = \"TPROXY\"\n\n    if not utils.tproxy_exists() then\n        local tproxy_warning = section:taboption(\"general\", DummyValue, \"_tproxy_warning\", \" \")\n        tproxy_warning.rawhtml = true\n        tproxy_warning:depends(\"server_mode\", \"TPROXY\")\n        function tproxy_warning.cfgvalue(self, section)\n            return \"<strong style='color:red;'>\" ..\n                translate(\"Recommend install kmod-nft-tproxy package for TPROXY mode\") .. \"</strong>\"\n        end\n    end\n\n    if not utils.nfqueue_exists() then\n        local nfqueue_warning = section:taboption(\"general\", DummyValue, \"_nfqueue_warning\", \" \")\n        nfqueue_warning.rawhtml = true\n        nfqueue_warning:depends(\"server_mode\", \"NFQUEUE\")\n        function nfqueue_warning.cfgvalue(self, section)\n            return \"<strong style='color:red;'>\" ..\n                translate(\"Recommend install kmod-nft-queue package for compatibility\") .. \"</strong>\"\n        end\n    end\n\n    if utils.offloading_enabled() then\n        local offloading_warning = section:taboption(\"general\", DummyValue, \"_offloading_warning\", \" \")\n        offloading_warning.rawhtml = true\n        offloading_warning:depends(\"server_mode\", \"NFQUEUE\")\n        function offloading_warning.cfgvalue(self, section)\n            return \"<strong style='color:red;'>\" ..\n                translate(\n"
+      },
+      {
+        "name": "./usr/lib/lua/luci/model/cbi/ua3f/l3rewrite.lua",
+        "size": 2626,
+        "type": "0",
+        "preview": "local M = {}\n\nlocal cbi = require(\"luci.cbi\")\nlocal i18n = require(\"luci.i18n\")\nlocal utils = require(\"luci.model.cbi.ua3f.utils\")\nlocal translate = i18n.translate\n\nlocal Flag = cbi.Flag\nlocal DummyValue = cbi.DummyValue\n\nfunction M.add_l3rewrite_fields(section)\n    -- TTL Setting\n    local ttl = section:taboption(\"l3rewrite\", Flag, \"l3_rewrite_ttl\", translate(\"Set TTL\"))\n    ttl.description = translate(\"Set the TTL 64 for packets\")\n\n    -- TCP Timestamp Deletion\n    local tcpts = section:taboption(\"l3rewrite\", Flag, \"l3_rewrite_tcpts\", translate(\"Delete TCP Timestamps\"))\n    tcpts.description = translate(\"Remove TCP Timestamp option\")\n\n    -- TCP Initial Window\n    local tcp_init_window = section:taboption(\"l3rewrite\", Flag, \"l3_rewrite_tcpwin\", translate(\"Set TCP Initial Window\"))\n    tcp_init_window.description = translate(\"Set the TCP Initial Window to 65535 for SYN packets\")\n\n    -- IP ID Setting\n    local ipid = section:taboption(\"l3rewrite\", Flag, \"l3_rewrite_ipid\", translate(\"Set IP ID\"))\n    ipid.description = translate(\"Set the IP ID to 0 for packets\")\n\n    -- BPF Offloading\n    local bpf_offload = section:taboption(\"l3rewrite\", Flag, \"l3_rewrite_bpf_offload\", translate(\"L3 Rewriting eBPF Offloading\"))\n    bpf_offload.description = translate(\"Speed up L3 rewriting by enabling tc egress offloading (requires kernel support)\")\n    bpf_offload:depends(\"l3_rewrite_ttl\", 1)\n    bpf_offload:depends(\"l3_rewrite_ipid\", 1)\n    bpf_offload:depends(\"l3_rewrite_tcpts\", 1)\n    bpf_offload:depends(\"l3_rewrite_tcpwin\", 1)\n\n    if not utils.nfqueue_exists() then\n        local nfqueue_warning = section:taboption(\"l3rewrite\", DummyValue, \"_l3rewrite_nfqueue_warning\", \" \")\n        nfqueue_warning.rawhtml = true\n        nfqueue_warning:depends(\"l3_rewrite_tcpts\", 1)\n        nfqueue_warning:depends(\"l3_rewrite_tcpwin\", 1)\n        nfqueue_warning:depends(\"l3_rewrite_ipid\", 1)\n        function nfqueue_warning.cfgvalue(self, section)\n            return \"<strong style='color:red;'>"
+      },
+      {
+        "name": "./usr/lib/lua/luci/model/cbi/ua3f/log.lua",
+        "size": 5585,
+        "type": "0"
+      },
+      {
+        "name": "./usr/lib/lua/luci/model/cbi/ua3f/mitm.lua",
+        "size": 6756,
+        "type": "0"
+      },
+      {
+        "name": "./usr/lib/lua/luci/model/cbi/ua3f/rule.lua",
+        "size": 227,
+        "type": "0",
+        "preview": "local M = {}\n\nlocal cbi = require(\"luci.cbi\")\n\nlocal DummyValue = cbi.DummyValue\n\nfunction M.add_rule_fields(section)\n    local rules = section:taboption(\"rules\", DummyValue, \"\")\n    rules.template = \"ua3f/rules\"\nend\n\nreturn M\n"
+      },
+      {
+        "name": "./usr/lib/lua/luci/model/cbi/ua3f/statistics.lua",
+        "size": 2267,
+        "type": "0",
+        "preview": "local M = {}\n\nlocal cbi = require(\"luci.cbi\")\n\nlocal DummyValue = cbi.DummyValue\n\nfunction M.add_statistics_fields(section)\n    local stats = section:taboption(\"statistics\", DummyValue, \"\")\n    stats.template = \"ua3f/statistics\"\nend\n\n-- Read rewrite statistics from file\nfunction M.read_rewrite_stats()\n    local stats = {}\n    local file = io.open(\"/var/log/ua3f/rewrite_stats\", \"r\")\n    if file then\n        for line in file:lines() do\n            local host, count, origin_ua, mocked_ua = line:match(\"^(%S+)%s+(%d+)%s+(.-)SEQSEQ(.-)%s*$\")\n            if host and count then\n                table.insert(stats, {\n                    host = host,\n                    count = count,\n                    origin_ua = origin_ua,\n                    mocked_ua = mocked_ua\n                })\n            end\n        end\n        file:close()\n    end\n    return stats\nend\n\n-- Read pass-through statistics from file\nfunction M.read_pass_stats()\n    local stats = {}\n    local file = io.open(\"/var/log/ua3f/pass_stats\", \"r\")\n    if file then\n        for line in file:lines() do\n            local srcAddr, destAddr, count, ua = line:match(\"^(%S+)%s(%S+)%s(%d+)%s(.+)$\")\n            if ua and count then\n                table.insert(stats, {\n                    ua = ua,\n                    count = count,\n                    srcAddr = srcAddr,\n                    destAddr = destAddr\n                })\n            end\n        end\n        file:close()\n    end\n    return stats\nend\n\n-- Read connection statistics from file\nfunction M.read_conn_stats()\n    local stats = {}\n    local file = io.open(\"/var/log/ua3f/conn_stats\", \"r\")\n    if file then\n        for line in file:lines() do\n            local protocol, srcAddr, destAddr, duration = line:match(\"^(%S+)%s(%S+)%s(%S+)%s(.+)$\")\n            if protocol and srcAddr and destAddr and duration then\n                table.insert(stats, {\n                    protocol = protocol,\n                    srcAddr = srcAddr,\n                    destAddr = destAddr,\n "
+      },
+      {
+        "name": "./usr/lib/lua/luci/model/cbi/ua3f/status.lua",
+        "size": 448,
+        "type": "0",
+        "preview": "local M = {}\n\nlocal cbi = require(\"luci.cbi\")\nlocal i18n = require(\"luci.i18n\")\nlocal translate = i18n.translate\n\nlocal Flag = cbi.Flag\nlocal DummyValue = cbi.DummyValue\n\nfunction M.add_status_fields(section)\n    -- Enabled Flag\n    section:option(Flag, \"enabled\", translate(\"Enabled\"))\n\n    -- Running Status Display\n    local running = section:option(DummyValue, \"running\", translate(\"Status\"))\n    running.template = \"ua3f/status\"\nend\n\nreturn M\n"
+      },
+      {
+        "name": "./usr/lib/lua/luci/model/cbi/ua3f/utils.lua",
+        "size": 1302,
+        "type": "0",
+        "preview": "local M = {}\n\nlocal sys = require(\"luci.sys\")\n\nlocal function cmd_exists(cmd)\n    return sys.call(\"command -v \" .. cmd .. \" >/dev/null 2>&1\") == 0\nend\n\nlocal function opkg_installed(pkg)\n    if not cmd_exists(\"opkg\") then return false end\n    local output = sys.exec(\"opkg list-installed \" .. pkg .. \" 2>&1\")\n    if output:find(pkg, 1, true) then\n        return true\n    end\n    if output:find(\"Could not lock /var/lock/opkg.lock\", 1, true) then\n        return true\n    end\n    return false\nend\n\nlocal function apk_installed(pkg)\n    if not cmd_exists(\"apk\") then return false end\n    local output = sys.exec(\"apk info | grep \" .. pkg .. \" 2>&1\")\n    return output:find(pkg, 1, true) ~= nil\nend\n\nfunction M.nfqueue_exists()\n    return opkg_installed(\"kmod-nft-queue\") or apk_installed(\"kmod-nft-queue\")\nend\n\nfunction M.tproxy_exists()\n    return opkg_installed(\"kmod-nft-tproxy\") or apk_installed(\"kmod-nft-tproxy\")\nend\n\nfunction M.sched_bpf_exists()\n    return opkg_installed(\"kmod-sched-bpf\") or apk_installed(\"kmod-sched-bpf\")\nend\n\nfunction M.offloading_enabled()\n    -- uci get firewall.@defaults[0].flow_offloading\n    local uci = require(\"luci.model.uci\").cursor()\n    local flow_offloading = uci:get(\"firewall\", \"@defaults[0]\", \"flow_offloading\")\n    return flow_offloading == \"1\"\nend\n\nreturn M\n"
+      },
+      {
+        "name": "./usr/lib/lua/luci/model/cbi/ua3f.lua",
+        "size": 2173,
+        "type": "0",
+        "preview": "local cbi = require(\"luci.cbi\")\nlocal i18n = require(\"luci.i18n\")\nlocal translate = i18n.translate\nlocal NamedSection = cbi.NamedSection\n\nlocal function load_version_desc()\n    local fs = require(\"nixio.fs\")\n    local content = fs.readfile(\"/usr/lib/lua/luci/view/ua3f/version.htm\")\n    if content then\n        return content\n    end\n    -- Fallback if file not found\n    return [[\n        <a href=\"https://github.com/SunBK201/UA3F\" target=\"_blank\">GitHub</a>\n        <br>\n        Across the Campus we can reach every corner in the world.\n    ]]\nend\n\nlocal ua3f = cbi.Map(\"ua3f\", \"UA3F\", load_version_desc())\n\nlocal status = require(\"luci.model.cbi.ua3f.status\")\nlocal general = require(\"luci.model.cbi.ua3f.general\")\nlocal rule = require(\"luci.model.cbi.ua3f.rule\")\nlocal mitm = require(\"luci.model.cbi.ua3f.mitm\")\nlocal desync = require(\"luci.model.cbi.ua3f.desync\")\nlocal l3rewrite = require(\"luci.model.cbi.ua3f.l3rewrite\")\nlocal statistics = require(\"luci.model.cbi.ua3f.statistics\")\nlocal log = require(\"luci.model.cbi.ua3f.log\")\n\nfunction create_sections(map)\n    local sections = {}\n\n    -- Status Section\n    sections.status = map:section(NamedSection, \"enabled\", \"ua3f\", translate(\"Status\"))\n\n    -- General Section with tabs\n    sections.general = map:section(NamedSection, \"main\", \"ua3f\", translate(\"General\"))\n    sections.general:tab(\"general\", translate(\"Settings\"))\n    sections.general:tab(\"rules\", translate(\"Rewrite Rules\"))\n    sections.general:tab(\"mitm\", translate(\"MitM Settings\"))\n    sections.general:tab(\"desync\", translate(\"Desync Settings\"))\n    sections.general:tab(\"l3rewrite\", translate(\"L3 Rewriting\"))\n    sections.general:tab(\"statistics\", translate(\"Statistics\"))\n    sections.general:tab(\"log\", translate(\"Log\"))\n\n    return sections\nend\n\nlocal sections = create_sections(ua3f)\n\nstatus.add_status_fields(sections.status)\ngeneral.add_general_fields(sections.general)\nrule.add_rule_fields(sections.general)\nmitm.add_mitm_fields(sections.general)\ndesync.add_desync_fi"
+      },
+      {
+        "name": "./usr/lib/lua/luci/view/",
+        "size": 0,
+        "type": "5",
+        "preview": ""
+      },
+      {
+        "name": "./usr/lib/lua/luci/view/ua3f/",
+        "size": 0,
+        "type": "5",
+        "preview": ""
+      },
+      {
+        "name": "./usr/lib/lua/luci/view/ua3f/rules.htm",
+        "size": 23557,
+        "type": "0"
+      },
+      {
+        "name": "./usr/lib/lua/luci/view/ua3f/statistics.htm",
+        "size": 14491,
+        "type": "0"
+      },
+      {
+        "name": "./usr/lib/lua/luci/view/ua3f/status.htm",
+        "size": 2538,
+        "type": "0",
+        "preview": "<div class=\"cbi-value\">\n    <label class=\"cbi-value-title\">\n        <%:Status%>\n    </label>\n    <div id=\"ua3f-status\" class=\"cbi-value-field\">\n        <input disabled type=\"button\" style=\"opacity: 1;\" class=\"btn cbi-button cbi-button-neutral\"\n            value=\"<%:Loading%>\" />\n    </div>\n</div>\n\n<script type=\"text/javascript\">\n    (function () {\n        var statusContainer = document.getElementById('ua3f-status');\n        var updateInterval = 5000; // 5 seconds\n        var statusUrl = '<%=luci.dispatcher.build_url(\"admin/services/ua3f/status\")%>';\n\n        function updateStatus() {\n            var xhr = new XMLHttpRequest();\n            xhr.open('GET', statusUrl, true);\n            xhr.timeout = 5000;\n\n            xhr.onreadystatechange = function () {\n                if (xhr.readyState === 4) {\n                    if (xhr.status === 200) {\n                        try {\n                            var data = JSON.parse(xhr.responseText);\n                            if (data.running) {\n                                statusContainer.innerHTML = '<input disabled type=\"button\" style=\"opacity: 1;\" class=\"btn cbi-button cbi-button-add\" value=\"<%:Running%>\" />';\n                            } else {\n                                statusContainer.innerHTML = '<input disabled type=\"button\" style=\"opacity: 1;\" class=\"btn cbi-button cbi-button-reset\" value=\"<%:Stop%>\" />';\n                            }\n                        } catch (e) {\n                            statusContainer.innerHTML = '<input disabled type=\"button\" style=\"opacity: 1;\" class=\"btn cbi-button cbi-button-neutral\" value=\"<%:Error%>\" />';\n                        }\n                    } else {\n                        statusContainer.innerHTML = '<input disabled type=\"button\" style=\"opacity: 1;\" class=\"btn cbi-button cbi-button-neutral\" value=\"<%:Error%>\" />';\n                    }\n                }\n            };\n\n            xhr.onerror = function () {\n                statusContainer.innerHTML = '<input"
+      },
+      {
+        "name": "./usr/lib/lua/luci/view/ua3f/version.htm",
+        "size": 2346,
+        "type": "0",
+        "preview": "<span style=\"display: inline-flex;\">\n    <a href=\"https://github.com/SunBK201/UA3F\" target=\"_blank\">\n        Version: <span id=\"ua3f-current-version\">3.3.0</span>\n    </a>\n    <span id=\"ua3f-update-status\" style=\"margin-left: 10px;\"></span>\n</span>\n<br>\nAcross the Campus we can reach every corner in the world.\n\n<script type=\"text/javascript\">\n    (function () {\n        var CURRENT_VERSION = document.getElementById('ua3f-current-version').textContent;\n\n        function compareVersions(v1, v2) {\n            var parts1 = v1.replace(/^v/, '').split('.').map(Number);\n            var parts2 = v2.replace(/^v/, '').split('.').map(Number);\n            for (var i = 0; i < 3; i++) {\n                var p1 = parts1[i] || 0;\n                var p2 = parts2[i] || 0;\n                if (p1 < p2) return -1;\n                if (p1 > p2) return 1;\n            }\n            return 0;\n        }\n\n        function checkUpdate() {\n            var statusEl = document.getElementById('ua3f-update-status');\n            if (!statusEl) return;\n\n            fetch('https://api.github.com/repos/SunBK201/UA3F/releases/latest')\n                .then(function (response) {\n                    if (!response.ok) throw new Error('Network error');\n                    return response.json();\n                })\n                .then(function (data) {\n                    if (data && data.tag_name) {\n                        var latestVersion = data.tag_name.replace(/^v/, '');\n                        var hasUpdate = compareVersions(CURRENT_VERSION, latestVersion) < 0;\n                        var releaseUrl = data.html_url || 'https://github.com/SunBK201/UA3F/releases/latest';\n\n                        if (hasUpdate) {\n                            statusEl.innerHTML = '<a href=\"' + releaseUrl + '\" target=\"_blank\" style=\"color: #ff6600; font-weight: bold;\">New version available: ' + latestVersion + '</a>';\n                        }\n                    } else {\n                        statusEl.innerHTML = '';\n     "
+      },
+      {
+        "name": "./www/",
+        "size": 0,
+        "type": "5",
+        "preview": ""
+      },
+      {
+        "name": "./www/luci-static/",
+        "size": 0,
+        "type": "5",
+        "preview": ""
+      },
+      {
+        "name": "./www/luci-static/resources/",
+        "size": 0,
+        "type": "5",
+        "preview": ""
+      },
+      {
+        "name": "./www/luci-static/resources/ua3f/",
+        "size": 0,
+        "type": "5",
+        "preview": ""
+      },
+      {
+        "name": "./www/luci-static/resources/ua3f/rule.css",
+        "size": 2508,
+        "type": "0",
+        "preview": "/**\n * UA3F Rule Manager Styles\n */\n\n.rule-actions button {\n    margin: 0 2px;\n}\n\n.empty-message {\n    text-align: center;\n    padding: 20px;\n    font-style: italic;\n}\n\n/* Modal Styles */\n.cbi-modal {\n    position: fixed;\n    top: 0;\n    left: 0;\n    width: 100%;\n    height: 100%;\n    background: rgba(0, 0, 0, 0.5);\n    display: flex;\n    align-items: center;\n    justify-content: center;\n    z-index: 1000;\n}\n\n.cbi-modal-dialog {\n    background: var(--background-color-high, #fff);\n    color: var(--text-color-primary, #000);\n    border-radius: 5px;\n    box-shadow: 0 4px 8px rgba(0, 0, 0, 0.2);\n    max-width: 600px;\n    width: 90%;\n    max-height: 90%;\n    overflow-y: auto;\n}\n\n.cbi-modal-dialog-header {\n    padding: 15px 20px;\n    border-bottom: 1px solid var(--border-color-medium, #ddd);\n}\n\n.cbi-modal-dialog-header h3 {\n    margin: 0;\n}\n\n.cbi-modal-dialog-body {\n    padding: 20px;\n}\n\n/* Rule Section */\n.rule-section {\n    margin-bottom: 20px;\n}\n\n.rule-section-title {\n    font-weight: bold;\n    margin-bottom: 10px;\n}\n\n.rule-section-description {\n    color: #999;\n    font-size: 90%;\n    margin-bottom: 10px;\n}\n\n/* Table cell overflow handling */\n.td-ellipsis {\n    max-width: 150px;\n    overflow: hidden;\n    text-overflow: ellipsis;\n    white-space: nowrap;\n}\n\n/* Drag Handle Styles */\n.drag-handle {\n    cursor: grab;\n    user-select: none;\n    display: inline-flex;\n    justify-content: center;\n    align-items: center;\n    padding: 4px;\n    border-radius: 3px;\n    transition: background-color 0.2s;\n    color: #888;\n}\n\n.drag-handle:hover {\n    background-color: rgba(0, 0, 0, 0.1);\n    color: #333;\n}\n\n.drag-handle:active {\n    cursor: grabbing;\n}\n\n.drag-handle svg {\n    display: block;\n}\n\n.drag-handle-cell {\n    vertical-align: middle;\n}\n\n/* Drag States */\n.cbi-section-table-row.dragging {\n    opacity: 0.5;\n    background-color: #e3f2fd !important;\n}\n\n.cbi-section-table-row.drag-over-top {\n    border-top: 2px solid #2196f3 !important;\n}\n\n.cbi-section-table-row.drag-over-bott"
+      },
+      {
+        "name": "./www/luci-static/resources/ua3f/rule.js",
+        "size": 28071,
+        "type": "0"
+      }
+    ]
+  },
+  {
+    "name": "ua3f_3.6.0-r1_arm_cortex-a7_neon-vfpv4.ipk",
+    "control": "Package: ua3f\nVersion: 3.6.0-r1\nDepends: libc, luci-compat, ipset, iptables, iptables-mod-tproxy, iptables-mod-extra, iptables-mod-ipopt, iptables-mod-nfqueue, iptables-mod-conntrack-extra, kmod-nf-conntrack-netlink\nSource: /feed/openwrt\nSourceName: UA3F\nLicense: GPL-3.0-only\nLicenseFiles: LICENSE\nSection: net\nSourceDateEpoch: 1780145057\nURL: https://github.com/SunBK201/UA3F\nMaintainer: SunBK201 <sunbk201gm@gmail.com>\nArchitecture: arm_cortex-a7_neon-vfpv4\nInstalled-Size: 15667200\nDescription:  Advanced HTTP Rewriting Proxy\n",
+    "conffiles": "/etc/config/ua3f\n",
+    "postinst": "#!/bin/sh\n[ \"${IPKG_NO_SCRIPT}\" = \"1\" ] && exit 0\n[ -s ${IPKG_INSTROOT}/lib/functions.sh ] || exit 0\n. ${IPKG_INSTROOT}/lib/functions.sh\ndefault_postinst $0 $@\n",
+    "prerm": "#!/bin/sh\n[ -s ${IPKG_INSTROOT}/lib/functions.sh ] || exit 0\n. ${IPKG_INSTROOT}/lib/functions.sh\ndefault_prerm $0 $@\n",
+    "dataList": [
+      {
+        "name": "./",
+        "size": 0,
+        "type": "5",
+        "preview": ""
+      },
+      {
+        "name": "./etc/",
+        "size": 0,
+        "type": "5",
+        "preview": ""
+      },
+      {
+        "name": "./etc/config/",
+        "size": 0,
+        "type": "5",
+        "preview": ""
+      },
+      {
+        "name": "./etc/config/ua3f",
+        "size": 1507,
+        "type": "0",
+        "preview": "config 'ua3f' 'enabled'\n\toption enabled '0'\n\nconfig 'ua3f' 'main'\n\toption server_mode 'TPROXY'\n\toption port '1080'\n\toption bind '0.0.0.0'\n\toption rewrite_mode 'GLOBAL'\n\toption ua 'FFF'\n\toption ua_regex ''\n\toption partial_replace '0'\n\toption log_level 'WARN'\n\toption log_lines '1000'\n\toption header_rewrite '[{\"enabled\":true,\"type\":\"DOMAIN-SUFFIX\",\"match_value\":\"ua-check.stagoh.com\",\"action\":\"REPLACE\",\"rewrite_header\":\"User-Agent\",\"rewrite_value\":\"UA3F\"},{\"enabled\":false,\"type\":\"DEST-PORT\",\"match_value\":\"443\",\"action\":\"DIRECT\"},{\"enabled\":true,\"type\":\"HEADER-KEYWORD\",\"match_header\":\"User-Agent\",\"match_value\":\"MicroMessenger Client\",\"action\":\"DIRECT\"},{\"enabled\":true,\"type\":\"HEADER-KEYWORD\",\"match_header\":\"User-Agent\",\"match_value\":\"Bilibili Freedoooooom/MarkII\",\"action\":\"DIRECT\"},{\"enabled\":true,\"type\":\"HEADER-KEYWORD\",\"match_header\":\"User-Agent\",\"match_value\":\"Valve/Steam HTTP Client 1.0\",\"action\":\"DIRECT\"},{\"enabled\":true,\"type\":\"HEADER-KEYWORD\",\"match_header\":\"User-Agent\",\"match_value\":\"Mac\",\"action\":\"REPLACE\",\"rewrite_header\":\"User-Agent\",\"rewrite_value\":\"FFF\"},{\"enabled\":true,\"type\":\"HEADER-REGEX\",\"match_header\":\"User-Agent\",\"match_value\":\"(Apple|iPhone|iPad|Macintosh|Mac OS X|Mac|Darwin|Microsoft|Windows|Linux|Android|OpenHarmony|HUAWEI|OPPO|Vivo|XiaoMi|Mobile|Dalvik)\",\"action\":\"REPLACE\",\"rewrite_header\":\"User-Agent\",\"rewrite_value\":\"FFF\"},{\"enabled\":true,\"type\":\"FINAL\",\"action\":\"REPLACE\",\"rewrite_header\":\"User-Agent\",\"rewrite_value\":\"FFF\",\"description\":\"Default Fallback Rule\"}]'"
+      },
+      {
+        "name": "./etc/init.d/",
+        "size": 0,
+        "type": "5",
+        "preview": ""
+      },
+      {
+        "name": "./etc/init.d/ua3f",
+        "size": 4893,
+        "type": "0",
+        "preview": "#!/bin/sh /etc/rc.common\n# shellcheck disable=SC2034,SC3043\n\nUSE_PROCD=1\nSTART=99\n\nNAME=\"ua3f\"\nPROG=\"/usr/bin/$NAME\"\n\nstart_service() {\n    config_load \"$NAME\"\n\n    local enabled\n    config_get_bool enabled \"enabled\" \"enabled\" \"0\"\n    [ \"$enabled\" -eq \"1\" ] || return 0\n\n    local server_mode port bind ua log_level ua_regex partial_replace\n    local rewrite_mode header_rewrite body_rewrite url_redirect\n    config_get server_mode \"main\" \"server_mode\" \"TPROXY\"\n    config_get port \"main\" \"port\" \"1080\"\n    config_get bind \"main\" \"bind\" \"127.0.0.1\"\n    config_get ua \"main\" \"ua\" \"FFF\"\n    config_get ua_regex \"main\" \"ua_regex\" \"\"\n    config_get_bool partial_replace \"main\" \"partial_replace\" 0\n    config_get log_level \"main\" \"log_level\" \"WARN\"\n    config_get rewrite_mode \"main\" \"rewrite_mode\" \"GLOBAL\"\n    config_get header_rewrite \"main\" \"header_rewrite\" \"\"\n    config_get body_rewrite \"main\" \"body_rewrite\" \"\"\n    config_get url_redirect \"main\" \"url_redirect\" \"\"\n\n    local l3_rewrite_ttl l3_rewrite_ipid l3_rewrite_tcpts l3_rewrite_tcpwin l3_rewrite_block_quic l3_rewrite_bpf_offload\n    config_get_bool l3_rewrite_ttl \"main\" \"l3_rewrite_ttl\" 0\n    config_get_bool l3_rewrite_ipid \"main\" \"l3_rewrite_ipid\" 0\n    config_get_bool l3_rewrite_tcpts \"main\" \"l3_rewrite_tcpts\" 0\n    config_get_bool l3_rewrite_tcpwin \"main\" \"l3_rewrite_tcpwin\" 0\n    config_get_bool l3_rewrite_block_quic \"main\" \"l3_rewrite_block_quic\" 0\n    config_get_bool l3_rewrite_bpf_offload \"main\" \"l3_rewrite_bpf_offload\" 0\n\n    local desync_reorder desync_reorder_bytes desync_reorder_packets desync_ports\n    config_get_bool desync_reorder \"main\" \"desync_reorder\" 0\n    if [ \"$desync_reorder\" -eq \"1\" ]; then\n        config_get desync_reorder_bytes \"main\" \"desync_reorder_bytes\" \"1500\"\n        config_get desync_reorder_packets \"main\" \"desync_reorder_packets\" \"8\"\n    fi\n    local desync_inject desync_inject_ttl\n    config_get_bool desync_inject \"main\" \"desync_inject\" 0\n    if [ \"$desync_inject\" -eq \"1\" ]; then\n        conf"
+      },
+      {
+        "name": "./etc/uci-defaults/",
+        "size": 0,
+        "type": "5",
+        "preview": ""
+      },
+      {
+        "name": "./etc/uci-defaults/luci-ua3f",
+        "size": 237,
+        "type": "0",
+        "preview": "#!/bin/sh\n\n[ -e \"/etc/config/ucitrack\" ] && {\n    uci -q delete ucitrack.@ua3f[-1]\n    uci -q add ucitrack ua3f\n    uci -q set ucitrack.@ua3f[-1].init=ua3f\n    uci -q commit ucitrack\n}\n\nrm -f /tmp/luci-indexcache* >/dev/null 2>&1\nexit 0\n"
+      },
+      {
+        "name": "./usr/",
+        "size": 0,
+        "type": "5",
+        "preview": ""
+      },
+      {
+        "name": "./usr/bin/",
+        "size": 0,
+        "type": "5"
+      },
+      {
+        "name": "./usr/bin/ua3f",
+        "size": 15507924,
+        "type": "0"
+      },
+      {
+        "name": "./usr/lib/",
+        "size": 0,
+        "type": "5",
+        "preview": ""
+      },
+      {
+        "name": "./usr/lib/lua/",
+        "size": 0,
+        "type": "5",
+        "preview": ""
+      },
+      {
+        "name": "./usr/lib/lua/luci/",
+        "size": 0,
+        "type": "5",
+        "preview": ""
+      },
+      {
+        "name": "./usr/lib/lua/luci/controller/",
+        "size": 0,
+        "type": "5",
+        "preview": ""
+      },
+      {
+        "name": "./usr/lib/lua/luci/controller/ua3f.lua",
+        "size": 10973,
+        "type": "0"
+      },
+      {
+        "name": "./usr/lib/lua/luci/i18n/",
+        "size": 0,
+        "type": "5",
+        "preview": ""
+      },
+      {
+        "name": "./usr/lib/lua/luci/i18n/ua3f.zh-cn.lmo",
+        "size": 6464,
+        "type": "0"
+      },
+      {
+        "name": "./usr/lib/lua/luci/model/",
+        "size": 0,
+        "type": "5",
+        "preview": ""
+      },
+      {
+        "name": "./usr/lib/lua/luci/model/cbi/",
+        "size": 0,
+        "type": "5",
+        "preview": ""
+      },
+      {
+        "name": "./usr/lib/lua/luci/model/cbi/ua3f/",
+        "size": 0,
+        "type": "5",
+        "preview": ""
+      },
+      {
+        "name": "./usr/lib/lua/luci/model/cbi/ua3f/desync.lua",
+        "size": 4155,
+        "type": "0",
+        "preview": "local M = {}\n\nlocal cbi = require(\"luci.cbi\")\nlocal i18n = require(\"luci.i18n\")\nlocal utils = require(\"luci.model.cbi.ua3f.utils\")\nlocal translate = i18n.translate\n\nlocal Flag = cbi.Flag\nlocal Value = cbi.Value\nlocal DummyValue = cbi.DummyValue\n\nfunction M.add_desync_fields(section)\n    -- Enable TCP Desync\n    local desync_reorder = section:taboption(\"desync\", Flag, \"desync_reorder\", translate(\"TCP Desync Reordering\"))\n    desync_reorder.description = translate(\"Enable TCP Reordering to resist DPI\")\n\n    if not utils.nfqueue_exists() then\n        local nfqueue_warning = section:taboption(\"desync\", DummyValue, \"_desync_reorder_nfqueue_warning\", \" \")\n        nfqueue_warning.rawhtml = true\n        nfqueue_warning:depends(\"desync_reorder\", 1)\n        function nfqueue_warning.cfgvalue(self, section)\n            return \"<strong style='color:red;'>\" ..\n                translate(\"Recommend install kmod-nft-queue package for compatibility\") .. \"</strong>\"\n        end\n    end\n\n    if utils.offloading_enabled() then\n        local offloading_warning = section:taboption(\"desync\", DummyValue, \"_desync_reorder_offloading_warning\", \" \")\n        offloading_warning.rawhtml = true\n        offloading_warning:depends(\"desync_reorder\", 1)\n        function offloading_warning.cfgvalue(self, section)\n            return \"<strong style='color:red;'>\" ..\n                translate(\n                    \"Flow Offloading is enabled in firewall settings, it may cause TCP Desync to not work properly\") ..\n                \"</strong>\"\n        end\n    end\n\n    -- CT Byte Setting\n    local ct_byte = section:taboption(\"desync\", Value, \"desync_reorder_bytes\", translate(\"Desync Reorder Bytes\"))\n    ct_byte.placeholder = \"1500\"\n    ct_byte.datatype = \"uinteger\"\n    ct_byte.description = translate(\"Number of bytes for fragmented random emission\")\n    ct_byte:depends(\"desync_reorder\", \"1\")\n\n    -- CT Packets Setting\n    local ct_packets = section:taboption(\"desync\", Value, \"desync_reorder_packets\", translate("
+      },
+      {
+        "name": "./usr/lib/lua/luci/model/cbi/ua3f/general.lua",
+        "size": 4266,
+        "type": "0",
+        "preview": "local M = {}\n\nlocal cbi = require(\"luci.cbi\")\nlocal i18n = require(\"luci.i18n\")\nlocal utils = require(\"luci.model.cbi.ua3f.utils\")\nlocal translate = i18n.translate\n\nlocal Flag = cbi.Flag\nlocal Value = cbi.Value\nlocal ListValue = cbi.ListValue\nlocal DummyValue = cbi.DummyValue\n\nfunction M.add_general_fields(section)\n    -- Server Mode\n    local server_mode = section:taboption(\"general\", ListValue, \"server_mode\", translate(\"Server Mode\"))\n    server_mode:value(\"HTTP\", \"HTTP\")\n    server_mode:value(\"SOCKS5\", \"SOCKS5\")\n    server_mode:value(\"TPROXY\", \"TPROXY\")\n    server_mode:value(\"REDIRECT\", \"REDIRECT\")\n    server_mode:value(\"NFQUEUE\", \"NFQUEUE\")\n    server_mode.default = \"TPROXY\"\n\n    if not utils.tproxy_exists() then\n        local tproxy_warning = section:taboption(\"general\", DummyValue, \"_tproxy_warning\", \" \")\n        tproxy_warning.rawhtml = true\n        tproxy_warning:depends(\"server_mode\", \"TPROXY\")\n        function tproxy_warning.cfgvalue(self, section)\n            return \"<strong style='color:red;'>\" ..\n                translate(\"Recommend install kmod-nft-tproxy package for TPROXY mode\") .. \"</strong>\"\n        end\n    end\n\n    if not utils.nfqueue_exists() then\n        local nfqueue_warning = section:taboption(\"general\", DummyValue, \"_nfqueue_warning\", \" \")\n        nfqueue_warning.rawhtml = true\n        nfqueue_warning:depends(\"server_mode\", \"NFQUEUE\")\n        function nfqueue_warning.cfgvalue(self, section)\n            return \"<strong style='color:red;'>\" ..\n                translate(\"Recommend install kmod-nft-queue package for compatibility\") .. \"</strong>\"\n        end\n    end\n\n    if utils.offloading_enabled() then\n        local offloading_warning = section:taboption(\"general\", DummyValue, \"_offloading_warning\", \" \")\n        offloading_warning.rawhtml = true\n        offloading_warning:depends(\"server_mode\", \"NFQUEUE\")\n        function offloading_warning.cfgvalue(self, section)\n            return \"<strong style='color:red;'>\" ..\n                translate(\n"
+      },
+      {
+        "name": "./usr/lib/lua/luci/model/cbi/ua3f/l3rewrite.lua",
+        "size": 2871,
+        "type": "0",
+        "preview": "local M = {}\n\nlocal cbi = require(\"luci.cbi\")\nlocal i18n = require(\"luci.i18n\")\nlocal utils = require(\"luci.model.cbi.ua3f.utils\")\nlocal translate = i18n.translate\n\nlocal Flag = cbi.Flag\nlocal DummyValue = cbi.DummyValue\n\nfunction M.add_l3rewrite_fields(section)\n    -- TTL Setting\n    local ttl = section:taboption(\"l3rewrite\", Flag, \"l3_rewrite_ttl\", translate(\"Set TTL\"))\n    ttl.description = translate(\"Set the TTL 64 for packets\")\n\n    -- TCP Timestamp Deletion\n    local tcpts = section:taboption(\"l3rewrite\", Flag, \"l3_rewrite_tcpts\", translate(\"Delete TCP Timestamps\"))\n    tcpts.description = translate(\"Remove TCP Timestamp option\")\n\n    -- TCP Initial Window\n    local tcp_init_window = section:taboption(\"l3rewrite\", Flag, \"l3_rewrite_tcpwin\", translate(\"Set TCP Initial Window\"))\n    tcp_init_window.description = translate(\"Set the TCP Initial Window to 65535 for SYN packets\")\n\n    -- Block QUIC\n    local block_quic = section:taboption(\"l3rewrite\", Flag, \"l3_rewrite_block_quic\", translate(\"Block QUIC Protocol\"))\n    block_quic.description = translate(\"Drop UDP packets with destination port 443 to block QUIC traffic\")\n\n    -- IP ID Setting\n    local ipid = section:taboption(\"l3rewrite\", Flag, \"l3_rewrite_ipid\", translate(\"Set IP ID\"))\n    ipid.description = translate(\"Set the IP ID to 0 for packets\")\n\n    -- BPF Offloading\n    local bpf_offload = section:taboption(\"l3rewrite\", Flag, \"l3_rewrite_bpf_offload\", translate(\"L3 Rewriting eBPF Offloading\"))\n    bpf_offload.description = translate(\"Speed up L3 rewriting by enabling tc egress offloading (requires kernel support)\")\n    bpf_offload:depends(\"l3_rewrite_ttl\", 1)\n    bpf_offload:depends(\"l3_rewrite_ipid\", 1)\n    bpf_offload:depends(\"l3_rewrite_tcpts\", 1)\n    bpf_offload:depends(\"l3_rewrite_tcpwin\", 1)\n\n    if not utils.nfqueue_exists() then\n        local nfqueue_warning = section:taboption(\"l3rewrite\", DummyValue, \"_l3rewrite_nfqueue_warning\", \" \")\n        nfqueue_warning.rawhtml = true\n        nfqueue_warning:"
+      },
+      {
+        "name": "./usr/lib/lua/luci/model/cbi/ua3f/log.lua",
+        "size": 5585,
+        "type": "0"
+      },
+      {
+        "name": "./usr/lib/lua/luci/model/cbi/ua3f/mitm.lua",
+        "size": 6756,
+        "type": "0"
+      },
+      {
+        "name": "./usr/lib/lua/luci/model/cbi/ua3f/rule.lua",
+        "size": 227,
+        "type": "0",
+        "preview": "local M = {}\n\nlocal cbi = require(\"luci.cbi\")\n\nlocal DummyValue = cbi.DummyValue\n\nfunction M.add_rule_fields(section)\n    local rules = section:taboption(\"rules\", DummyValue, \"\")\n    rules.template = \"ua3f/rules\"\nend\n\nreturn M\n"
+      },
+      {
+        "name": "./usr/lib/lua/luci/model/cbi/ua3f/statistics.lua",
+        "size": 2267,
+        "type": "0",
+        "preview": "local M = {}\n\nlocal cbi = require(\"luci.cbi\")\n\nlocal DummyValue = cbi.DummyValue\n\nfunction M.add_statistics_fields(section)\n    local stats = section:taboption(\"statistics\", DummyValue, \"\")\n    stats.template = \"ua3f/statistics\"\nend\n\n-- Read rewrite statistics from file\nfunction M.read_rewrite_stats()\n    local stats = {}\n    local file = io.open(\"/var/log/ua3f/rewrite_stats\", \"r\")\n    if file then\n        for line in file:lines() do\n            local host, count, origin_ua, mocked_ua = line:match(\"^(%S+)%s+(%d+)%s+(.-)SEQSEQ(.-)%s*$\")\n            if host and count then\n                table.insert(stats, {\n                    host = host,\n                    count = count,\n                    origin_ua = origin_ua,\n                    mocked_ua = mocked_ua\n                })\n            end\n        end\n        file:close()\n    end\n    return stats\nend\n\n-- Read pass-through statistics from file\nfunction M.read_pass_stats()\n    local stats = {}\n    local file = io.open(\"/var/log/ua3f/pass_stats\", \"r\")\n    if file then\n        for line in file:lines() do\n            local srcAddr, destAddr, count, ua = line:match(\"^(%S+)%s(%S+)%s(%d+)%s(.+)$\")\n            if ua and count then\n                table.insert(stats, {\n                    ua = ua,\n                    count = count,\n                    srcAddr = srcAddr,\n                    destAddr = destAddr\n                })\n            end\n        end\n        file:close()\n    end\n    return stats\nend\n\n-- Read connection statistics from file\nfunction M.read_conn_stats()\n    local stats = {}\n    local file = io.open(\"/var/log/ua3f/conn_stats\", \"r\")\n    if file then\n        for line in file:lines() do\n            local protocol, srcAddr, destAddr, duration = line:match(\"^(%S+)%s(%S+)%s(%S+)%s(.+)$\")\n            if protocol and srcAddr and destAddr and duration then\n                table.insert(stats, {\n                    protocol = protocol,\n                    srcAddr = srcAddr,\n                    destAddr = destAddr,\n "
+      },
+      {
+        "name": "./usr/lib/lua/luci/model/cbi/ua3f/status.lua",
+        "size": 448,
+        "type": "0",
+        "preview": "local M = {}\n\nlocal cbi = require(\"luci.cbi\")\nlocal i18n = require(\"luci.i18n\")\nlocal translate = i18n.translate\n\nlocal Flag = cbi.Flag\nlocal DummyValue = cbi.DummyValue\n\nfunction M.add_status_fields(section)\n    -- Enabled Flag\n    section:option(Flag, \"enabled\", translate(\"Enabled\"))\n\n    -- Running Status Display\n    local running = section:option(DummyValue, \"running\", translate(\"Status\"))\n    running.template = \"ua3f/status\"\nend\n\nreturn M\n"
+      },
+      {
+        "name": "./usr/lib/lua/luci/model/cbi/ua3f/utils.lua",
+        "size": 1302,
+        "type": "0",
+        "preview": "local M = {}\n\nlocal sys = require(\"luci.sys\")\n\nlocal function cmd_exists(cmd)\n    return sys.call(\"command -v \" .. cmd .. \" >/dev/null 2>&1\") == 0\nend\n\nlocal function opkg_installed(pkg)\n    if not cmd_exists(\"opkg\") then return false end\n    local output = sys.exec(\"opkg list-installed \" .. pkg .. \" 2>&1\")\n    if output:find(pkg, 1, true) then\n        return true\n    end\n    if output:find(\"Could not lock /var/lock/opkg.lock\", 1, true) then\n        return true\n    end\n    return false\nend\n\nlocal function apk_installed(pkg)\n    if not cmd_exists(\"apk\") then return false end\n    local output = sys.exec(\"apk info | grep \" .. pkg .. \" 2>&1\")\n    return output:find(pkg, 1, true) ~= nil\nend\n\nfunction M.nfqueue_exists()\n    return opkg_installed(\"kmod-nft-queue\") or apk_installed(\"kmod-nft-queue\")\nend\n\nfunction M.tproxy_exists()\n    return opkg_installed(\"kmod-nft-tproxy\") or apk_installed(\"kmod-nft-tproxy\")\nend\n\nfunction M.sched_bpf_exists()\n    return opkg_installed(\"kmod-sched-bpf\") or apk_installed(\"kmod-sched-bpf\")\nend\n\nfunction M.offloading_enabled()\n    -- uci get firewall.@defaults[0].flow_offloading\n    local uci = require(\"luci.model.uci\").cursor()\n    local flow_offloading = uci:get(\"firewall\", \"@defaults[0]\", \"flow_offloading\")\n    return flow_offloading == \"1\"\nend\n\nreturn M\n"
+      },
+      {
+        "name": "./usr/lib/lua/luci/model/cbi/ua3f.lua",
+        "size": 2173,
+        "type": "0",
+        "preview": "local cbi = require(\"luci.cbi\")\nlocal i18n = require(\"luci.i18n\")\nlocal translate = i18n.translate\nlocal NamedSection = cbi.NamedSection\n\nlocal function load_version_desc()\n    local fs = require(\"nixio.fs\")\n    local content = fs.readfile(\"/usr/lib/lua/luci/view/ua3f/version.htm\")\n    if content then\n        return content\n    end\n    -- Fallback if file not found\n    return [[\n        <a href=\"https://github.com/SunBK201/UA3F\" target=\"_blank\">GitHub</a>\n        <br>\n        Across the Campus we can reach every corner in the world.\n    ]]\nend\n\nlocal ua3f = cbi.Map(\"ua3f\", \"UA3F\", load_version_desc())\n\nlocal status = require(\"luci.model.cbi.ua3f.status\")\nlocal general = require(\"luci.model.cbi.ua3f.general\")\nlocal rule = require(\"luci.model.cbi.ua3f.rule\")\nlocal mitm = require(\"luci.model.cbi.ua3f.mitm\")\nlocal desync = require(\"luci.model.cbi.ua3f.desync\")\nlocal l3rewrite = require(\"luci.model.cbi.ua3f.l3rewrite\")\nlocal statistics = require(\"luci.model.cbi.ua3f.statistics\")\nlocal log = require(\"luci.model.cbi.ua3f.log\")\n\nfunction create_sections(map)\n    local sections = {}\n\n    -- Status Section\n    sections.status = map:section(NamedSection, \"enabled\", \"ua3f\", translate(\"Status\"))\n\n    -- General Section with tabs\n    sections.general = map:section(NamedSection, \"main\", \"ua3f\", translate(\"General\"))\n    sections.general:tab(\"general\", translate(\"Settings\"))\n    sections.general:tab(\"rules\", translate(\"Rewrite Rules\"))\n    sections.general:tab(\"mitm\", translate(\"MitM Settings\"))\n    sections.general:tab(\"desync\", translate(\"Desync Settings\"))\n    sections.general:tab(\"l3rewrite\", translate(\"L3 Rewriting\"))\n    sections.general:tab(\"statistics\", translate(\"Statistics\"))\n    sections.general:tab(\"log\", translate(\"Log\"))\n\n    return sections\nend\n\nlocal sections = create_sections(ua3f)\n\nstatus.add_status_fields(sections.status)\ngeneral.add_general_fields(sections.general)\nrule.add_rule_fields(sections.general)\nmitm.add_mitm_fields(sections.general)\ndesync.add_desync_fi"
+      },
+      {
+        "name": "./usr/lib/lua/luci/view/",
+        "size": 0,
+        "type": "5",
+        "preview": ""
+      },
+      {
+        "name": "./usr/lib/lua/luci/view/ua3f/",
+        "size": 0,
+        "type": "5",
+        "preview": ""
+      },
+      {
+        "name": "./usr/lib/lua/luci/view/ua3f/rules.htm",
+        "size": 23557,
+        "type": "0"
+      },
+      {
+        "name": "./usr/lib/lua/luci/view/ua3f/statistics.htm",
+        "size": 14491,
+        "type": "0"
+      },
+      {
+        "name": "./usr/lib/lua/luci/view/ua3f/status.htm",
+        "size": 2538,
+        "type": "0",
+        "preview": "<div class=\"cbi-value\">\n    <label class=\"cbi-value-title\">\n        <%:Status%>\n    </label>\n    <div id=\"ua3f-status\" class=\"cbi-value-field\">\n        <input disabled type=\"button\" style=\"opacity: 1;\" class=\"btn cbi-button cbi-button-neutral\"\n            value=\"<%:Loading%>\" />\n    </div>\n</div>\n\n<script type=\"text/javascript\">\n    (function () {\n        var statusContainer = document.getElementById('ua3f-status');\n        var updateInterval = 5000; // 5 seconds\n        var statusUrl = '<%=luci.dispatcher.build_url(\"admin/services/ua3f/status\")%>';\n\n        function updateStatus() {\n            var xhr = new XMLHttpRequest();\n            xhr.open('GET', statusUrl, true);\n            xhr.timeout = 5000;\n\n            xhr.onreadystatechange = function () {\n                if (xhr.readyState === 4) {\n                    if (xhr.status === 200) {\n                        try {\n                            var data = JSON.parse(xhr.responseText);\n                            if (data.running) {\n                                statusContainer.innerHTML = '<input disabled type=\"button\" style=\"opacity: 1;\" class=\"btn cbi-button cbi-button-add\" value=\"<%:Running%>\" />';\n                            } else {\n                                statusContainer.innerHTML = '<input disabled type=\"button\" style=\"opacity: 1;\" class=\"btn cbi-button cbi-button-reset\" value=\"<%:Stop%>\" />';\n                            }\n                        } catch (e) {\n                            statusContainer.innerHTML = '<input disabled type=\"button\" style=\"opacity: 1;\" class=\"btn cbi-button cbi-button-neutral\" value=\"<%:Error%>\" />';\n                        }\n                    } else {\n                        statusContainer.innerHTML = '<input disabled type=\"button\" style=\"opacity: 1;\" class=\"btn cbi-button cbi-button-neutral\" value=\"<%:Error%>\" />';\n                    }\n                }\n            };\n\n            xhr.onerror = function () {\n                statusContainer.innerHTML = '<input"
+      },
+      {
+        "name": "./usr/lib/lua/luci/view/ua3f/version.htm",
+        "size": 2346,
+        "type": "0",
+        "preview": "<span style=\"display: inline-flex;\">\n    <a href=\"https://github.com/SunBK201/UA3F\" target=\"_blank\">\n        Version: <span id=\"ua3f-current-version\">3.6.0</span>\n    </a>\n    <span id=\"ua3f-update-status\" style=\"margin-left: 10px;\"></span>\n</span>\n<br>\nAcross the Campus we can reach every corner in the world.\n\n<script type=\"text/javascript\">\n    (function () {\n        var CURRENT_VERSION = document.getElementById('ua3f-current-version').textContent;\n\n        function compareVersions(v1, v2) {\n            var parts1 = v1.replace(/^v/, '').split('.').map(Number);\n            var parts2 = v2.replace(/^v/, '').split('.').map(Number);\n            for (var i = 0; i < 3; i++) {\n                var p1 = parts1[i] || 0;\n                var p2 = parts2[i] || 0;\n                if (p1 < p2) return -1;\n                if (p1 > p2) return 1;\n            }\n            return 0;\n        }\n\n        function checkUpdate() {\n            var statusEl = document.getElementById('ua3f-update-status');\n            if (!statusEl) return;\n\n            fetch('https://api.github.com/repos/SunBK201/UA3F/releases/latest')\n                .then(function (response) {\n                    if (!response.ok) throw new Error('Network error');\n                    return response.json();\n                })\n                .then(function (data) {\n                    if (data && data.tag_name) {\n                        var latestVersion = data.tag_name.replace(/^v/, '');\n                        var hasUpdate = compareVersions(CURRENT_VERSION, latestVersion) < 0;\n                        var releaseUrl = data.html_url || 'https://github.com/SunBK201/UA3F/releases/latest';\n\n                        if (hasUpdate) {\n                            statusEl.innerHTML = '<a href=\"' + releaseUrl + '\" target=\"_blank\" style=\"color: #ff6600; font-weight: bold;\">New version available: ' + latestVersion + '</a>';\n                        }\n                    } else {\n                        statusEl.innerHTML = '';\n     "
+      },
+      {
+        "name": "./www/",
+        "size": 0,
+        "type": "5",
+        "preview": ""
+      },
+      {
+        "name": "./www/luci-static/",
+        "size": 0,
+        "type": "5",
+        "preview": ""
+      },
+      {
+        "name": "./www/luci-static/resources/",
+        "size": 0,
+        "type": "5",
+        "preview": ""
+      },
+      {
+        "name": "./www/luci-static/resources/ua3f/",
+        "size": 0,
+        "type": "5",
+        "preview": ""
+      },
+      {
+        "name": "./www/luci-static/resources/ua3f/rule.css",
+        "size": 2508,
+        "type": "0",
+        "preview": "/**\n * UA3F Rule Manager Styles\n */\n\n.rule-actions button {\n    margin: 0 2px;\n}\n\n.empty-message {\n    text-align: center;\n    padding: 20px;\n    font-style: italic;\n}\n\n/* Modal Styles */\n.cbi-modal {\n    position: fixed;\n    top: 0;\n    left: 0;\n    width: 100%;\n    height: 100%;\n    background: rgba(0, 0, 0, 0.5);\n    display: flex;\n    align-items: center;\n    justify-content: center;\n    z-index: 1000;\n}\n\n.cbi-modal-dialog {\n    background: var(--background-color-high, #fff);\n    color: var(--text-color-primary, #000);\n    border-radius: 5px;\n    box-shadow: 0 4px 8px rgba(0, 0, 0, 0.2);\n    max-width: 600px;\n    width: 90%;\n    max-height: 90%;\n    overflow-y: auto;\n}\n\n.cbi-modal-dialog-header {\n    padding: 15px 20px;\n    border-bottom: 1px solid var(--border-color-medium, #ddd);\n}\n\n.cbi-modal-dialog-header h3 {\n    margin: 0;\n}\n\n.cbi-modal-dialog-body {\n    padding: 20px;\n}\n\n/* Rule Section */\n.rule-section {\n    margin-bottom: 20px;\n}\n\n.rule-section-title {\n    font-weight: bold;\n    margin-bottom: 10px;\n}\n\n.rule-section-description {\n    color: #999;\n    font-size: 90%;\n    margin-bottom: 10px;\n}\n\n/* Table cell overflow handling */\n.td-ellipsis {\n    max-width: 150px;\n    overflow: hidden;\n    text-overflow: ellipsis;\n    white-space: nowrap;\n}\n\n/* Drag Handle Styles */\n.drag-handle {\n    cursor: grab;\n    user-select: none;\n    display: inline-flex;\n    justify-content: center;\n    align-items: center;\n    padding: 4px;\n    border-radius: 3px;\n    transition: background-color 0.2s;\n    color: #888;\n}\n\n.drag-handle:hover {\n    background-color: rgba(0, 0, 0, 0.1);\n    color: #333;\n}\n\n.drag-handle:active {\n    cursor: grabbing;\n}\n\n.drag-handle svg {\n    display: block;\n}\n\n.drag-handle-cell {\n    vertical-align: middle;\n}\n\n/* Drag States */\n.cbi-section-table-row.dragging {\n    opacity: 0.5;\n    background-color: #e3f2fd !important;\n}\n\n.cbi-section-table-row.drag-over-top {\n    border-top: 2px solid #2196f3 !important;\n}\n\n.cbi-section-table-row.drag-over-bott"
+      },
+      {
+        "name": "./www/luci-static/resources/ua3f/rule.js",
+        "size": 28071,
+        "type": "0"
+      }
+    ]
+  }
+]

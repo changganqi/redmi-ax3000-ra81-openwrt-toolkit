@@ -1,0 +1,5 @@
+#!/bin/sh
+
+[ -x /etc/init.d/nprotect ] && /etc/init.d/nprotect enable
+
+exit 0

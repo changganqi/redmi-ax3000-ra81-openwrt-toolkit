@@ -1,0 +1,147 @@
+{
+  "generatedAt": "2026-06-20T17:45:22.278Z",
+  "seeds": [
+    "luci-compat",
+    "ipset",
+    "iptables",
+    "iptables-mod-tproxy",
+    "iptables-mod-extra",
+    "iptables-mod-ipopt",
+    "iptables-mod-nfqueue",
+    "iptables-mod-conntrack-extra"
+  ],
+  "downloaded": [
+    {
+      "name": "cgi-io",
+      "file": "cgi-io_2022-08-10-901b0f04-21_arm_cortex-a7_neon-vfpv4.ipk",
+      "size": 9195
+    },
+    {
+      "name": "ipset",
+      "file": "ipset_7.6-1_arm_cortex-a7_neon-vfpv4.ipk",
+      "size": 1904
+    },
+    {
+      "name": "libblobmsg-json20210516",
+      "file": "libblobmsg-json20210516_2021-05-16-b14c4688-2_arm_cortex-a7_neon-vfpv4.ipk",
+      "size": 4130
+    },
+    {
+      "name": "libipset13",
+      "file": "libipset13_7.6-1_arm_cortex-a7_neon-vfpv4.ipk",
+      "size": 40949
+    },
+    {
+      "name": "libjson-c5",
+      "file": "libjson-c5_0.15-2_arm_cortex-a7_neon-vfpv4.ipk",
+      "size": 23896
+    },
+    {
+      "name": "liblua5.1.5",
+      "file": "liblua5.1.5_5.1.5-9_arm_cortex-a7_neon-vfpv4.ipk",
+      "size": 60881
+    },
+    {
+      "name": "liblucihttp-lua",
+      "file": "liblucihttp-lua_2021-06-11-3dc89af4-1_arm_cortex-a7_neon-vfpv4.ipk",
+      "size": 3892
+    },
+    {
+      "name": "liblucihttp0",
+      "file": "liblucihttp0_2021-06-11-3dc89af4-1_arm_cortex-a7_neon-vfpv4.ipk",
+      "size": 7587
+    },
+    {
+      "name": "libmnl0",
+      "file": "libmnl0_1.0.4-2_arm_cortex-a7_neon-vfpv4.ipk",
+      "size": 6597
+    },
+    {
+      "name": "libnl-tiny1",
+      "file": "libnl-tiny1_2020-08-05-c291088f-2_arm_cortex-a7_neon-vfpv4.ipk",
+      "size": 13396
+    },
+    {
+      "name": "libubox20210516",
+      "file": "libubox20210516_2021-05-16-b14c4688-2_arm_cortex-a7_neon-vfpv4.ipk",
+      "size": 19068
+    },
+    {
+      "name": "libubus-lua",
+      "file": "libubus-lua_2021-06-30-4fc532c8-2_arm_cortex-a7_neon-vfpv4.ipk",
+      "size": 6902
+    },
+    {
+      "name": "libubus20210630",
+      "file": "libubus20210630_2021-06-30-4fc532c8-2_arm_cortex-a7_neon-vfpv4.ipk",
+      "size": 9678
+    },
+    {
+      "name": "libuci20130104",
+      "file": "libuci20130104_2021-04-14-4b3db117-5_arm_cortex-a7_neon-vfpv4.ipk",
+      "size": 15734
+    },
+    {
+      "name": "lua",
+      "file": "lua_5.1.5-9_arm_cortex-a7_neon-vfpv4.ipk",
+      "size": 5418
+    },
+    {
+      "name": "luci-base",
+      "file": "luci-base_git-23.093.57360-e98243e_arm_cortex-a7_neon-vfpv4.ipk",
+      "size": 130534
+    },
+    {
+      "name": "luci-compat",
+      "file": "luci-compat_git-22.046.85744-f08a0f6_all.ipk",
+      "size": 46200
+    },
+    {
+      "name": "luci-lib-base",
+      "file": "luci-lib-base_git-20.232.39649-1f6dc29_all.ipk",
+      "size": 13345
+    },
+    {
+      "name": "luci-lib-ip",
+      "file": "luci-lib-ip_git-20.250.76529-62505bd_arm_cortex-a7_neon-vfpv4.ipk",
+      "size": 11248
+    },
+    {
+      "name": "luci-lib-jsonc",
+      "file": "luci-lib-jsonc_git-22.097.61937-bc85ba5_arm_cortex-a7_neon-vfpv4.ipk",
+      "size": 4473
+    },
+    {
+      "name": "luci-lib-nixio",
+      "file": "luci-lib-nixio_git-20.234.06894-c4a4e43_arm_cortex-a7_neon-vfpv4.ipk",
+      "size": 29638
+    },
+    {
+      "name": "rpcd",
+      "file": "rpcd_2022-02-19-8d26a1ba-1_arm_cortex-a7_neon-vfpv4.ipk",
+      "size": 23039
+    },
+    {
+      "name": "rpcd-mod-file",
+      "file": "rpcd-mod-file_2022-02-19-8d26a1ba-1_arm_cortex-a7_neon-vfpv4.ipk",
+      "size": 7034
+    },
+    {
+      "name": "rpcd-mod-luci",
+      "file": "rpcd-mod-luci_20210614_arm_cortex-a7_neon-vfpv4.ipk",
+      "size": 13731
+    }
+  ],
+  "skippedKmod": [
+    "kmod-ipt-ipset"
+  ],
+  "missing": [
+    "iptables",
+    "iptables-mod-tproxy",
+    "iptables-mod-extra",
+    "iptables-mod-ipopt",
+    "iptables-mod-nfqueue",
+    "iptables-mod-conntrack-extra"
+  ],
+  "errors": []
+}

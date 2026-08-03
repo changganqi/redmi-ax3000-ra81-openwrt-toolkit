@@ -1,0 +1,13 @@
+Package: kmod-usb-xhci-hcd
+Version: 5.15.167-1
+Depends: kernel (=5.15.167-1-c10d3b9bfc20b45e128b218caee4082b), kmod-usb-core
+Source: feeds/base/kernel/linux
+SourceName: kmod-usb-xhci-hcd
+License: GPL-2.0-only
+LicenseFiles: COPYING
+Section: kernel
+SourceDateEpoch: 1726325473
+Architecture: mipsel_24kc
+Installed-Size: 70955
+Description:  The eXtensible Host Controller Interface (xHCI) is standard for USB 3.0
+ "SuperSpeed" host controller hardware.

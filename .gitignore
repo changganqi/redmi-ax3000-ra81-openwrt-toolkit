@@ -1,0 +1,24 @@
+# Device-specific backups and generated runtime data
+03-配置备份/
+99-本机专属备份勿混刷/
+**/backups/
+**/data/
+**/tmp/
+**/outdir/
+**/__pycache__/
+**/*.pyc
+**/config.txt
+**/full_info.txt
+**/*.log
+01-固件刷机/xmir-patcher/bootloader/
+01-固件刷机/xmir-patcher/firmware/
+
+# Firmware binaries are published as GitHub Release assets.
+01-固件刷机/openwrt-hzyitc-ra81/*.ubi
+01-固件刷机/openwrt-hzyitc-ra81/*.itb
+01-固件刷机/stock-recovery/
+
+# Local editor and OS files
+.DS_Store
+Thumbs.db
+*.swp

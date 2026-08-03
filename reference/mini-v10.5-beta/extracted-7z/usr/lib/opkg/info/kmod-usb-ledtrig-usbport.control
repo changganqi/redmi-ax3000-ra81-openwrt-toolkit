@@ -1,0 +1,15 @@
+Package: kmod-usb-ledtrig-usbport
+Version: 5.15.167-1
+Depends: kernel (=5.15.167-1-c10d3b9bfc20b45e128b218caee4082b), kmod-usb-core
+Source: feeds/base/kernel/linux
+SourceName: kmod-usb-ledtrig-usbport
+License: GPL-2.0-only
+LicenseFiles: COPYING
+Section: kernel
+SourceDateEpoch: 1726325473
+Architecture: mipsel_24kc
+Installed-Size: 3095
+Description:  This driver allows LEDs to be controlled by USB events. Enabling this
+ trigger allows specifying list of USB ports that should turn on LED
+ when some USB device gets connected.
+ If possible it should be prefered over similar ledtrig-usbdev.
